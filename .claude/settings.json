@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bin/rails routes *)",
+      "Bash(bin/rails db:migrate)",
+      "Bash(bin/rubocop *)"
+    ],
+    "deny": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(rails generate scaffold *)",
+      "Bash(rails g scaffold *)",
+      "Bash(bin/rails generate scaffold *)",
+      "Bash(bin/rails g scaffold *)"
+    ]
+  }
+}
