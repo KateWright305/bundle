@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   resources :recipients
+  resources :categories
   devise_for :users
   root to: "pages#home"
+  resources :pickups, only: [ :index, :show, :new, :create ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
