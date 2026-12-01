@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :items
   resources :recipients
   resources :categories
   devise_for :users
