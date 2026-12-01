@@ -1,5 +1,5 @@
 <h1>Donations</h1>
 
 <% @donations.each do |donation| %>
-  <p><%= link_to donation.timeslot, donation_path(donation) %></p>
+  <p><%= link_to donation.starts_at, donation_path(donation) %></p>
 <% end %>

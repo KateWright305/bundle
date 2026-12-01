@@ -24,6 +24,6 @@ class DonationsController < ApplicationController
   private
 
   def donation_params
-    params.require(:donation).permit(:is_arrange_collection, :timeslot)
+    params.require(:donation).permit(:is_arrange_collection, :starts_at, :ends_at)
   end
 end

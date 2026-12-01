@@ -2,6 +2,7 @@
 
 <%= simple_form_for @donation do |f| %>
   <%= f.input :is_arrange_collection %>
-  <%= f.input :timeslot %>
+  <%= f.input :starts_at %>
+  <%= f.input :ends_at %>
   <%= f.button :submit %>
 <% end %>
