@@ -1,9 +1,225 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+puts "Creating categories..."
+
+Category::CATEGORIES.each do |name|
+  Category.find_or_create_by!(name: name)
+end
+
+books = Category.find_by!(name: "Books")
+clothing = Category.find_by!(name: "Clothing")
+furniture = Category.find_by!(name: "Furniture")
+electronics = Category.find_by!(name: "Electronics")
+toys = Category.find_by!(name: "Toys & Games")
+kitchenware = Category.find_by!(name: "Kitchenware")
+footwear = Category.find_by!(name: "Footwear")
+
+puts "Creating users..."
+
+user1 = User.create!(
+  fullname: "James Smith",
+  email: "james@example.com",
+  password: "password123",
+  address: "123 Example Street, Montreal"
+)
+
+user2 = User.create!(
+  fullname: "Sarah Wilson",
+  email: "sarah@example.com",
+  password: "password123",
+  address: "456 Example Street, Montreal"
+)
+
+user3 = User.create!(
+  fullname: "Daniel Brown",
+  email: "daniel@example.com",
+  password: "password123",
+  address: "789 Example Street, Montreal"
+)
+
+puts "Creating recipients..."
+
+recipient1 = Recipient.create!(
+  title: "Community Book Centre",
+  address: "100 Example Avenue, Montreal",
+  categories: [books, toys]
+)
+
+recipient2 = Recipient.create!(
+  title: "Community Clothing Bank",
+  address: "200 Example Avenue, Montreal",
+  categories: [clothing, footwear]
+)
+
+recipient3 = Recipient.create!(
+  title: "Furniture for Families",
+  address: "300 Example Avenue, Montreal",
+  categories: [furniture, kitchenware]
+)
+
+recipient4 = Recipient.create!(
+  title: "Technology for Everyone",
+  address: "400 Example Avenue, Montreal",
+  categories: [electronics]
+)
+
+puts "Creating drivers..."
+
+driver1 = Driver.create!(
+  name: "Michael Taylor",
+  vehicle: "Van"
+)
+
+driver2 = Driver.create!(
+  name: "Emma Davis",
+  vehicle: "Truck"
+)
+
+puts "Creating donations and items..."
+
+ActiveRecord::Base.transaction do
+  donation1 = Donation.new(
+    recipient: recipient1,
+    is_arrange_collection: true,
+    starts_at: 2.days.from_now,
+    ends_at: 2.days.from_now + 3.hours
+  )
+
+  donation1.items.build(
+    user: user1,
+    name: "Harry Potter book",
+    description: "Paperback in good condition",
+    condition: "Good",
+    suggested_value: 10.00,
+    categories: [books]
+  )
+
+  donation1.items.build(
+    user: user1,
+    name: "Children's storybook",
+    description: "Illustrated children's book",
+    condition: "Like New",
+    suggested_value: 8.00,
+    categories: [books]
+  )
+
+  donation1.items.build(
+    user: user1,
+    name: "Monopoly",
+    description: "Complete board game",
+    condition: "Good",
+    suggested_value: 15.00,
+    categories: [toys]
+  )
+
+  donation1.save!
+
+  donation2 = Donation.new(
+    recipient: recipient2,
+    is_arrange_collection: true,
+    starts_at: 2.days.from_now,
+    ends_at: 2.days.from_now + 3.hours
+  )
+
+  donation2.items.build(
+    user: user1,
+    name: "Winter jacket",
+    description: "Warm black winter jacket",
+    condition: "Good",
+    suggested_value: 45.00,
+    categories: [clothing]
+  )
+
+  donation2.items.build(
+    user: user1,
+    name: "Running shoes",
+    description: "Lightly used running shoes",
+    condition: "Good",
+    suggested_value: 30.00,
+    categories: [footwear]
+  )
+
+  donation2.save!
+
+  donation3 = Donation.new(
+    recipient: recipient3,
+    is_arrange_collection: true,
+    starts_at: 4.days.from_now,
+    ends_at: 4.days.from_now + 2.hours
+  )
+
+  donation3.items.build(
+    user: user2,
+    name: "Dining table",
+    description: "Wooden four-person dining table",
+    condition: "Fair",
+    suggested_value: 120.00,
+    categories: [furniture]
+  )
+
+  donation3.items.build(
+    user: user2,
+    name: "Dining chair",
+    description: "Wooden dining chair",
+    condition: "Good",
+    suggested_value: 25.00,
+    categories: [furniture]
+  )
+
+  donation3.items.build(
+    user: user2,
+    name: "Dinner plate set",
+    description: "Set of six ceramic plates",
+    condition: "Like New",
+    suggested_value: 20.00,
+    categories: [kitchenware]
+  )
+
+  donation3.save!
+
+  donation4 = Donation.new(
+    recipient: recipient4,
+    is_arrange_collection: false
+  )
+
+  donation4.items.build(
+    user: user3,
+    name: "Computer monitor",
+    description: "Working 24-inch monitor",
+    condition: "Good",
+    suggested_value: 80.00,
+    categories: [electronics]
+  )
+
+  donation4.save!
+
+  puts "Creating pickups..."
+
+  Pickup.create!(
+    driver: driver1,
+    donations: [donation1, donation2]
+  )
+
+  Pickup.create!(
+    driver: driver2,
+    donations: [donation3]
+  )
+
+  puts "Creating unmatched items..."
+
+  Item.create!(
+    user: user3,
+    name: "Coffee table",
+    description: "Small wooden coffee table",
+    condition: "Good",
+    suggested_value: 40.00,
+    categories: [furniture]
+  )
+end
+
+puts "Seeding complete!"
+puts "#{User.count} users created"
+puts "#{Category.count} categories created"
+puts "#{Recipient.count} recipients created"
+puts "#{Driver.count} drivers created"
+puts "#{Pickup.count} pickups created"
+puts "#{Donation.count} donations created"
+puts "#{Item.count} items created"
