@@ -1,2 +1,0 @@
-class Pickup < ApplicationRecord
-end

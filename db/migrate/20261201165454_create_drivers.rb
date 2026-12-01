@@ -1,6 +1,6 @@
-class CreatePickups < ActiveRecord::Migration[8.1]
+class CreateDrivers < ActiveRecord::Migration[8.1]
   def change
-    create_table :pickups do |t|
+    create_table :drivers do |t|
       t.string :name
       t.string :vehicle
 
