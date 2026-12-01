@@ -1,0 +1,5 @@
+<h1>Pickups</h1>
+
+<% @pickups.each do |pickup| %>
+  <p><%= link_to "Pickup ##{pickup.id}", pickup_path(pickup) %></p>
+<% end %>
