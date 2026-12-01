@@ -1,0 +1,7 @@
+<h1>New donation</h1>
+
+<%= simple_form_for @donation do |f| %>
+  <%= f.input :is_arrange_collection %>
+  <%= f.input :timeslot %>
+  <%= f.button :submit %>
+<% end %>
