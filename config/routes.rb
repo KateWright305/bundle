@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   resources :categories
   devise_for :users
   root to: "pages#home"
+  resources :donations, only: [ :index, :show, :new, :create ]
   resources :drivers, only: [ :index, :show, :new, :create ]
   resources :pickups, only: [ :index, :show, :new, :create ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
