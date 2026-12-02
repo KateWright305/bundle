@@ -1,0 +1,10 @@
+<%= simple_form_for(item) do |f| %>
+  <%= f.error_notification %>
+  <%= f.input :photos, as: :file, input_html: { multiple: true }, label: "Upload images of your items to donate:" %>
+  <%= f.input :name %>
+  <%= f.association :categories,
+                    label: "Category",
+                    prompt: "Choose a category",
+                    input_html: { multiple: false, name: "item[category_ids][]" } %>
+  <%= f.button :submit, "Add item", class: "btn btn-dark" %>
+<% end %>
