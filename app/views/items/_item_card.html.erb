@@ -1,0 +1,9 @@
+<div class="col-4 position-relative">
+  <% if item.photos.attached? %>
+    <%= image_tag item.photos.first, class: "img-fluid rounded" %>
+  <% else %>
+    <div class="bg-light rounded p-4 text-center">No photo</div>
+  <% end %>
+  <p class="small mt-1"><%= item.name %></p>
+  <%= button_to "×", item_path(item), method: :delete, class: "btn btn-sm btn-light position-absolute top-0 end-0", form: { data: { turbo_confirm: "Remove this item?" } } %>
+</div>
