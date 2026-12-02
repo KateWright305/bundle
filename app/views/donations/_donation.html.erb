@@ -1,0 +1,10 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><%= donation.recipient.title %></h5>
+    <ul class="mb-0">
+      <% donation.items.each do |item| %>
+        <li><%= item.name %></li>
+      <% end %>
+    </ul>
+  </div>
+</div>
