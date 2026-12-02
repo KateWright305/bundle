@@ -18,21 +18,24 @@ user1 = User.create!(
   fullname: "James Smith",
   email: "james@example.com",
   password: "password123",
-  address: "123 Example Street, Montreal"
+  address: "123 Example Street, Montreal",
+  postal_code: "H2X 1A1"
 )
 
 user2 = User.create!(
   fullname: "Sarah Wilson",
   email: "sarah@example.com",
   password: "password123",
-  address: "456 Example Street, Montreal"
+  address: "456 Example Street, Montreal",
+  postal_code: "H2X 1A1"
 )
 
 user3 = User.create!(
   fullname: "Daniel Brown",
   email: "daniel@example.com",
   password: "password123",
-  address: "789 Example Street, Montreal"
+  address: "789 Example Street, Montreal",
+  postal_code: "H2X 1A1"
 )
 
 puts "Creating recipients..."
@@ -195,11 +198,17 @@ ActiveRecord::Base.transaction do
 
   Pickup.create!(
     driver: driver1,
+    collection_date: "2026-12-04",
+    time_slot: "9 a.m. - 12 p.m.",
+    address: "400 Example Avenue, Montreal",
     donations: [donation1, donation2]
   )
 
   Pickup.create!(
     driver: driver2,
+    collection_date: "2026-12-04",
+    time_slot: "9 a.m. - 12 p.m.",
+    address: "400 Example Avenue, Montreal",
     donations: [donation3]
   )
 
