@@ -26,6 +26,7 @@ class ItemsController < ApplicationController
     @item.user = current_user
 
     if @item.save
+      # BACKGROUND JOB WILL BE CREATED HERE
       redirect_to items_path, notice: "Item added."
     else
       @items = current_user.items.where(donation_id: nil)
@@ -49,6 +50,6 @@ class ItemsController < ApplicationController
     end
 
     def item_params
-      params.require(:item).permit(:name, :description, :condition, :suggested_value, photos: [], category_ids: [])
+      params.require(:item).permit(photos: [])
     end
 end
