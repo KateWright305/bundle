@@ -1,5 +1,18 @@
 <h1>Donations</h1>
 
+<p>It's a match! We have found <strong><%= @donations.size %> organisations</strong> who would
+love to find a new home for your items!</p>
+
+<h2>Your matches</h2>
+
 <% @donations.each do |donation| %>
-  <p><%= link_to donation.starts_at, donation_path(donation) %></p>
+  <h5><%= donation.recipient.title %></h5>
+  <ul>
+    <% donation.items.each do |item| %>
+      <li><%= item.name %></li>
+    <% end %>
+  </ul>
 <% end %>
+
+<%= link_to "Arrange a collection", new_pickup_path, class: "btn btn-primary" %>
+<%= link_to "Drop-off myself", recipients_path, class: "btn btn-primary" %>
