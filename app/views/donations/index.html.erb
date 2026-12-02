@@ -13,6 +13,9 @@
         <%= render "donations/donation", donation: donation %>
       <% end %>
 
+      <%= link_to "Arrange a collection", new_pickup_path(donation_ids: @donations.ids), class: "btn btn-primary" %>
+      <%= link_to "Drop-off myself", recipients_path, class: "btn btn-primary" %>
+
     </div>
   </div>
 </div>
