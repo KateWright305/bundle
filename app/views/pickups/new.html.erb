@@ -1,7 +1,7 @@
 
 <div class="collect-page">
 
-  <h1>Schedule a Pickup</h1>
+  <h1>Schedule a Collection</h1>
 
   <% if @pickup.errors.any? %>
     <div class="errors">
@@ -65,7 +65,7 @@
         <div class="col-md-8">
           <%= f.text_field :address,
                 placeholder: "Street address",
-                value: @pickup.address.presence || current_user.address,
+                value: current_user.address,
                 required: true,
                 class: "form-control" %>
         </div>
@@ -73,7 +73,7 @@
         <div class="col-md-4">
           <%= f.text_field :postal_code,
                 placeholder: "Postal code",
-                value: @pickup.postal_code.presence || current_user.postal_code,
+                value: current_user.postal_code,
                 required: true,
                 class: "form-control" %>
         </div>
