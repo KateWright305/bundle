@@ -75,3 +75,4 @@ end
 
 gem "ruby-vips"
 gem "cloudinary"
+gem "ruby_llm", "1.16.0"
