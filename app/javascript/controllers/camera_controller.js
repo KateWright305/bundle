@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Connects to data-controller="camera"
 export default class extends Controller {
-  static targets = ["video", "input", "startButton", "captureButton"]
+  static targets = ["video", "input", "startButton", "captureButton", "status"]
 
   async start() {
     try {
@@ -35,12 +35,38 @@ export default class extends Controller {
       }
       dataTransfer.items.add(file)
       this.inputTarget.files = dataTransfer.files
+
+      this.stop()
+      this.updateStatus()
     }, "image/jpeg")
   }
 
-  disconnect() {
+  stop() {
     if (this.stream) {
       this.stream.getTracks().forEach((track) => track.stop())
+      this.stream = null
     }
+    this.videoTarget.classList.add("d-none")
+    this.captureButtonTarget.classList.add("d-none")
+    this.startButtonTarget.classList.remove("d-none")
+  }
+
+  updateStatus() {
+    const count = this.inputTarget.files.length
+
+    if (count === 0) {
+      this.statusTarget.textContent = ""
+      this.startButtonTarget.textContent = "Take photo"
+    } else if (count === 1) {
+      this.statusTarget.textContent = "1 photo ready"
+      this.startButtonTarget.textContent = "Add another image"
+    } else {
+      this.statusTarget.textContent = `${count} photos ready`
+      this.startButtonTarget.textContent = "Add another image"
+    }
+  }
+
+  disconnect() {
+    this.stop()
   }
 }
