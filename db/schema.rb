@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_192457) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_215944) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,7 +40,44 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_192457) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
-  
+  end
+
+  create_table "categories", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "category_items", force: :cascade do |t|
+    t.bigint "category_id", null: false
+    t.bigint "item_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_category_items_on_category_id"
+    t.index ["item_id"], name: "index_category_items_on_item_id"
+  end
+
+  create_table "category_recipients", force: :cascade do |t|
+    t.bigint "category_id", null: false
+    t.bigint "recipient_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_category_recipients_on_category_id"
+    t.index ["recipient_id"], name: "index_category_recipients_on_recipient_id"
+  end
+
+  create_table "donations", force: :cascade do |t|
+    t.boolean "is_arrange_collection", default: false, null: false
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "recipient_id", null: false
+    t.bigint "pickup_id"
+    t.index ["pickup_id"], name: "index_donations_on_pickup_id"
+    t.index ["recipient_id"], name: "index_donations_on_recipient_id"
+  end
+
   create_table "drivers", force: :cascade do |t|
     t.string "name"
     t.string "vehicle"
@@ -48,7 +85,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_192457) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "items", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "condition"
+    t.decimal "suggested_value", precision: 10, scale: 2
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "donation_id"
+    t.bigint "user_id", null: false
+    t.index ["donation_id"], name: "index_items_on_donation_id"
+    t.index ["user_id"], name: "index_items_on_user_id"
+  end
+
   create_table "pickups", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "driver_id", null: false
+    t.index ["driver_id"], name: "index_pickups_on_driver_id"
+  end
+
+  create_table "recipients", force: :cascade do |t|
+    t.string "title"
+    t.text "address"
+    t.text "overview"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -231,12 +291,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_192457) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "fullname", null: false
+    t.string "address"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "category_items", "categories"
+  add_foreign_key "category_items", "items"
+  add_foreign_key "category_recipients", "categories"
+  add_foreign_key "category_recipients", "recipients"
+  add_foreign_key "donations", "pickups"
+  add_foreign_key "donations", "recipients"
+  add_foreign_key "items", "donations"
+  add_foreign_key "items", "users"
+  add_foreign_key "pickups", "drivers"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
