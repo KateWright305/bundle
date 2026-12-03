@@ -1,5 +1,90 @@
-<h1>New pickup</h1>
 
-<%= simple_form_for @pickup do |f| %>
-  <%= f.button :submit %>
-<% end %>
+<div class="collect-page">
+
+  <h1>Schedule a Collection</h1>
+
+  <% if @pickup.errors.any? %>
+    <div class="errors">
+      <% @pickup.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= form_with model: @pickup, local: true do |f| %>
+    <!-- Donations-->
+    <% Array(@donation_ids).each do |donation_id| %>
+      <%= hidden_field_tag "donation_ids[]", donation_id %>
+    <% end %>
+
+    <!-- Driver-->
+    <%= f.hidden_field :driver_id %>
+
+    <!-- Collection Date -->
+    <div class="date-card">
+      <h3>Collection date</h3>
+
+      <%= f.text_field :collection_date,
+            placeholder: "Select an available date",
+            required: true,
+            class: "date-input",
+            id: "collection_date",
+            autocomplete: "off" %>
+
+      <p class="available-info">
+        Available days: Fridays and Sundays only.
+      </p>
+    </div>
+
+    <!-- Time Slot -->
+    <div class="time-card">
+      <h3>Choose your time slot</h3>
+      <div class="time-options">
+        <label class="time-option">
+          <%= f.radio_button :time_slot,
+                "9 a.m. - 12 p.m.",
+                checked: true,
+                required: true %>
+          <span>9 a.m. - 12 p.m.</span>
+        </label>
+        <label class="time-option">
+          <%= f.radio_button :time_slot,
+                "2 p.m. - 7 p.m.",
+                required: true %>
+          <span>2 p.m. - 7 p.m.</span>
+        </label>
+
+      </div>
+    </div>
+
+    <!-- Collection Address -->
+    <div class="address-card">
+      <h3>Collection Address</h3>
+
+      <div class="row g-2">
+        <div class="col-md-8">
+          <%= f.text_field :address,
+                placeholder: "Street address",
+                value: current_user.address,
+                required: true,
+                class: "form-control" %>
+        </div>
+
+        <div class="col-md-4">
+          <%= f.text_field :postal_code,
+                placeholder: "Postal code",
+                value: current_user.postal_code,
+                required: true,
+                class: "form-control" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="confirm-container">
+      <%= f.submit "Confirm",
+            class: "confirm-button" %>
+    </div>
+
+  <% end %>
+
+</div>

@@ -20,10 +20,4 @@ class DonationsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
-
-  private
-
-  def donation_params
-    params.require(:donation).permit(:is_arrange_collection, :starts_at, :ends_at)
-  end
 end
