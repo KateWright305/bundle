@@ -1,5 +1,33 @@
-<h1>Donations</h1>
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
 
-<% @donations.each do |donation| %>
-  <p><%= link_to donation.starts_at, donation_path(donation) %></p>
-<% end %>
+      <h1>Donations</h1>
+
+      <% if @items.empty? %>
+        <p class="text-center">A new home awaits! Add some items and we'll match them with
+        organisations that would love to give them a second life.</p>
+
+        <div class="text-center">
+          <%= link_to "Add an item", items_path, class: "btn btn-primary" %>
+        </div>
+      <% else %>
+        <p class="text-center">It's a match! We have found <strong><%= pluralize(@matches.size, "organisation") %></strong> who would
+        love to find a new home for your items!</p>
+
+        <h2>Your matches</h2>
+
+        <% @matches.each do |recipient, items| %>
+          <%= render "donations/donation", recipient: recipient, items: items %>
+        <% end %>
+
+        <% if @pairs.any? %>
+          <%= button_to "Arrange a collection", donations_path, params: { matches: @pairs }, class: "btn btn-primary" %>
+          <%= link_to "Drop-off myself", recipients_path, class: "btn btn-primary" %>
+        <% end %>
+        <%= link_to "Add more items", items_path, class: "btn btn-outline-primary" %>
+      <% end %>
+
+    </div>
+  </div>
+</div>
