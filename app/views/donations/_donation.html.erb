@@ -1,0 +1,13 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><%= recipient.title %></h5>
+    <ul class="mb-0">
+      <% items.each do |item| %>
+        <li class="d-flex justify-content-between align-items-center mb-1">
+          <%= item.name %>
+          <%= button_to "×", item_path(item), method: :delete, class: "btn btn-sm btn-light", form: { data: { turbo_confirm: "Remove this item?" } } %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
