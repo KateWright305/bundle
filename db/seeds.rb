@@ -23,27 +23,21 @@ footwear = Category.find_by!(name: "Footwear")
 puts "Creating users..."
 
 user1 = User.create!(
-  fullname: "James Smith",
   email: "james@example.com",
   password: "password123",
   address: "123 Example Street, Montreal",
-  postal_code: "H2X 1A1"
 )
 
 user2 = User.create!(
-  fullname: "Sarah Wilson",
   email: "sarah@example.com",
   password: "password123",
   address: "456 Example Street, Montreal",
-  postal_code: "H2X 1A1"
 )
 
 user3 = User.create!(
-  fullname: "Daniel Brown",
   email: "daniel@example.com",
   password: "password123",
   address: "789 Example Street, Montreal",
-  postal_code: "H2X 1A1"
 )
 
 puts "Creating recipients..."
