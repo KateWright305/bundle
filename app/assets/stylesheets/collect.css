@@ -1,0 +1,212 @@
+
+.collect-page {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 15px;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+
+.steps {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 25px;
+}
+
+.step {
+  padding: 12px 8px;
+  color: #888;
+  font-size: 14px;
+}
+
+.step.active {
+  color: #222;
+  border-bottom: 2px solid #222;
+  font-weight: bold;
+}
+
+/* Date card */
+
+.date-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.date-header p {
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.selected-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.date-input {
+  width: 100%;
+  padding: 15px 5px;
+  border: none;
+  font-size: 16px;
+  background: white;
+  cursor: pointer;
+}
+
+.available-info {
+  font-size: 11px;
+  color: #777;
+}
+
+/* Time slots */
+
+.time-card {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+
+.time-card h3,
+.address-card h3 {
+  font-size: 16px;
+  margin: 0 0 15px;
+}
+
+.time-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.time-option {
+  cursor: pointer;
+}
+
+.time-option input {
+  display: none;
+}
+
+.time-option span {
+  display: inline-block;
+  padding: 9px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.time-option input:checked + span {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+/* Address */
+
+.address-card {
+  margin-top: 30px;
+  padding: 20px;
+  background: white;
+  border-top: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.address-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.address-fields input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.address-row {
+  display: flex;
+  gap: 8px;
+}
+
+.address-row input {
+  width: 50%;
+}
+
+/* Confirm button */
+
+.confirm-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.confirm-button {
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 50px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.confirm-button:hover {
+  background: #444;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .collect-page {
+    margin: 10px auto;
+    padding: 12px;
+  }
+
+  .steps {
+    font-size: 12px;
+  }
+
+  .step {
+    padding: 10px 5px;
+  }
+
+  .time-options {
+    flex-direction: column;
+  }
+
+  .time-option span {
+    display: block;
+    text-align: center;
+  }
+}
+
+.flatpickr-calendar {
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+  font-family: Arial, sans-serif;
+}
+
+.flatpickr-day {
+  border-radius: 50%;
+}
+
+.flatpickr-day.selected {
+  background: #222 !important;
+  border-color: #222 !important;
+}
+
+.flatpickr-day:not(.flatpickr-disabled):hover {
+  background: #d9f2df;
+  border-color: #d9f2df;
+}
