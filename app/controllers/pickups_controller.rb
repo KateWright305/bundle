@@ -26,8 +26,9 @@ class PickupsController < ApplicationController
       is_arrange_collection: false
     )
 
-    if donation_ids.empty? || selected_donations.count != donation_ids.count
-      @pickup.errors.add(:base, "Please select valid donations.")
+    if @pickup.collection_date.blank? || @pickup.address.blank? || @pickup.postal_code.blank?
+      @pickup.errors.add(:collection_date, "is required.")
+      @donation_ids = donation_ids
       load_donations
       render :new, status: :unprocessable_entity
       return
