@@ -46,7 +46,8 @@ class ItemsController < ApplicationController
 
   private
     def set_item
-      @item = Item.find(params.expect(:id))
+      # Only the items of the logged-in user can be found
+      @item = current_user.items.find(params.expect(:id))
     end
 
     def item_params

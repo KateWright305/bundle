@@ -1,5 +1,18 @@
 <%= simple_form_for(item) do |f| %>
   <%= f.error_notification %>
-  <%= f.input :photos, as: :file, input_html: { multiple: true }, label: "Upload images of your items to donate:" %>
+
+  <div data-controller="camera" class="mb-3">
+    <%= f.input :photos, as: :file,
+                label: "Upload images of your items to donate:",
+                input_html: { multiple: true, accept: "image/*", data: { camera_target: "input", action: "change->camera#updateStatus" } } %>
+
+    <video data-camera-target="video" class="w-100 rounded mb-2 d-none" autoplay playsinline></video>
+
+    <p class="small text-muted mb-2" data-camera-target="status"></p>
+
+    <button type="button" class="btn btn-dark" data-camera-target="startButton" data-action="click->camera#start">Take photo</button>
+    <button type="button" class="btn btn-dark d-none" data-camera-target="captureButton" data-action="click->camera#capture">Capture</button>
+  </div>
+
   <%= f.button :submit, "Add item", class: "btn btn-dark" %>
 <% end %>
