@@ -10,7 +10,7 @@ class PickupsController < ApplicationController
 
   def new
     @pickup = Pickup.new
-    @pickup.driver = Driver.first
+    @pickup.driver = Driver.order("RANDOM()").first
 
     @donation_ids = params[:donation_ids]
   end
@@ -41,10 +41,6 @@ class PickupsController < ApplicationController
         is_arrange_collection: true
       )
 
-      current_user.update!(
-        address: @pickup.address,
-        postal_code: @pickup.postal_code
-      )
     end
 
     redirect_to pickup_path(@pickup),
@@ -54,7 +50,10 @@ class PickupsController < ApplicationController
     Rails.logger.error "PICKUP ERROR: #{e.message}"
 
     @pickup.errors.add(:base, e.message)
+    @donation_ids = Array(params[:donation_ids])
+
     load_donations
+
     render :new, status: :unprocessable_entity
   end
 

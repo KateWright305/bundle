@@ -1,6 +1,5 @@
 
 <div class="collect-page">
-
   <h1>Schedule a Collection</h1>
 
   <% if @pickup.errors.any? %>
@@ -21,37 +20,38 @@
     <%= f.hidden_field :driver_id %>
 
     <!-- Collection Date -->
-    <div class="date-card">
-      <h3>Collection date</h3>
+    <div class="time-card">
+      <h3>Choose a collection date</h3>
 
       <%= f.text_field :collection_date,
-            placeholder: "Select an available date",
-            required: true,
-            class: "date-input",
-            id: "collection_date",
-            autocomplete: "off" %>
+        placeholder: "Select an available date",
+        required: true,
+        class: "date-input",
+        style: "border: 1px solid lightblue;",
+        id: "collection_date",
+        autocomplete: "off" %>
 
       <p class="available-info">
-        Available days: Fridays and Sundays only.
+        Our current available days for collection are Mondays and Sundays!
       </p>
     </div>
 
     <!-- Time Slot -->
     <div class="time-card">
-      <h3>Choose your time slot</h3>
+      <h3>Choose a timeslot</h3>
       <div class="time-options">
         <label class="time-option">
           <%= f.radio_button :time_slot,
-                "9 a.m. - 12 p.m.",
+                "9am - 12pm",
                 checked: true,
                 required: true %>
-          <span>9 a.m. - 12 p.m.</span>
+          <span>Morning (9am - 12pm)</span>
         </label>
         <label class="time-option">
           <%= f.radio_button :time_slot,
-                "2 p.m. - 7 p.m.",
+                "2pm - 7pm",
                 required: true %>
-          <span>2 p.m. - 7 p.m.</span>
+          <span>Afternoon (2pm - 7pm)</span>
         </label>
 
       </div>
@@ -59,13 +59,12 @@
 
     <!-- Collection Address -->
     <div class="address-card">
-      <h3>Collection Address</h3>
+      <h3>Review or update the collection address</h3>
 
       <div class="row g-2">
         <div class="col-md-8">
           <%= f.text_field :address,
                 placeholder: "Street address",
-                value: current_user.address,
                 required: true,
                 class: "form-control" %>
         </div>
@@ -73,7 +72,6 @@
         <div class="col-md-4">
           <%= f.text_field :postal_code,
                 placeholder: "Postal code",
-                value: current_user.postal_code,
                 required: true,
                 class: "form-control" %>
         </div>
@@ -84,7 +82,6 @@
       <%= f.submit "Confirm",
             class: "confirm-button" %>
     </div>
-
   <% end %>
 
 </div>
