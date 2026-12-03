@@ -2,11 +2,6 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-6">
 
-<% @donations.each do |donation| %>
-  <p><%= link_to donation.starts_at, donation_path(donation) %></p>
-
-
-  <% end %>
       <h1>Donations</h1>
 
       <% if @items.empty? %>
