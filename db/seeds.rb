@@ -6,6 +6,17 @@ def placeholder_photo
   }
 end
 
+puts "Cleaning the database..."
+
+# Delete in this order so that no record points to a deleted one.
+# This lets us run rails db:seed again without rails db:reset (not allowed on Heroku).
+Item.destroy_all
+Donation.destroy_all
+Pickup.destroy_all
+Driver.destroy_all
+Recipient.destroy_all
+User.destroy_all
+
 puts "Creating categories..."
 
 Category::CATEGORIES.each do |name|
@@ -108,7 +119,7 @@ ActiveRecord::Base.transaction do
     user: user1,
     name: "Children's storybook",
     description: "Illustrated children's book",
-    condition: "Like New",
+    condition: "Like new",
     suggested_value: 8.00,
     categories: [books],
     photos: [placeholder_photo]
@@ -186,7 +197,7 @@ ActiveRecord::Base.transaction do
     user: user2,
     name: "Dinner plate set",
     description: "Set of six ceramic plates",
-    condition: "Like New",
+    condition: "Like new",
     suggested_value: 20.00,
     categories: [kitchenware],
     photos: [placeholder_photo]
@@ -213,9 +224,12 @@ ActiveRecord::Base.transaction do
 
   puts "Creating pickups..."
 
+  # Next Friday, so the date is never in the past (pickups are on Fridays or Sundays)
+  next_friday = Date.current.next_occurring(:friday)
+
   Pickup.create!(
     driver: driver1,
-    collection_date: "2026-12-04",
+    collection_date: next_friday,
     time_slot: "9 a.m. - 12 p.m.",
     address: "400 Example Avenue, Montreal",
     donations: [donation1, donation2]
@@ -223,7 +237,7 @@ ActiveRecord::Base.transaction do
 
   Pickup.create!(
     driver: driver2,
-    collection_date: "2026-12-04",
+    collection_date: next_friday,
     time_slot: "9 a.m. - 12 p.m.",
     address: "400 Example Avenue, Montreal",
     donations: [donation3]
