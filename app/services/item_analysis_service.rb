@@ -5,10 +5,30 @@ class ItemAnalysisService
     @item = item
   end
 
-  # The call method passes the photo to the LLM with instructions on what to do
-  # and a schema to return the results in a structured way
+  # Returns true if the analysis worked, false if it failed.
+  # TODO: Retry behaviour will be coordinated with the future background job.
 
   def call
+    @item.analysis_status_processing!
+
+    result = request_analysis
+    validate_result!(result)
+
+    save_result(result)
+    true
+
+  rescue Error, RubyLLM::Error, ActiveRecord::RecordInvalid => e
+    @item.update_column(:analysis_status, "failed")
+    Rails.logger.error("Item #{@item.id} analysis failed: #{e.class}: #{e.message}")
+    false
+  end
+
+  private
+
+  # The request_analysis method passes the photo to the LLM with instructions on what to do
+  # and a schema to return the results in a structured way
+
+  def request_analysis
     photo = @item.photos.first
     raise Error, "Item #{@item.id} has no photo" if photo.nil?
 
@@ -20,7 +40,20 @@ class ItemAnalysisService
     structured_result(response)
   end
 
-  private
+  # Saves everything together. If anything fails, nothing is saved.
+  # TODO: When users can edit the LLM generated details, make sure analysing again
+  # does not overwrite what the user has changed.
+
+  def save_result(result)
+    Item.transaction do
+      @item.name = result["name"]
+      @item.description = result["description"]
+      @item.condition = result["condition"]
+      @item.categories = Category.where(name: result["categories"])
+      @item.analysis_status = "completed"
+      @item.save!
+    end
+  end
 
   def available_categories
     @available_categories ||= Category.pluck(:name)
@@ -85,5 +118,15 @@ class ItemAnalysisService
     result
   rescue JSON::ParserError
     raise Error, "The LLM did not return valid JSON"
+  end
+
+  def validate_result!(result)
+    categories = result["categories"]
+
+    raise Error, "Name or description is missing" if result["name"].blank? || result["description"].blank?
+    raise Error, "Invalid condition" unless Item::CONDITIONS.include?(result["condition"])
+    raise Error, "No categories" if categories.blank?
+    raise Error, "Duplicate categories" if categories.uniq.size != categories.size
+    raise Error, "Unknown category" unless (categories - available_categories).empty?
   end
 end
