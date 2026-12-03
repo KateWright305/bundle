@@ -32,7 +32,7 @@
         autocomplete: "off" %>
 
       <p class="available-info">
-        Our current available days for collection are Mondays and Sundays!
+        Our current available days for collection are Sundays and Fridays!
       </p>
     </div>
 
@@ -42,14 +42,14 @@
       <div class="time-options">
         <label class="time-option">
           <%= f.radio_button :time_slot,
-                "9am - 12pm",
+                "9 a.m. - 12 p.m.",
                 checked: true,
                 required: true %>
           <span>Morning (9am - 12pm)</span>
         </label>
         <label class="time-option">
           <%= f.radio_button :time_slot,
-                "2pm - 7pm",
+                "2 p.m. - 7 p.m.",
                 required: true %>
           <span>Afternoon (2pm - 7pm)</span>
         </label>

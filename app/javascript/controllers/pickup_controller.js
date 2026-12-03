@@ -23,8 +23,8 @@ export default class extends Controller {
 
       disable: [
         function(date) {
-          // Monday = 1, Friday = 5
-          return date.getDay() !== 1 && date.getDay() !== 5
+          // Sunday = 0, Friday = 5
+          return date.getDay() !== 0 && date.getDay() !== 5
         }
       ]
     })

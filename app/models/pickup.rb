@@ -20,8 +20,8 @@ class Pickup < ApplicationRecord
   def validate_monday_or_friday
     return if collection_date.blank?
 
-    unless [1, 5].include?(collection_date.wday)
-      errors.add(:collection_date, "must be a Monday or Friday")
+    unless [0, 5].include?(collection_date.wday)
+      errors.add(:collection_date, "must be a Sunday or Friday")
     end
 
     if collection_date < Date.current
