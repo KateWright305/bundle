@@ -1,3 +1,11 @@
+def placeholder_photo
+  {
+    io: File.open(Rails.root.join("db/placeholder.png")),
+    filename: "placeholder.png",
+    content_type: "image/png"
+  }
+end
+
 puts "Creating categories..."
 
 Category::CATEGORIES.each do |name|
@@ -92,7 +100,8 @@ ActiveRecord::Base.transaction do
     description: "Paperback in good condition",
     condition: "Good",
     suggested_value: 10.00,
-    categories: [books]
+    categories: [books],
+    photos: [placeholder_photo]
   )
 
   donation1.items.build(
@@ -101,7 +110,8 @@ ActiveRecord::Base.transaction do
     description: "Illustrated children's book",
     condition: "Like New",
     suggested_value: 8.00,
-    categories: [books]
+    categories: [books],
+    photos: [placeholder_photo]
   )
 
   donation1.items.build(
@@ -110,7 +120,8 @@ ActiveRecord::Base.transaction do
     description: "Complete board game",
     condition: "Good",
     suggested_value: 15.00,
-    categories: [toys]
+    categories: [toys],
+    photos: [placeholder_photo]
   )
 
   donation1.save!
@@ -128,7 +139,8 @@ ActiveRecord::Base.transaction do
     description: "Warm black winter jacket",
     condition: "Good",
     suggested_value: 45.00,
-    categories: [clothing]
+    categories: [clothing],
+    photos: [placeholder_photo]
   )
 
   donation2.items.build(
@@ -137,7 +149,8 @@ ActiveRecord::Base.transaction do
     description: "Lightly used running shoes",
     condition: "Good",
     suggested_value: 30.00,
-    categories: [footwear]
+    categories: [footwear],
+    photos: [placeholder_photo]
   )
 
   donation2.save!
@@ -155,7 +168,8 @@ ActiveRecord::Base.transaction do
     description: "Wooden four-person dining table",
     condition: "Fair",
     suggested_value: 120.00,
-    categories: [furniture]
+    categories: [furniture],
+    photos: [placeholder_photo]
   )
 
   donation3.items.build(
@@ -164,7 +178,8 @@ ActiveRecord::Base.transaction do
     description: "Wooden dining chair",
     condition: "Good",
     suggested_value: 25.00,
-    categories: [furniture]
+    categories: [furniture],
+    photos: [placeholder_photo]
   )
 
   donation3.items.build(
@@ -173,7 +188,8 @@ ActiveRecord::Base.transaction do
     description: "Set of six ceramic plates",
     condition: "Like New",
     suggested_value: 20.00,
-    categories: [kitchenware]
+    categories: [kitchenware],
+    photos: [placeholder_photo]
   )
 
   donation3.save!
@@ -189,7 +205,8 @@ ActiveRecord::Base.transaction do
     description: "Working 24-inch monitor",
     condition: "Good",
     suggested_value: 80.00,
-    categories: [electronics]
+    categories: [electronics],
+    photos: [placeholder_photo]
   )
 
   donation4.save!
@@ -220,7 +237,8 @@ ActiveRecord::Base.transaction do
     description: "Small wooden coffee table",
     condition: "Good",
     suggested_value: 40.00,
-    categories: [furniture]
+    categories: [furniture],
+    photos: [placeholder_photo]
   )
 end
 
