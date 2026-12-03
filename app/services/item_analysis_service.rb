@@ -19,7 +19,7 @@ class ItemAnalysisService
 
   rescue Error, RubyLLM::Error, ActiveRecord::RecordInvalid => e
     @item.update_column(:analysis_status, "failed")
-    Rails.logger.error("Item #{@item.id} analysis failed: #{e.class}: #{e.message}")
+    Rails.logger.error("Item #{@item.id} analysis failed: #{e.class}: #{e.message.gsub(/sk-[\w*-]+/, "[key]")}")
     false
   end
 
