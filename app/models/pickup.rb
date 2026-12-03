@@ -13,15 +13,15 @@ class Pickup < ApplicationRecord
 
   validates :address, presence: true
 
-  validate :valid_collection_date
+  validate :validate_monday_or_friday
 
   private
 
-  def valid_collection_date
+  def validate_monday_or_friday
     return if collection_date.blank?
 
     unless [0, 5].include?(collection_date.wday)
-      errors.add(:collection_date, "must be a Friday or Sunday")
+      errors.add(:collection_date, "must be a Sunday or Friday")
     end
 
     if collection_date < Date.current
