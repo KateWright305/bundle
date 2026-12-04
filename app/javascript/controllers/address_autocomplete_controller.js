@@ -14,7 +14,11 @@ export default class extends Controller {
       return
     }
 
-    const url = `https://api.geoapify.com/v1/geocode/autocomplete?text=${encodeURIComponent(query)}&format=json&apiKey=${this.apiKeyValue}`
+    // Only search inside a rectangle around the island of Montreal
+    // (west longitude, south latitude, east longitude, north latitude)
+    const montrealArea = "rect:-73.98,45.40,-73.47,45.71"
+
+    const url = `https://api.geoapify.com/v1/geocode/autocomplete?text=${encodeURIComponent(query)}&filter=${montrealArea}&format=json&apiKey=${this.apiKeyValue}`
 
     fetch(url, { headers: { "Accept": "application/json" } })
       .then(response => response.json())
