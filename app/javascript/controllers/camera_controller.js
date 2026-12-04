@@ -1,8 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Connects to data-controller="camera"
 export default class extends Controller {
-  static targets = ["video", "input", "startButton", "captureButton", "status"]
+  static targets = ["choice", "input", "video", "captureButton", "cancelButton", "previewBox", "preview", "submitButton"]
 
   async start() {
     try {
@@ -14,10 +13,12 @@ export default class extends Controller {
       return
     }
 
+    this.choiceTarget.classList.add("d-none")
+
     this.videoTarget.srcObject = this.stream
     this.videoTarget.classList.remove("d-none")
     this.captureButtonTarget.classList.remove("d-none")
-    this.startButtonTarget.classList.add("d-none")
+    this.cancelButtonTarget.classList.remove("d-none")
   }
 
   capture() {
@@ -29,7 +30,6 @@ export default class extends Controller {
     canvas.toBlob((blob) => {
       const file = new File([blob], `photo-${Date.now()}.jpg`, { type: "image/jpeg" })
 
-      // For now, only one photo per item: the new photo replaces any selected file.
       const dataTransfer = new DataTransfer()
       dataTransfer.items.add(file)
       this.inputTarget.files = dataTransfer.files
@@ -39,6 +39,18 @@ export default class extends Controller {
     }, "image/jpeg")
   }
 
+
+  cancel() {
+    this.stop()
+    this.updateStatus()
+  }
+
+
+  removePhoto() {
+    this.inputTarget.value = ""
+    this.updateStatus()
+  }
+
   stop() {
     if (this.stream) {
       this.stream.getTracks().forEach((track) => track.stop())
@@ -46,18 +58,23 @@ export default class extends Controller {
     }
     this.videoTarget.classList.add("d-none")
     this.captureButtonTarget.classList.add("d-none")
-    this.startButtonTarget.classList.remove("d-none")
+    this.cancelButtonTarget.classList.add("d-none")
   }
 
   updateStatus() {
-    // One photo per item for now
-    if (this.inputTarget.files.length === 0) {
-      this.statusTarget.textContent = ""
-      this.startButtonTarget.textContent = "Take photo"
-    } else {
-      this.statusTarget.textContent = "1 photo ready"
-      this.startButtonTarget.textContent = "Retake photo"
+    const file = this.inputTarget.files[0]
+
+    if (file === undefined) {
+      this.choiceTarget.classList.remove("d-none")
+      this.previewBoxTarget.classList.add("d-none")
+      this.submitButtonTarget.classList.add("d-none")
+      return
     }
+
+    this.choiceTarget.classList.add("d-none")
+    this.previewTarget.src = URL.createObjectURL(file)
+    this.previewBoxTarget.classList.remove("d-none")
+    this.submitButtonTarget.classList.remove("d-none")
   }
 
   disconnect() {
