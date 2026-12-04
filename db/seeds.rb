@@ -1,3 +1,22 @@
+def placeholder_photo
+  {
+    io: File.open(Rails.root.join("db/placeholder.png")),
+    filename: "placeholder.png",
+    content_type: "image/png"
+  }
+end
+
+puts "Cleaning the database..."
+
+# Delete in this order so that no record points to a deleted one.
+# This lets us run rails db:seed again without rails db:reset (not allowed on Heroku).
+Item.destroy_all
+Donation.destroy_all
+Pickup.destroy_all
+Driver.destroy_all
+Recipient.destroy_all
+User.destroy_all
+
 puts "Creating categories..."
 
 Category::CATEGORIES.each do |name|
@@ -15,27 +34,21 @@ footwear = Category.find_by!(name: "Footwear")
 puts "Creating users..."
 
 user1 = User.create!(
-  fullname: "James Smith",
   email: "james@example.com",
   password: "password123",
   address: "123 Example Street, Montreal",
-  postal_code: "H2X 1A1"
 )
 
 user2 = User.create!(
-  fullname: "Sarah Wilson",
   email: "sarah@example.com",
   password: "password123",
   address: "456 Example Street, Montreal",
-  postal_code: "H2X 1A1"
 )
 
 user3 = User.create!(
-  fullname: "Daniel Brown",
   email: "daniel@example.com",
   password: "password123",
   address: "789 Example Street, Montreal",
-  postal_code: "H2X 1A1"
 )
 
 puts "Creating recipients..."
@@ -92,16 +105,18 @@ ActiveRecord::Base.transaction do
     description: "Paperback in good condition",
     condition: "Good",
     suggested_value: 10.00,
-    categories: [books]
+    categories: [books],
+    photos: [placeholder_photo]
   )
 
   donation1.items.build(
     user: user1,
     name: "Children's storybook",
     description: "Illustrated children's book",
-    condition: "Like New",
+    condition: "Like new",
     suggested_value: 8.00,
-    categories: [books]
+    categories: [books],
+    photos: [placeholder_photo]
   )
 
   donation1.items.build(
@@ -110,7 +125,8 @@ ActiveRecord::Base.transaction do
     description: "Complete board game",
     condition: "Good",
     suggested_value: 15.00,
-    categories: [toys]
+    categories: [toys],
+    photos: [placeholder_photo]
   )
 
   donation1.save!
@@ -128,7 +144,8 @@ ActiveRecord::Base.transaction do
     description: "Warm black winter jacket",
     condition: "Good",
     suggested_value: 45.00,
-    categories: [clothing]
+    categories: [clothing],
+    photos: [placeholder_photo]
   )
 
   donation2.items.build(
@@ -137,7 +154,8 @@ ActiveRecord::Base.transaction do
     description: "Lightly used running shoes",
     condition: "Good",
     suggested_value: 30.00,
-    categories: [footwear]
+    categories: [footwear],
+    photos: [placeholder_photo]
   )
 
   donation2.save!
@@ -155,7 +173,8 @@ ActiveRecord::Base.transaction do
     description: "Wooden four-person dining table",
     condition: "Fair",
     suggested_value: 120.00,
-    categories: [furniture]
+    categories: [furniture],
+    photos: [placeholder_photo]
   )
 
   donation3.items.build(
@@ -164,16 +183,18 @@ ActiveRecord::Base.transaction do
     description: "Wooden dining chair",
     condition: "Good",
     suggested_value: 25.00,
-    categories: [furniture]
+    categories: [furniture],
+    photos: [placeholder_photo]
   )
 
   donation3.items.build(
     user: user2,
     name: "Dinner plate set",
     description: "Set of six ceramic plates",
-    condition: "Like New",
+    condition: "Like new",
     suggested_value: 20.00,
-    categories: [kitchenware]
+    categories: [kitchenware],
+    photos: [placeholder_photo]
   )
 
   donation3.save!
@@ -189,16 +210,20 @@ ActiveRecord::Base.transaction do
     description: "Working 24-inch monitor",
     condition: "Good",
     suggested_value: 80.00,
-    categories: [electronics]
+    categories: [electronics],
+    photos: [placeholder_photo]
   )
 
   donation4.save!
 
   puts "Creating pickups..."
 
+  # Next Friday, so the date is never in the past (pickups are on Fridays or Sundays)
+  next_friday = Date.current.next_occurring(:friday)
+
   Pickup.create!(
     driver: driver1,
-    collection_date: "2026-12-04",
+    collection_date: next_friday,
     time_slot: "9 a.m. - 12 p.m.",
     address: "400 Example Avenue, Montreal",
     donations: [donation1, donation2]
@@ -206,7 +231,7 @@ ActiveRecord::Base.transaction do
 
   Pickup.create!(
     driver: driver2,
-    collection_date: "2026-12-04",
+    collection_date: next_friday,
     time_slot: "9 a.m. - 12 p.m.",
     address: "400 Example Avenue, Montreal",
     donations: [donation3]
@@ -220,7 +245,8 @@ ActiveRecord::Base.transaction do
     description: "Small wooden coffee table",
     condition: "Good",
     suggested_value: 40.00,
-    categories: [furniture]
+    categories: [furniture],
+    photos: [placeholder_photo]
   )
 end
 

@@ -3,8 +3,9 @@
 
   <div data-controller="camera" class="mb-3">
     <%= f.input :photos, as: :file,
-                label: "Upload images of your items to donate:",
-                input_html: { multiple: true, accept: "image/*", data: { camera_target: "input", action: "change->camera#updateStatus" } } %>
+                label: "Upload an image of your item to donate:",
+                input_html: { name: "item[photos][]", accept: "image/*",
+                data: { camera_target: "input", action: "change->camera#updateStatus" } } %>
 
     <video data-camera-target="video" class="w-100 rounded mb-2 d-none" autoplay playsinline></video>
 

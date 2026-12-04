@@ -26,8 +26,14 @@ class ItemsController < ApplicationController
     @item.user = current_user
 
     if @item.save
-      # BACKGROUND JOB WILL BE CREATED HERE
-      redirect_to items_path, notice: "Item added."
+      # TODO: Move item analysis into a background job.
+      # Replace the synchronous service call with:
+      # ItemAnalysisJob.perform_later(@item.id)
+      if ItemAnalysisService.new(@item).call
+        redirect_to items_path, notice: "Item added."
+      else
+        redirect_to items_path, alert: "Item added, but we couldn't analyse the photo."
+      end
     else
       @items = current_user.items.where(donation_id: nil)
       render :index, status: :unprocessable_entity
