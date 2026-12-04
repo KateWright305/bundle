@@ -15,6 +15,12 @@
         <div class="text-center">
           <%= link_to "Add an item", items_path, class: "btn btn-dark" %>
         </div>
+      <% elsif @matches.empty? %>
+        <p class="text-center h5">Sorry, we haven't found a match for your items.</p>
+
+        <div class="text-center mt-4">
+          <%= link_to "Add more items", items_path, class: "btn btn-dark" %>
+        </div>
       <% else %>
         <p class="text-center h5">It's a match! We have found <strong><%= pluralize(@matches.size, "organisation") %></strong> who would
         love to find a new home for your items!</p>
