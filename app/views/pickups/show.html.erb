@@ -1,145 +1,74 @@
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
 
-<div class="pickup-show">
+      <ul class="nav nav-tabs mb-4">
+        <li class="nav-item"><span class="nav-link disabled">Donate</span></li>
+        <li class="nav-item"><span class="nav-link disabled">Match</span></li>
+        <li class="nav-item"><span class="nav-link disabled">Collect</span></li>
+        <li class="nav-item"><span class="nav-link active">Confirm</span></li>
+      </ul>
 
-  <!-- Header -->
-  <div class="pickup-header">
-    <div>
-      <h1>Pickup #<%= @pickup.id %></h1>
-      <p class="text-muted">Pickup details and associated donations</p>
+      <div class="bg-light rounded p-4">
+
+        <!-- Collection details -->
+        <div class="card shadow-sm border-0 p-4 mb-4">
+
+          <div class="d-flex">
+            <i class="fa-regular fa-calendar me-3 mt-1"></i>
+            <div>
+              <p class="text-muted fw-bold mb-1">Collection date</p>
+              <p class="fw-bold mb-0"><%= @pickup.collection_date.strftime("%A, %B %-d") %></p>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="d-flex">
+            <i class="fa-regular fa-clock me-3 mt-1"></i>
+            <div>
+              <p class="text-muted fw-bold mb-1">Pick-up time</p>
+              <p class="fw-bold mb-0"><%= @pickup.time_slot %></p>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="d-flex">
+            <i class="fa-solid fa-location-dot me-3 mt-1"></i>
+            <div>
+              <p class="text-muted fw-bold mb-1">Pick-up address</p>
+              <p class="fw-bold mb-0"><%= @pickup.address %>, <%= @pickup.postal_code %></p>
+              <p class="small mb-0">Montréal, Québec</p>
+            </div>
+          </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Tips -->
+        <div class="d-flex align-items-center mb-3">
+          <i class="fa-regular fa-lightbulb fa-3x me-3"></i>
+          <h4 class="fw-bold mb-0">Get your items ready for collection</h4>
+        </div>
+
+        <p>A few simple steps will help make your donation journey as smooth as possible:</p>
+
+        <p><i class="fa-regular fa-circle-check me-2"></i>Give your items a quick clean so they're ready for their new home.</p>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Pack smaller items in bags or boxes.</p>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Clearly label each donation bundle with the name of the receiving organisation.</p>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Make sure your items are easily accessible for collection.</p>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Have everything ready for your scheduled pickup.</p>
+
+        <p class="fw-bold mb-0">Thank you for giving your items a second life!</p>
+
+      </div>
+
+      <div class="text-center mt-5">
+        <%= link_to "Go to homepage", root_path, class: "btn btn-dark" %>
+      </div>
+
     </div>
-
-    <%= link_to "Back to Pickups",
-          pickups_path,
-          class: "back-button" %>
   </div>
-
-  <!-- Pickup Information -->
-  <div class="pickup-grid">
-
-    <div class="pickup-card">
-      <h3>Collection Information</h3>
-
-      <div class="info-item">
-        <span>Collection Date</span>
-        <strong>
-          <%= @pickup.collection_date&.strftime("%B %d, %Y") %>
-        </strong>
-      </div>
-
-      <div class="info-item">
-        <span>Time Slot</span>
-        <strong><%= @pickup.time_slot %></strong>
-      </div>
-
-      <div class="info-item">
-        <span>Driver</span>
-        <strong>
-          <%= @pickup.driver&.name || "Not assigned" %>
-        </strong>
-      </div>
-
-      <div class="info-item">
-        <span>Address</span>
-        <strong><%= @pickup.address %></strong>
-      </div>
-
-      <div class="info-item">
-        <span>Postal Code</span>
-        <strong><%= @pickup.postal_code %></strong>
-      </div>
-    </div>
-
-    <!-- Summary -->
-    <div class="pickup-card summary-card">
-      <h3>Pickup Summary</h3>
-
-      <div class="summary-number">
-        <strong><%= @pickup.donations.size %></strong>
-        <span>Total Donations</span>
-      </div>
-
-      <div class="info-item">
-        <span>Pickup Reference</span>
-        <strong>#<%= @pickup.id %></strong>
-      </div>
-
-      <div class="info-item">
-        <span>Driver</span>
-        <strong><%= @pickup.driver&.name || "Pending" %></strong>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Donations -->
-  <div class="pickup-card donations-section">
-
-    <div class="section-header">
-      <div>
-        <h3>Associated Donations</h3>
-        <p class="text-muted">
-          Donations assigned to this pickup
-        </p>
-      </div>
-
-      <span class="donation-count">
-        <%= @pickup.donations.size %> Donations
-      </span>
-    </div>
-
-    <% if @pickup.donations.any? %>
-
-      <div class="table-responsive">
-        <table class="donations-table">
-
-          <thead>
-            <tr>
-              <th>Donation ID</th>
-              <th>Recipient</th>
-              <th>Collection</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <% @pickup.donations.each do |donation| %>
-
-              <tr>
-                <td>
-                  <strong>#<%= donation.id %></strong>
-                </td>
-
-                <td>
-                  <%= donation.recipient&.title || "N/A" %>
-                </td>
-
-                <td>
-                  <span class="status-badge">
-                    Collection Required
-                  </span>
-                </td>
-
-                <td>
-                  <%= link_to "View Donation",
-                        donation_path(donation),
-                        class: "view-button" %>
-                </td>
-              </tr>
-
-            <% end %>
-          </tbody>
-
-        </table>
-      </div>
-
-    <% else %>
-
-      <div class="empty-state">
-        <p>No donations assigned to this pickup.</p>
-      </div>
-
-    <% end %>
-
-  </div>
-
 </div>
