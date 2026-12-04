@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import Swal from "sweetalert2"
 
 export default class extends Controller {
   static targets = ["choice", "input", "video", "captureButton", "cancelButton", "previewBox", "preview", "submitButton"]
@@ -9,7 +10,12 @@ export default class extends Controller {
         video: { facingMode: "environment" }
       })
     } catch (error) {
-      alert("Camera not available")
+      Swal.fire({
+        title: "Camera not available",
+        text: "Please allow camera access or upload an image instead.",
+        icon: "error",
+        confirmButtonColor: "#212529"
+      })
       return
     }
 
