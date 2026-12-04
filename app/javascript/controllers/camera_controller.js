@@ -29,10 +29,8 @@ export default class extends Controller {
     canvas.toBlob((blob) => {
       const file = new File([blob], `photo-${Date.now()}.jpg`, { type: "image/jpeg" })
 
+      // For now, only one photo per item: the new photo replaces any selected file.
       const dataTransfer = new DataTransfer()
-      for (const existingFile of this.inputTarget.files) {
-        dataTransfer.items.add(existingFile)
-      }
       dataTransfer.items.add(file)
       this.inputTarget.files = dataTransfer.files
 
@@ -52,17 +50,13 @@ export default class extends Controller {
   }
 
   updateStatus() {
-    const count = this.inputTarget.files.length
-
-    if (count === 0) {
+    // One photo per item for now
+    if (this.inputTarget.files.length === 0) {
       this.statusTarget.textContent = ""
       this.startButtonTarget.textContent = "Take photo"
-    } else if (count === 1) {
-      this.statusTarget.textContent = "1 photo ready"
-      this.startButtonTarget.textContent = "Add another image"
     } else {
-      this.statusTarget.textContent = `${count} photos ready`
-      this.startButtonTarget.textContent = "Add another image"
+      this.statusTarget.textContent = "1 photo ready"
+      this.startButtonTarget.textContent = "Retake photo"
     }
   }
 

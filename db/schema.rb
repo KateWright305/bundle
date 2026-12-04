@@ -94,6 +94,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_225507) do
     t.datetime "updated_at", null: false
     t.bigint "donation_id"
     t.bigint "user_id", null: false
+    t.string "analysis_status", default: "pending", null: false
     t.index ["donation_id"], name: "index_items_on_donation_id"
     t.index ["user_id"], name: "index_items_on_user_id"
   end
