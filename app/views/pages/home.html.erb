@@ -4,24 +4,20 @@
 
       <div class="text-center my-5">
         <h1 class="display-3 fw-bold">Bundle</h1>
-        <p class="h4 mb-4">Easiest way to donate!</p>
+        <p class="h4 mb-4">Make room for good.</p>
         <%= link_to "Donate", items_path, class: "btn btn-dark" %>
       </div>
-
-      <ul class="nav justify-content-center border-top border-bottom mb-4">
-        <li class="nav-item"><%= link_to "Home", root_path, class: "nav-link text-dark fw-bold" %></li>
-        <li class="nav-item"><%= link_to "My Donations", donations_path, class: "nav-link text-muted" %></li>
-      </ul>
 
       <div class="card shadow-sm border-0 p-4 text-center mb-4">
         <h5 class="fw-bold">Welcome to Bundle App!</h5>
         <p class="text-muted mb-2">
-          Every donation makes a difference.
-          Together, we can bring hope, support
-          communities, and change lives.
+          Donating your pre-loved items has never been easier.
+          With Bundle, simply take a photo of the things you want to donate
+          and choose a pickup date. We'll find the local organisations
+          that need them most and take care of the rest.
         </p>
-        <p class="text-muted mb-0">
-          Your generosity can create a better tomorrow.
+        <p class="fw-bold mb-0">
+          Less waste. More impact. Stronger community.
         </p>
       </div>
 
@@ -32,8 +28,8 @@
         <div class="col-6">
           <div class="card shadow-sm border-0 p-3 text-center h-100">
             <i class="fa-solid fa-camera fa-2x mb-2"></i>
-            <p class="fw-bold mb-1">1. Donate</p>
-            <p class="small text-muted mb-0">Take a photo of your item, our AI recognises it.</p>
+            <p class="fw-bold mb-1">1. Upload</p>
+            <p class="small text-muted mb-0">Take or upload a photo of the items you'd like to donate. We'll help identify them for you.</p>
           </div>
         </div>
 
@@ -41,7 +37,7 @@
           <div class="card shadow-sm border-0 p-3 text-center h-100">
             <i class="fa-solid fa-handshake fa-2x mb-2"></i>
             <p class="fw-bold mb-1">2. Match</p>
-            <p class="small text-muted mb-0">We find the organisations in Montreal that need it.</p>
+            <p class="small text-muted mb-0">We'll find local charitable organisations that can get your items to the people who need them.</p>
           </div>
         </div>
 
@@ -49,7 +45,7 @@
           <div class="card shadow-sm border-0 p-3 text-center h-100">
             <i class="fa-solid fa-truck fa-2x mb-2"></i>
             <p class="fw-bold mb-1">3. Collect</p>
-            <p class="small text-muted mb-0">Choose a date and we pick up your items.</p>
+            <p class="small text-muted mb-0">Choose a pickup date that suits you, and we'll collect your donations from your doorstep.</p>
           </div>
         </div>
 
@@ -57,9 +53,15 @@
           <div class="card shadow-sm border-0 p-3 text-center h-100">
             <i class="fa-solid fa-circle-check fa-2x mb-2"></i>
             <p class="fw-bold mb-1">4. Confirm</p>
-            <p class="small text-muted mb-0">Your items get a second life!</p>
+            <p class="small text-muted mb-0">We'll make sure you have all the information you need ahead of collection!</p>
           </div>
         </div>
+      </div>
+
+      <div class="text-center my-5">
+        <p class="h5 fw-bold mb-1">Give your things a second life.</p>
+        <p class="text-muted mb-3">Start donating today.</p>
+        <%= link_to "Donate", items_path, class: "btn btn-dark" %>
       </div>
 
     </div>
