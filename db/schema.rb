@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_225507) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_165304) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -107,7 +107,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_225507) do
     t.string "time_slot"
     t.string "address"
     t.string "postal_code"
-    t.string "city"
     t.index ["driver_id"], name: "index_pickups_on_driver_id"
   end
 
@@ -117,6 +116,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_225507) do
     t.text "overview"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "website_url"
+    t.string "logo"
   end
 
   create_table "solid_cable_messages", force: :cascade do |t|
