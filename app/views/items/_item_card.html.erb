@@ -5,9 +5,9 @@
     <div class="bg-light rounded p-4 text-center">No photo</div>
   <% end %>
 
-  <%# Hidden until the donor clicks "Analyse items". This only shows results saved earlier. %>
-  <%# TODO: When analysis moves to a background job, update this block automatically (polling or Turbo updates). %>
-  <div class="d-none mt-1" data-reveal-target="analysis">
+  <%# The analysis runs when the item is added, so the results are shown straight away. %>
+  <%# TODO: When analysis moves to a background job, update this block automatically (Turbo Streams, see #75). %>
+  <div class="mt-1">
     <% if item.analysis_status_completed? %>
       <p class="small fw-bold mb-0"><%= item.name %></p>
       <p class="small mb-0"><%= item.condition %></p>
