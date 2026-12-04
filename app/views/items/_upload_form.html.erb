@@ -2,20 +2,32 @@
   <%= f.error_notification %>
 
   <div class="mb-3">
-    <%= f.input :photos, as: :file,
-                label: "Upload an image of your item to donate:",
-                input_html: { name: "item[photos][]", accept: "image/*",
-                data: { camera_target: "input", action: "change->camera#fileUploaded" } } %>
 
+    <!-- Choice: upload a file OR take a photo. Hidden when the camera is open or a photo is chosen. -->
+    <div data-camera-target="choice">
+      <%= f.input :photos, as: :file,
+                  label: "Upload an image of your item to donate:",
+                  input_html: { name: "item[photos][]", accept: "image/*",
+                  data: { camera_target: "input", action: "change->camera#updateStatus" } } %>
+
+      <p class="text-center text-muted my-2">or</p>
+
+      <div class="text-center">
+        <button type="button" class="btn btn-dark" data-action="click->camera#start">Take photo</button>
+      </div>
+    </div>
+
+    <!-- Camera -->
     <video data-camera-target="video" class="w-100 rounded mb-2 d-none" autoplay playsinline></video>
-
-    <img data-camera-target="preview" class="w-100 rounded mb-2 d-none" alt="Photo preview">
-
-    <p class="small text-muted mb-2" data-camera-target="status"></p>
-
-    <button type="button" class="btn btn-dark" data-camera-target="startButton" data-action="click->camera#start">Take photo</button>
     <button type="button" class="btn btn-dark d-none" data-camera-target="captureButton" data-action="click->camera#capture">Capture</button>
     <button type="button" class="btn btn-outline-dark d-none" data-camera-target="cancelButton" data-action="click->camera#cancel">Cancel</button>
+
+    <!-- Preview of the chosen photo, with a cross to remove it -->
+    <div class="position-relative d-none" data-camera-target="previewBox">
+      <img data-camera-target="preview" class="w-100 rounded" alt="Photo preview">
+      <button type="button" class="btn-close bg-white position-absolute top-0 end-0 m-2" aria-label="Remove photo" data-action="click->camera#removePhoto"></button>
+    </div>
+
   </div>
 
   <%= f.button :submit, "Add item", class: "btn btn-dark d-none",
