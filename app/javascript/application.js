@@ -4,3 +4,16 @@ import "controllers"
 import "@popperjs/core"
 import "bootstrap"
 import "flatpickr"
+import Swal from "sweetalert2"
+
+Turbo.config.forms.confirm = (message) => {
+  return Swal.fire({
+    title: message,
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, remove",
+    cancelButtonText: "Cancel",
+    confirmButtonColor: "#212529",
+    cancelButtonColor: "#6c757d"
+  }).then((result) => result.isConfirmed)
+}
