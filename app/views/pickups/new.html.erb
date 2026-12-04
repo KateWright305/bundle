@@ -1,96 +1,102 @@
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6" data-controller="pickup">
 
-<div class="collect-page" data-controller="pickup">
-  <h1>Schedule a Collection</h1>
+      <ul class="nav nav-tabs mb-4">
+        <li class="nav-item"><span class="nav-link disabled">Donate</span></li>
+        <li class="nav-item"><span class="nav-link disabled">Match</span></li>
+        <li class="nav-item"><span class="nav-link active">Collect</span></li>
+        <li class="nav-item"><span class="nav-link disabled">Confirm</span></li>
+      </ul>
 
-  <% if @pickup.errors.any? %>
-    <div class="errors">
-      <% @pickup.errors.full_messages.each do |message| %>
-        <p><%= message %></p>
+      <% if @pickup.errors.any? %>
+        <div class="text-danger">
+          <% @pickup.errors.full_messages.each do |message| %>
+            <p><%= message %></p>
+          <% end %>
+        </div>
       <% end %>
-    </div>
-  <% end %>
 
-  <%= form_with model: @pickup, local: true do |f| %>
-    <!-- Donations-->
-    <% Array(@donation_ids).each do |donation_id| %>
-      <%= hidden_field_tag "donation_ids[]", donation_id %>
-    <% end %>
+      <%= form_with model: @pickup, local: true do |f| %>
+        <!-- Donations-->
+        <% Array(@donation_ids).each do |donation_id| %>
+          <%= hidden_field_tag "donation_ids[]", donation_id %>
+        <% end %>
 
-    <!-- Driver-->
-    <%= f.hidden_field :driver_id %>
+        <!-- Driver-->
+        <%= f.hidden_field :driver_id %>
 
-    <!-- Collection Date -->
-    <div class="time-card">
-      <h3>Choose a collection date</h3>
+        <!-- Collection Date -->
+        <h5>Choose a collection date:</h5>
 
-      <%= f.text_field :collection_date,
-        placeholder: "Select an available date",
-        required: true,
-        class: "date-input",
-        style: "border: 1px solid lightblue;",
-        id: "collection_date",
-        autocomplete: "off" %>
+        <%= f.text_field :collection_date,
+              placeholder: "Select an available date",
+              required: true,
+              class: "form-control",
+              id: "collection_date",
+              autocomplete: "off" %>
 
-      <p class="available-info">
-        Our current available days for collection are Sundays and Fridays!
-      </p>
-    </div>
+        <p class="small text-muted mt-2">
+          Our current available days for collection are Sundays and Fridays!
+        </p>
 
-    <!-- Time Slot -->
-    <div class="time-card">
-      <h3>Choose a timeslot</h3>
-      <div class="time-options">
-        <label class="time-option">
-          <%= f.radio_button :time_slot,
-                "9 a.m. - 12 p.m.",
-                checked: true,
-                required: true %>
-          <span>Morning (9am - 12pm)</span>
-        </label>
-        <label class="time-option">
-          <%= f.radio_button :time_slot,
-                "2 p.m. - 7 p.m.",
-                required: true %>
-          <span>Afternoon (2pm - 7pm)</span>
-        </label>
+        <hr class="my-4">
 
-      </div>
-    </div>
+        <!-- Time Slot -->
+        <h5>Choose a timeslot:</h5>
 
-    <!-- Collection Address -->
-    <div class="address-card"
-         data-controller="address-autocomplete"
-         data-address-autocomplete-api-key-value="<%= ENV['GEOAPIFY_API_KEY'] %>">
-      <h3>Review or update the collection address</h3>
-
-      <div class="row g-2">
-        <div class="col-md-8">
-          <%= f.text_field :address,
-                placeholder: "Street address",
-                required: true,
-                autocomplete: "off",
-                class: "form-control",
-                data: {
-                  address_autocomplete_target: "input",
-                  action: "input->address-autocomplete#search"
-                } %>
-          <div class="list-group" data-address-autocomplete-target="results"></div>
+        <div class="time-options">
+          <label class="time-option">
+            <%= f.radio_button :time_slot,
+                  "9 a.m. - 12 p.m.",
+                  checked: true,
+                  required: true %>
+            <span>Morning (9am - 12pm)</span>
+          </label>
+          <label class="time-option">
+            <%= f.radio_button :time_slot,
+                  "2 p.m. - 7 p.m.",
+                  required: true %>
+            <span>Afternoon (2pm - 7pm)</span>
+          </label>
         </div>
 
-        <div class="col-md-4">
-          <%= f.text_field :postal_code,
-                placeholder: "Postal code",
-                required: true,
-                class: "form-control",
-                data: { address_autocomplete_target: "postalCode" } %>
+        <hr class="my-4">
+
+        <!-- Collection Address -->
+        <div data-controller="address-autocomplete"
+             data-address-autocomplete-api-key-value="<%= ENV['GEOAPIFY_API_KEY'] %>">
+          <h5>Review or update the collection address:</h5>
+
+          <div class="row g-2">
+            <div class="col-md-8">
+              <%= f.text_field :address,
+                    placeholder: "Street address",
+                    required: true,
+                    autocomplete: "off",
+                    class: "form-control",
+                    data: {
+                      address_autocomplete_target: "input",
+                      action: "input->address-autocomplete#search"
+                    } %>
+              <div class="list-group" data-address-autocomplete-target="results"></div>
+            </div>
+
+            <div class="col-md-4">
+              <%= f.text_field :postal_code,
+                    placeholder: "Postal code",
+                    required: true,
+                    class: "form-control",
+                    data: { address_autocomplete_target: "postalCode" } %>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <div class="confirm-container">
-      <%= f.submit "Confirm",
-            class: "confirm-button" %>
-    </div>
-  <% end %>
+        <div class="text-center mt-5">
+          <%= f.submit "Confirm", class: "btn btn-dark" %>
+        </div>
+      <% end %>
 
+    </div>
+  </div>
 </div>
