@@ -4,13 +4,6 @@
     <!-- Left: brand -->
     <%= link_to "Bundle", root_path, class: "navbar-brand fw-bold" %>
 
-    <!-- Middle: navigation links -->
-    <div class="d-flex">
-      <%= link_to "Home", root_path, class: "nav-link me-3" %>
-      <%= link_to "Donate", items_path, class: "nav-link me-3" %>
-      <%= link_to "Matches", donations_path, class: "nav-link" %>
-    </div>
-
     <% if user_signed_in? %>
       <!-- Right: profile and log out -->
       <div class="d-flex align-items-center">
