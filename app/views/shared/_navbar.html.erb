@@ -6,7 +6,7 @@
       <div class="d-flex align-items-center">
         <i class="fa-solid fa-circle-user fa-2x me-2"></i>
         <div>
-          <p class="mb-0 fw-bold">Hi, <%= current_user.fullname.split.first %></p>
+          <p class="mb-0 fw-bold">Hi, <%= current_user.email.split("@").first %></p>
           <%= link_to "See profile", edit_user_registration_path, class: "small text-muted" %>
         </div>
       </div>

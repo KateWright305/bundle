@@ -106,6 +106,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_225507) do
     t.string "time_slot"
     t.string "address"
     t.string "postal_code"
+    t.string "city"
     t.index ["driver_id"], name: "index_pickups_on_driver_id"
   end
 
