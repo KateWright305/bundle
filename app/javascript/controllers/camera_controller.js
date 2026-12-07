@@ -68,7 +68,19 @@ export default class extends Controller {
   }
 
   updateStatus() {
-    const file = this.inputTarget.files[0]
+    let file = this.inputTarget.files[0]
+
+    // Cloudinary refuses photos bigger than 10 MB
+    if (file !== undefined && file.size > 10 * 1024 * 1024) {
+      Swal.fire({
+        title: "Photo too large",
+        text: "Please choose a photo smaller than 10 MB.",
+        icon: "warning",
+        confirmButtonColor: "#212529"
+      })
+      this.inputTarget.value = ""
+      file = undefined
+    }
 
     if (file === undefined) {
       this.choiceTarget.classList.remove("d-none")
