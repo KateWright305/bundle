@@ -50,23 +50,25 @@ bedding = Category.find_by!(name: "Bedding & Linens")
 puts "Creating users..."
 
 user1 = User.create!(
+  first_name: "James",
   email: "james@example.com",
   password: "password123",
   address: "123 Example Street, Montreal",
 )
 
 user2 = User.create!(
+  first_name: "Sarah",
   email: "sarah@example.com",
   password: "password123",
   address: "456 Example Street, Montreal",
 )
 
 user3 = User.create!(
+  first_name: "Daniel",
   email: "daniel@example.com",
   password: "password123",
   address: "789 Example Street, Montreal",
 )
-
 puts "Creating recipients..."
 
 # Real Montreal charities.

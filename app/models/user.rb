@@ -6,4 +6,6 @@ class User < ApplicationRecord
 
   has_many :donations, through: :items
   has_many :items
+
+  validates :first_name, presence: true
 end
