@@ -14,6 +14,7 @@ class ItemsController < ApplicationController
   # GET /items/new
   def new
     @item = Item.new
+    authorize @item
   end
 
   # GET /items/1/edit
@@ -24,6 +25,7 @@ class ItemsController < ApplicationController
   def create
     @item = Item.new(item_params)
     @item.user = current_user
+    authorize @item
 
     if @item.save
       # TODO: Move item analysis into a background job.
@@ -52,8 +54,9 @@ class ItemsController < ApplicationController
 
   private
     def set_item
-      # Only the items of the logged-in user can be found
-      @item = current_user.items.find(params.expect(:id))
+      @item = Item.find(params.expect(:id))
+      # ItemPolicy checks that the logged-in user owns this item
+      authorize @item
     end
 
     def item_params
