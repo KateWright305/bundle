@@ -3,12 +3,17 @@ class ApplicationController < ActionController::Base
   include Pundit::Authorization
 
   before_action :authenticate_user!
+  before_action :configure_permitted_parameters, if: :devise_controller?
 
-  # When a policy says no, Pundit raises Pundit::NotAuthorizedError.
-  # Instead of showing an error page, we send the user back with a message.
+  # Handle Pundit authorization errors
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
   private
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:first_name])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:first_name])
+  end
 
   def user_not_authorized
     flash[:alert] = "You are not allowed to do this."
