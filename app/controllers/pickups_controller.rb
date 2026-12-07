@@ -1,15 +1,19 @@
 class PickupsController < ApplicationController
   def index
-    @pickups = Pickup.includes(:driver, :donations)
+    # policy_scope uses PickupPolicy::Scope: only the logged-in user's pickups
+    @pickups = policy_scope(Pickup).includes(:driver, :donations)
   end
 
   def show
     @pickup = Pickup.includes(:driver, donations: :recipient)
                     .find(params[:id])
+    # PickupPolicy checks that this pickup holds items of the logged-in user
+    authorize @pickup
   end
 
   def new
     @pickup = Pickup.new
+    authorize @pickup
     @pickup.driver = Driver.order("RANDOM()").first
 
     @donation_ids = params[:donation_ids]
@@ -17,10 +21,12 @@ class PickupsController < ApplicationController
 
   def create
     @pickup = Pickup.new(pickup_params)
+    authorize @pickup
 
     donation_ids = Array(params[:donation_ids])
 
-    selected_donations = Donation.where(
+    # Only the logged-in user's donations can be added to the pickup
+    selected_donations = current_user.donations.where(
       id: donation_ids,
       pickup_id: nil,
       is_arrange_collection: false
@@ -61,10 +67,12 @@ class PickupsController < ApplicationController
   private
 
   def load_donations
-    @donations = Donation.where(
+    # distinct: user.donations goes through items, so a donation
+    # with 3 items would come back 3 times without it
+    @donations = current_user.donations.where(
       pickup_id: nil,
       is_arrange_collection: false
-    ).includes(:recipient)
+    ).distinct.includes(:recipient)
   end
 
   def pickup_params
