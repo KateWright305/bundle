@@ -16,10 +16,13 @@ class DonationsController < ApplicationController
 
   def show
     @donation = Donation.find(params[:id])
+    # DonationPolicy checks that this donation holds items of the logged-in user
+    authorize @donation
   end
 
   def new
     @donation = Donation.new
+    authorize @donation
   end
 
   def create
