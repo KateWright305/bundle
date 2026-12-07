@@ -76,3 +76,5 @@ end
 gem "ruby-vips"
 gem "cloudinary"
 gem "ruby_llm"
+
+gem "pundit", "~> 2.5"

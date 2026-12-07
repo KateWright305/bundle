@@ -5,7 +5,7 @@ class DonationsController < ApplicationController
     @pairs = {}
 
     @items.each do |item|
-      recipient = Recipient.joins(:categories).where(categories: { id: item.category_ids }).first
+      recipient = best_recipient_for(item)
       next unless recipient
 
       @matches[recipient] ||= []
@@ -16,10 +16,13 @@ class DonationsController < ApplicationController
 
   def show
     @donation = Donation.find(params[:id])
+    # DonationPolicy checks that this donation holds items of the logged-in user
+    authorize @donation
   end
 
   def new
     @donation = Donation.new
+    authorize @donation
   end
 
   def create
@@ -51,5 +54,17 @@ class DonationsController < ApplicationController
     end
 
     redirect_to new_pickup_path(donation_ids: donation_ids)
+  end
+
+  private
+
+  def best_recipient_for(item)
+
+    candidates = Recipient.joins(:categories).where(categories: { id: item.category_ids }).distinct.to_a
+
+    fewest_categories = candidates.map { |recipient| recipient.categories.count }.min
+    specialists = candidates.select { |recipient| recipient.categories.count == fewest_categories }
+
+    specialists.min_by { |recipient| recipient.donations.where.not(pickup_id: nil).count }
   end
 end
