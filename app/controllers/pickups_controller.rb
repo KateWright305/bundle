@@ -7,7 +7,6 @@ class PickupsController < ApplicationController
   def show
     @pickup = Pickup.includes(:driver, donations: :recipient)
                     .find(params[:id])
-    # PickupPolicy checks that this pickup holds items of the logged-in user
     authorize @pickup
   end
 
