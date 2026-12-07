@@ -1,6 +1,7 @@
 class DonationsController < ApplicationController
   def index
-    @items = current_user.items.where(donation_id: nil)
+    # Items not in a donation yet, and not removed from the Match page by the user
+    @items = current_user.items.where(donation_id: nil, removed_from_match: false)
     @matches = {}
     @pairs = {}
 

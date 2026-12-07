@@ -1,8 +1,9 @@
 Rails.application.routes.draw do
   resources :items do
-    # DELETE /items/destroy_all : removes several items at once (no item id in the URL)
+    # PATCH /items/remove_all_from_match : takes several items off the Match page
+    # at once (no item id in the URL). The items are not deleted.
     collection do
-      delete :destroy_all
+      patch :remove_all_from_match
     end
   end
   resources :recipients

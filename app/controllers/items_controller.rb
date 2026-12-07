@@ -41,25 +41,35 @@ class ItemsController < ApplicationController
   end
 
   # PATCH/PUT /items/1
+  # Used by the ✕ on the Match page: it sends removed_from_match: true.
+  # The item is not deleted. It stays on the Donate page.
   def update
+    if @item.update(item_params)
+      redirect_to donations_path, status: :see_other, notice: "Item removed from your matches. Add an item to scan."
+    else
+      redirect_to donations_path, status: :see_other, alert: "We couldn't remove this item."
+    end
   end
 
   # DELETE /items/1
   def destroy
     @item.destroy
-    redirect_to items_path, status: :see_other, notice: "Item removed."
+    # Go back to the page the user clicked from (Donate page or Match page).
+    # If the browser doesn't tell us that page, go to the Donate page.
+    redirect_back_or_to items_path, status: :see_other, notice: "Item removed. Add an item to scan."
   end
 
-  # DELETE /items/destroy_all
-  # Removes all the items of one charity card on the Match page.
+  # PATCH /items/remove_all_from_match
+  # Takes all the items of one charity card off the Match page.
+  # The items are not deleted: they stay on the Donate page.
   # The button sends the ids of those items in params[:item_ids].
-  def destroy_all
-    # current_user.items: a user can only remove their own items.
-    # donation_id: nil: items already in a donation are kept.
+  def remove_all_from_match
+    # current_user.items: a user can only change their own items.
+    # donation_id: nil: items already in a donation are not changed.
     items = current_user.items.where(id: params[:item_ids], donation_id: nil)
-    items.destroy_all
+    items.update_all(removed_from_match: true)
 
-    redirect_to donations_path, status: :see_other, notice: "Items removed. Add an item to scan."
+    redirect_to donations_path, status: :see_other, notice: "Items removed from your matches. Add an item to scan."
   end
 
   private
@@ -69,6 +79,6 @@ class ItemsController < ApplicationController
     end
 
     def item_params
-      params.require(:item).permit(photos: [])
+      params.require(:item).permit(:removed_from_match, photos: [])
     end
 end
