@@ -1,7 +1,8 @@
 class DonationsController < ApplicationController
   def index
-    # Items not in a donation yet, and not removed from the Match page by the user
-    @items = current_user.items.where(donation_id: nil, removed_from_match: false)
+    # Ids of the items the user took off the Match page with the ✕ (see ItemsController#remove_from_match)
+    removed_ids = session[:removed_from_match] || []
+    @items = current_user.items.where(donation_id: nil).where.not(id: removed_ids)
     @matches = {}
     @pairs = {}
 

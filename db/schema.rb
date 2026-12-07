@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_205521) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_224343) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -95,7 +95,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_205521) do
     t.bigint "donation_id"
     t.bigint "user_id", null: false
     t.string "analysis_status", default: "pending", null: false
-    t.boolean "removed_from_match", default: false, null: false
     t.index ["donation_id"], name: "index_items_on_donation_id"
     t.index ["user_id"], name: "index_items_on_user_id"
   end
