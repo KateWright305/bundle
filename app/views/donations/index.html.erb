@@ -2,12 +2,7 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-6">
 
-      <ul class="nav nav-tabs mb-4">
-        <li class="nav-item"><span class="nav-link disabled">Donate</span></li>
-        <li class="nav-item"><span class="nav-link active">Match</span></li>
-        <li class="nav-item"><span class="nav-link disabled">Collect</span></li>
-        <li class="nav-item"><span class="nav-link disabled">Confirm</span></li>
-      </ul>
+      <%= render "shared/flow_tabs", active: "match" %>
       <% if @items.empty? %>
         <p class="text-center">A new home awaits! Add some items and we'll match them with
         organisations that would love to give them a second life.</p>

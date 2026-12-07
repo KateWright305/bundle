@@ -4,7 +4,11 @@ class ItemsController < ApplicationController
   # GET /items : the Donate page (form + "Your items")
   def index
     @item = Item.new
-    @items = current_user.items.where(donation_id: nil)
+    # Items not given away yet: no donation, or a pending donation
+    # (no pickup and not a drop-off yet).
+    @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)
+    # true if the user has opened the Match page and has not changed their items since
+    @items_submitted = session[:items_submitted]
   end
 
   # GET /items/1
@@ -26,6 +30,11 @@ class ItemsController < ApplicationController
     @item.user = current_user
 
     if @item.save
+      # The items changed, so the user must click "Submit items" again,
+      # and the old pending donations no longer match the items.
+      session.delete(:items_submitted)
+      current_user.clear_pending_donations
+
       # TODO: Move item analysis into a background job.
       # Replace the synchronous service call with:
       # ItemAnalysisJob.perform_later(@item.id)
@@ -35,7 +44,8 @@ class ItemsController < ApplicationController
         redirect_to items_path, alert: "Item added, but we couldn't analyse the photo."
       end
     else
-      @items = current_user.items.where(donation_id: nil)
+      # Same list as in index: no donation, or a pending donation
+      @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)
       render :index, status: :unprocessable_entity
     end
   end
@@ -46,7 +56,11 @@ class ItemsController < ApplicationController
 
   # DELETE /items/1
   def destroy
+    # Clear pending donations first, while this item still links to its donation.
+    # The items changed, so the user must click "Submit items" again.
+    current_user.clear_pending_donations
     @item.destroy
+    session.delete(:items_submitted)
     redirect_to items_path, status: :see_other, notice: "Item removed."
   end
 

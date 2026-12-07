@@ -6,4 +6,23 @@ class User < ApplicationRecord
 
   has_many :donations, through: :items
   has_many :items
+
+  # Ids of this user's pending donations (no pickup and not a drop-off yet).
+  # These are the donations from their last "Arrange a collection".
+  def pending_donation_ids
+    all_pending_ids = Donation.where(pickup_id: nil, is_drop_off: false).pluck(:id)
+    # Only this user's: the pending donations their items belong to
+    items.where(donation_id: all_pending_ids).pluck(:donation_id).uniq
+  end
+
+  # Removes this user's pending donations, so their items have no donation
+  # again and can be matched again. Confirmed pickups and drop-offs are never touched.
+  def clear_pending_donations
+    Donation.transaction do
+      my_pending_ids = pending_donation_ids
+
+      items.where(donation_id: my_pending_ids).update_all(donation_id: nil)
+      Donation.where(id: my_pending_ids).destroy_all
+    end
+  end
 end

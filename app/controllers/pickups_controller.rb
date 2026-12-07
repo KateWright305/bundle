@@ -11,25 +11,22 @@ class PickupsController < ApplicationController
   def new
     @pickup = Pickup.new
     @pickup.driver = Driver.order("RANDOM()").first
-
-    @donation_ids = params[:donation_ids]
   end
 
   def create
     @pickup = Pickup.new(pickup_params)
 
-    donation_ids = Array(params[:donation_ids])
+    # Only the logged-in user's pending donations, from their last "Arrange a collection"
+    selected_donations = Donation.where(id: current_user.pending_donation_ids)
 
-    selected_donations = Donation.where(
-      id: donation_ids,
-      pickup_id: nil,
-      is_arrange_collection: false
-    )
+    # Nothing to collect (e.g. /pickups/new was opened directly): don't save an empty pickup
+    if selected_donations.empty?
+      redirect_to donations_path, alert: "There are no matched items to collect. Please arrange a collection first."
+      return
+    end
 
     if @pickup.collection_date.blank? || @pickup.address.blank? || @pickup.postal_code.blank?
       @pickup.errors.add(:collection_date, "is required.")
-      @donation_ids = donation_ids
-      load_donations
       render :new, status: :unprocessable_entity
       return
     end
@@ -44,6 +41,10 @@ class PickupsController < ApplicationController
 
     end
 
+    # The donation is finished, so the next one starts fresh:
+    # the Match tab is grey on the Upload page until "Submit items" is clicked.
+    session.delete(:items_submitted)
+
     redirect_to pickup_path(@pickup),
                 notice: "Pickup successfully created."
 
@@ -51,21 +52,11 @@ class PickupsController < ApplicationController
     Rails.logger.error "PICKUP ERROR: #{e.message}"
 
     @pickup.errors.add(:base, e.message)
-    @donation_ids = Array(params[:donation_ids])
-
-    load_donations
 
     render :new, status: :unprocessable_entity
   end
 
   private
-
-  def load_donations
-    @donations = Donation.where(
-      pickup_id: nil,
-      is_arrange_collection: false
-    ).includes(:recipient)
-  end
 
   def pickup_params
     params.require(:pickup).permit(

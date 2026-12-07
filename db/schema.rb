@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_165304) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_194621) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -74,6 +74,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_165304) do
     t.datetime "updated_at", null: false
     t.bigint "recipient_id", null: false
     t.bigint "pickup_id"
+    t.boolean "is_drop_off", default: false, null: false
     t.index ["pickup_id"], name: "index_donations_on_pickup_id"
     t.index ["recipient_id"], name: "index_donations_on_recipient_id"
   end

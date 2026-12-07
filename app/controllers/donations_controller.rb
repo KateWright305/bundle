@@ -1,6 +1,12 @@
 class DonationsController < ApplicationController
   def index
-    @items = current_user.items.where(donation_id: nil)
+    # Remember that the user has reached the Match page, so the Match tab
+    # stays clickable on the Upload page until their items change.
+    session[:items_submitted] = true
+
+    # Items not given away yet: no donation, or a pending donation
+    # (no pickup and not a drop-off yet).
+    @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)
     @matches = {}
     @pairs = {}
 
@@ -26,6 +32,10 @@ class DonationsController < ApplicationController
     pairs = params[:matches]
     return redirect_to(donations_path, alert: "No matches to arrange.") if pairs.blank?
 
+    # Replace any pending donations from an earlier "Arrange a collection",
+    # so every item has no donation again before we create the new ones.
+    current_user.clear_pending_donations
+
     items_by_recipient = {}
 
     pairs.each do |item_id, recipient_id|
@@ -41,15 +51,13 @@ class DonationsController < ApplicationController
       items_by_recipient[recipient] << item
     end
 
-    donation_ids = []
-
     Donation.transaction do
       items_by_recipient.each do |recipient, items|
-        donation = Donation.create!(recipient: recipient, items: items)
-        donation_ids << donation.id
+        Donation.create!(recipient: recipient, items: items)
       end
     end
 
-    redirect_to new_pickup_path(donation_ids: donation_ids)
+    # The Collect page finds these new pending donations itself (current_user.pending_donation_ids)
+    redirect_to new_pickup_path
   end
 end
