@@ -50,6 +50,18 @@ class ItemsController < ApplicationController
     redirect_to items_path, status: :see_other, notice: "Item removed."
   end
 
+  # DELETE /items/destroy_all
+  # Removes all the items of one charity card on the Match page.
+  # The button sends the ids of those items in params[:item_ids].
+  def destroy_all
+    # current_user.items: a user can only remove their own items.
+    # donation_id: nil: items already in a donation are kept.
+    items = current_user.items.where(id: params[:item_ids], donation_id: nil)
+    items.destroy_all
+
+    redirect_to donations_path, status: :see_other, notice: "Items removed. Add an item to scan."
+  end
+
   private
     def set_item
       # Only the items of the logged-in user can be found

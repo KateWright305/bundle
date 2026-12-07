@@ -1,5 +1,10 @@
 Rails.application.routes.draw do
-  resources :items
+  resources :items do
+    # DELETE /items/destroy_all : removes several items at once (no item id in the URL)
+    collection do
+      delete :destroy_all
+    end
+  end
   resources :recipients
   resources :categories
   devise_for :users

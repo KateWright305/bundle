@@ -12,5 +12,13 @@
         </li>
       <% end %>
     </ul>
+
+    <%# Sends the ids of all the items in this card, as params[:item_ids] %>
+    <%= button_to "Remove all items",
+          destroy_all_items_path,
+          method: :delete,
+          params: { item_ids: items.map(&:id) },
+          class: "btn btn-outline-danger btn-sm mt-2",
+          form: { data: { turbo_confirm: "Remove all the items for #{recipient.title}?" } } %>
   </div>
 </div>
