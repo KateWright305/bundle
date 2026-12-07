@@ -7,6 +7,8 @@ class DonationsController < ApplicationController
     # Items not given away yet: no donation, or a pending donation
     # (no pickup and not a drop-off yet).
     @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)
+    # true if the user has clicked "Arrange a collection" and has not changed their items since
+    @has_pending_donations = current_user.pending_donation_ids.any?
     @matches = {}
     @pairs = {}
 

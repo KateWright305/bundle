@@ -9,6 +9,8 @@ class ItemsController < ApplicationController
     @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)
     # true if the user has opened the Match page and has not changed their items since
     @items_submitted = session[:items_submitted]
+    # true if the user has clicked "Arrange a collection" and has not changed their items since
+    @has_pending_donations = current_user.pending_donation_ids.any?
   end
 
   # GET /items/1
