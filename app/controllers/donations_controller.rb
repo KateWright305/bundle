@@ -62,6 +62,6 @@ class DonationsController < ApplicationController
     fewest_categories = candidates.map { |recipient| recipient.categories.count }.min
     specialists = candidates.select { |recipient| recipient.categories.count == fewest_categories }
 
-    specialists.min_by { |recipient| recipient.donations.count }
+    specialists.min_by { |recipient| recipient.donations.where.not(pickup_id: nil).count }
   end
 end
