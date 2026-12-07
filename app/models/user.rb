@@ -4,6 +4,9 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
-  has_many :donations, through: :items
+  # :items must come first, because :donations goes through :items
   has_many :items
+
+  validates :first_name, presence: true
+  has_many :donations, through: :items
 end

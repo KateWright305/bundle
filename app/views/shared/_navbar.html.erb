@@ -9,7 +9,11 @@
       <div class="d-flex align-items-center">
         <i class="fa-solid fa-circle-user fa-2x me-2"></i>
         <div class="me-3">
-          <p class="mb-0 fw-bold">Hi, <%= current_user.email.split("@").first %></p>
+          <% if current_user.first_name.present? %>
+            <p class="mb-0 fw-bold">Hi, <%= current_user.first_name %></p>
+          <% else %>
+            <p class="mb-0 fw-bold">Hi, <%= current_user.email.split("@").first %></p>
+          <% end %>
           <%= link_to "See profile", edit_user_registration_path, class: "small text-muted" %>
         </div>
         <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, title: "Log out" do %>
