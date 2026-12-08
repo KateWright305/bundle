@@ -1,4 +1,7 @@
 <div class="container my-4">
+  <%# Listens for updates to this user's items (sent by ItemAnalysisJob). %>
+  <%# The stream name includes the user, so each user only gets their own item cards. %>
+  <%= turbo_stream_from current_user, :items %>
   <div class="row justify-content-center">
     <div class="col-12 col-md-6">
 
@@ -20,12 +23,7 @@
         </div>
       <% end %>
 
-      <%# Only show Submit items when at least one item has been analysed %>
-      <% if @items.any? { |item| item.analysis_status_completed? } %>
-        <div class="text-center mt-5">
-          <%= link_to "Submit items", donations_path, class: "btn btn-dark" %>
-        </div>
-      <% end %>
+      <%= render "submit_items_button", show_button: @items.any? { |item| item.analysis_status_completed? } %>
 
     </div>
   </div>

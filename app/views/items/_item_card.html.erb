@@ -1,12 +1,16 @@
-<div class="col-4 position-relative">
+<%# dom_id(item) gives a unique id like "item_12". %>
+<%# ItemAnalysisJob uses this id to replace this card when the analysis is finished. %>
+<div id="<%= dom_id(item) %>" class="col-4 position-relative">
   <% if item.photos.attached? %>
-    <%= image_tag item.photos.first, class: "img-fluid rounded" %>
+    <%# rails_blob_path gives a path without a host ("/rails/active_storage/..."). %>
+    <%# When the job renders this card, Rails doesn't know the host, so a full URL would be wrong. %>
+    <%= image_tag rails_blob_path(item.photos.first), class: "img-fluid rounded" %>
   <% else %>
     <div class="bg-light rounded p-4 text-center">No photo</div>
   <% end %>
 
   <%# The analysis runs in a background job (ItemAnalysisJob), so the results may not be ready yet. %>
-  <%# TODO: Update this block automatically when the job finishes (Turbo Streams, see #75). %>
+  <%# When the job finishes, it sends a new version of this card to the page. %>
   <div class="mt-1">
     <% if item.analysis_status_completed? %>
       <p class="small fw-bold mb-0"><%= item.name %></p>

@@ -1,0 +1,10 @@
+<%# The div with id="submit_items" is always on the page, even when the button is hidden. %>
+<%# ItemAnalysisJob replaces it when an analysis finishes, so the button can appear without a refresh. %>
+<div id="submit_items">
+  <%# Only show Submit items when at least one item has been analysed %>
+  <% if show_button %>
+    <div class="text-center mt-5">
+      <%= link_to "Submit items", donations_path, class: "btn btn-dark" %>
+    </div>
+  <% end %>
+</div>
