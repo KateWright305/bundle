@@ -8,9 +8,22 @@
             <%= image_tag item.photos.first, alt: item.name, width: 48, height: 48, class: "rounded object-fit-cover me-3" %>
           <% end %>
           <span><%= item.name %></span>
-          <%= button_to "", item_path(item), method: :delete, class: "btn-close btn-close-small", aria: { label: "Remove item" }, form: { class: "ms-auto", data: { turbo_confirm: "Remove this item?" } } %>
+          <%# Takes the item off the Match page only. It is not deleted and stays on the Donate page. %>
+          <%= button_to "", remove_from_match_item_path(item),
+                method: :patch,
+                class: "btn-close btn-close-small",
+                aria: { label: "Remove item from matches" },
+                form: { class: "ms-auto", data: { turbo_confirm: "Remove #{item.name} from your matches? It will stay in your items." } } %>
         </li>
       <% end %>
     </ul>
+
+    <%# Sends the ids of all the items in this card, as params[:item_ids] %>
+    <%= button_to "Remove all",
+          remove_all_from_match_items_path,
+          method: :patch,
+          params: { item_ids: items.map(&:id) },
+          class: "btn btn-outline-danger btn-sm mt-2",
+          form: { data: { turbo_confirm: "Remove all the items for #{recipient.title} from your matches? They will stay in your items." } } %>
   </div>
 </div>

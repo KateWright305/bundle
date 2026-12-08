@@ -1,8 +1,12 @@
 class ItemsController < ApplicationController
-  before_action :set_item, only: %i[ show edit update destroy ]
+  before_action :set_item, only: %i[ show edit update destroy remove_from_match ]
 
   # GET /items : the Donate page (form + "Your items")
   def index
+    # Back on the Donate page, the items taken off the Match page with the ✕
+    # can be matched again: we empty the list kept in the session.
+    session.delete(:removed_from_match)
+
     @item = Item.new
     # Items not given away yet: no donation, or a pending donation
     # (no pickup and not a drop-off yet).
@@ -20,6 +24,7 @@ class ItemsController < ApplicationController
   # GET /items/new
   def new
     @item = Item.new
+    authorize @item
   end
 
   # GET /items/1/edit
@@ -30,6 +35,7 @@ class ItemsController < ApplicationController
   def create
     @item = Item.new(item_params)
     @item.user = current_user
+    authorize @item
 
     if @item.save
       # The items changed, so the user must click "Submit items" again,
@@ -62,14 +68,46 @@ class ItemsController < ApplicationController
     # The items changed, so the user must click "Submit items" again.
     current_user.clear_pending_donations
     @item.destroy
-    session.delete(:items_submitted)
-    redirect_to items_path, status: :see_other, notice: "Item removed."
+        session.delete(:items_submitted)
+    # Go back to the page the user clicked from (Donate page or Match page).
+    # If the browser doesn't tell us that page, go to the Donate page.
+    redirect_back_or_to items_path, status: :see_other, notice: "Item removed. Add an item to scan."
   end
 
+  # PATCH /items/1/remove_from_match
+  # Used by the ✕ on the Match page. The item is NOT deleted.
+  # We keep its id in the session, and the Match page skips the items listed there.
+  def remove_from_match
+    # The matches changed, so the old pending donations no longer fit.
+    current_user.clear_pending_donations
+
+    session[:removed_from_match] ||= []
+    session[:removed_from_match] << @item.id unless session[:removed_from_match].include?(@item.id)
+
+    redirect_to donations_path, status: :see_other, notice: "Item removed from your matches. It is still in your items."
+  end
+
+  # PATCH /items/remove_all_from_match
+  # Used by the "Remove all" button of one charity card on the Match page.
+  def remove_all_from_match
+    # The matches changed, so the old pending donations no longer fit.
+    current_user.clear_pending_donations
+
+    # current_user.items: a user can only remove their own items
+    ids = current_user.items.where(id: params[:item_ids]).pluck(:id)
+
+    session[:removed_from_match] ||= []
+    session[:removed_from_match] = (session[:removed_from_match] + ids).uniq
+
+    redirect_to donations_path, status: :see_other,
+                                notice: "Items removed from your matches. They are still in your items."
+  end
+  
   private
     def set_item
-      # Only the items of the logged-in user can be found
-      @item = current_user.items.find(params.expect(:id))
+      @item = Item.find(params.expect(:id))
+      # ItemPolicy checks that the logged-in user owns this item
+      authorize @item
     end
 
     def item_params

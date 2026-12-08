@@ -1,25 +1,34 @@
 class PickupsController < ApplicationController
   def index
-    @pickups = Pickup.includes(:driver, :donations)
+    # policy_scope uses PickupPolicy::Scope: only the logged-in user's pickups
+    @pickups = policy_scope(Pickup).includes(:driver, :donations)
   end
 
   def show
     @pickup = Pickup.includes(:driver, donations: :recipient)
                     .find(params[:id])
+    authorize @pickup
   end
 
   def new
     @pickup = Pickup.new
+    authorize @pickup
     @pickup.driver = Driver.order("RANDOM()").first
   end
 
   def create
     @pickup = Pickup.new(pickup_params)
+    authorize @pickup
 
-    # Only the logged-in user's pending donations, from their last "Arrange a collection"
-    selected_donations = Donation.where(id: current_user.pending_donation_ids)
+    # Only the logged-in user's eligible pending donations
+    # from their last "Arrange a collection".
+    selected_donations = current_user.donations.where(
+      id: current_user.pending_donation_ids,
+      pickup_id: nil,
+      is_arrange_collection: false
+    )
 
-    # Nothing to collect (e.g. /pickups/new was opened directly): don't save an empty pickup
+    # Nothing to collect: don't save an empty pickup.
     if selected_donations.empty?
       redirect_to donations_path, alert: "There are no matched items to collect. Please arrange a collection first."
       return

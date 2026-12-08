@@ -1,5 +1,16 @@
 Rails.application.routes.draw do
-  resources :items
+  resources :items do
+    # PATCH /items/:id/remove_from_match : takes one item off the Match page.
+    # member, because it needs the id of one item.
+    member do
+      patch :remove_from_match
+    end
+    # PATCH /items/remove_all_from_match : takes all the items of one charity card
+    # off the Match page. collection, because it works on several items (no id in the URL).
+    collection do
+      patch :remove_all_from_match
+    end
+  end
   resources :recipients
   resources :categories
   devise_for :users

@@ -4,8 +4,10 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
-  has_many :donations, through: :items
+  # :items must come first, because :donations goes through :items
   has_many :items
+  validates :first_name, presence: true
+  has_many :donations, through: :items
 
   # Ids of this user's pending donations (no pickup and not a drop-off yet).
   # These are the donations from their last "Arrange a collection".

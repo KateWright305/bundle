@@ -4,16 +4,21 @@ class DonationsController < ApplicationController
     # stays clickable on the Upload page until their items change.
     session[:items_submitted] = true
 
+    # Ids of the items the user took off the Match page with the ✕ (see ItemsController#remove_from_match)
+    removed_ids = session[:removed_from_match] || []
+
     # Items not given away yet: no donation, or a pending donation
-    # (no pickup and not a drop-off yet).
-    @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)
+    # (no pickup and not a drop-off yet), minus the ones taken off with the ✕.
+    @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids).where.not(id: removed_ids)
     # true if the user has clicked "Arrange a collection" and has not changed their items since
     @has_pending_donations = current_user.pending_donation_ids.any?
+    
+    @items = current_user.items.where(donation_id: nil).where.not(id: removed_ids)
     @matches = {}
     @pairs = {}
 
     @items.each do |item|
-      recipient = Recipient.joins(:categories).where(categories: { id: item.category_ids }).first
+      recipient = best_recipient_for(item)
       next unless recipient
 
       @matches[recipient] ||= []
@@ -24,10 +29,13 @@ class DonationsController < ApplicationController
 
   def show
     @donation = Donation.find(params[:id])
+    # DonationPolicy checks that this donation holds items of the logged-in user
+    authorize @donation
   end
 
   def new
     @donation = Donation.new
+    authorize @donation
   end
 
   def create
@@ -61,5 +69,17 @@ class DonationsController < ApplicationController
 
     # The Collect page finds these new pending donations itself (current_user.pending_donation_ids)
     redirect_to new_pickup_path
+  end
+
+  private
+
+  def best_recipient_for(item)
+
+    candidates = Recipient.joins(:categories).where(categories: { id: item.category_ids }).distinct.to_a
+
+    fewest_categories = candidates.map { |recipient| recipient.categories.count }.min
+    specialists = candidates.select { |recipient| recipient.categories.count == fewest_categories }
+
+    specialists.min_by { |recipient| recipient.donations.where.not(pickup_id: nil).count }
   end
 end
