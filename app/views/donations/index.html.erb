@@ -47,7 +47,9 @@
               <%= button_to "Arrange a collection", donations_path, params: { matches: @pairs }, class: "btn btn-dark w-100 h-100", form: { class: "h-100" } %>
             </div>
             <div class="col-6">
-              <%= link_to "Drop-off myself", recipients_path, class: "btn btn-dark w-100 h-100 d-flex align-items-center justify-content-center" %>
+              <%# Same as "Arrange a collection", plus drop_off: true, so DonationsController#create %>
+              <%# sends the user to the drop-off page instead of the Collect page. %>
+              <%= button_to "Drop-off myself", donations_path, params: { matches: @pairs, drop_off: true }, class: "btn btn-dark w-100 h-100", form: { class: "h-100" } %>
             </div>
           </div>
         <% end %>

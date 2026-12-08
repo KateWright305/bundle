@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_160616) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_205242) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -74,7 +74,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_160616) do
     t.datetime "updated_at", null: false
     t.bigint "recipient_id", null: false
     t.bigint "pickup_id"
-    t.boolean "is_drop_off", default: false, null: false
+    t.bigint "drop_off_id"
+    t.index ["drop_off_id"], name: "index_donations_on_drop_off_id"
     t.index ["pickup_id"], name: "index_donations_on_pickup_id"
     t.index ["recipient_id"], name: "index_donations_on_recipient_id"
   end
@@ -84,6 +85,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_160616) do
     t.string "vehicle"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "drop_offs", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "cancelled", default: false, null: false
+    t.index ["user_id"], name: "index_drop_offs_on_user_id"
   end
 
   create_table "items", force: :cascade do |t|
@@ -313,8 +322,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_160616) do
   add_foreign_key "category_items", "items"
   add_foreign_key "category_recipients", "categories"
   add_foreign_key "category_recipients", "recipients"
+  add_foreign_key "donations", "drop_offs"
   add_foreign_key "donations", "pickups"
   add_foreign_key "donations", "recipients"
+  add_foreign_key "drop_offs", "users"
   add_foreign_key "items", "donations"
   add_foreign_key "items", "users"
   add_foreign_key "pickups", "drivers"

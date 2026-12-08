@@ -8,11 +8,12 @@ class User < ApplicationRecord
   has_many :items
   validates :first_name, presence: true
   has_many :donations, through: :items
+  has_many :drop_offs
 
   # Ids of this user's pending donations (no pickup and not a drop-off yet).
   # These are the donations from their last "Arrange a collection".
   def pending_donation_ids
-    all_pending_ids = Donation.where(pickup_id: nil, is_drop_off: false).pluck(:id)
+    all_pending_ids = Donation.where(pickup_id: nil, drop_off_id: nil).pluck(:id)
     # Only this user's: the pending donations their items belong to
     items.where(donation_id: all_pending_ids).pluck(:donation_id).uniq
   end
