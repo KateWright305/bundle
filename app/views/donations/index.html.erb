@@ -22,7 +22,14 @@
       <% else %>
         <%# Pear block, like the block of the home page %>
         <div class="match-banner text-center mb-4">
-          <p class="h5 mb-0">It's a match! We have found <strong><%= pluralize(@matches.size, "organisation") %></strong> who would
+          <%# Logo heart, animated when the page opens (animation in pages/_match.scss) %>
+          <svg class="match-heart" width="72" height="66" viewBox="0 0 48 44" aria-hidden="true">
+            <path d="M24 42 C24 42 3 29 3 15 C3 8 8.5 3 15 3 C19 3 22 5 24 8 C26 5 29 3 33 3 C39.5 3 45 8 45 15 C45 29 24 42 24 42 Z" fill="#244D3B" />
+            <%# pathLength="1": the smile counts as length 1, so the CSS can draw it from 0 to 1 %>
+            <path class="match-smile" d="M15 20 Q24 28 33 20" pathLength="1" fill="none" stroke="#E0D8F3" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+
+          <p class="h5 mb-0 mt-2">It's a match! We have found <strong><%= pluralize(@matches.size, "organisation") %></strong> who would
           love to find a new home for your items!</p>
         </div>
 

@@ -32,3 +32,17 @@
   color: $gray-500;
   background: transparent;
 }
+
+
+// Small screens: smaller pills so the 4 steps stay on one line
+@media (max-width: 575.98px) {
+  .flow-tabs {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .flow-tabs .nav-link {
+    padding: 6px 10px;
+    font-size: 0.875rem;
+  }
+}
