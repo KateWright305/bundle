@@ -20,8 +20,11 @@
           <%= link_to "Add more items", items_path, class: "btn btn-dark" %>
         </div>
       <% else %>
-        <p class="text-center h5">It's a match! We have found <strong><%= pluralize(@matches.size, "organisation") %></strong> who would
-        love to find a new home for your items!</p>
+        <%# Pear block, like the block of the home page %>
+        <div class="match-banner text-center mb-4">
+          <p class="h5 mb-0">It's a match! We have found <strong><%= pluralize(@matches.size, "organisation") %></strong> who would
+          love to find a new home for your items!</p>
+        </div>
 
         <hr class="my-4">
 

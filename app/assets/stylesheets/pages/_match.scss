@@ -1,0 +1,13 @@
+// Match page (app/views/donations/index.html.erb), with the colours of the design
+
+// "It's a match!" in a pear block, like the block of the home page
+.match-banner {
+  background: $pear;
+  border-radius: $border-radius-xl;
+  padding: 20px;
+}
+
+// Items with no match: light peach, so they look different from the matches
+.no-match-card {
+  background: rgba($peach, 0.35);
+}

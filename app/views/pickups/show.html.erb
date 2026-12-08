@@ -4,10 +4,16 @@
 
       <%= render "shared/flow_tabs", active: "confirm" %>
 
+      <!-- Pear block: the collection is booked -->
+      <div class="confirm-banner text-center mb-4">
+        <i class="fa-solid fa-circle-check fa-2x mb-2"></i>
+        <p class="h5 fw-bold mb-0">Thank you for giving your items a second life!</p>
+      </div>
+
       <!-- Collection details -->
       <h5>Your collection:</h5>
 
-      <div class="card mb-3">
+      <div class="card mb-3 border-0 shadow-sm">
         <div class="card-body">
 
           <div class="d-flex">
@@ -42,24 +48,22 @@
         </div>
       </div>
 
-      <hr class="my-4">
+      <!-- Tips, in a lilac block -->
+      <div class="confirm-tips mt-4">
+        <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready for collection:</h5>
 
-      <!-- Tips -->
-      <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready for collection:</h5>
+        <p>A few simple steps will help make your donation journey as smooth as possible:</p>
 
-      <p>A few simple steps will help make your donation journey as smooth as possible:</p>
-
-      <p><i class="fa-regular fa-circle-check me-2"></i>Give your items a quick clean so they're ready for their new home.</p>
-      <p><i class="fa-regular fa-circle-check me-2"></i>Pack smaller items in bags or boxes.</p>
-      <p><i class="fa-regular fa-circle-check me-2"></i>Clearly label each donation bundle with the name of the receiving organisation.</p>
-      <p><i class="fa-regular fa-circle-check me-2"></i>Make sure your items are easily accessible for collection.</p>
-      <p><i class="fa-regular fa-circle-check me-2"></i>Have everything ready for your scheduled pickup.</p>
-
-      <p class="fw-bold mb-0">Thank you for giving your items a second life!</p>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Give your items a quick clean so they're ready for their new home.</p>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Pack smaller items in bags or boxes.</p>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Clearly label each donation bundle with the name of the receiving organisation.</p>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Make sure your items are easily accessible for collection.</p>
+        <p class="mb-0"><i class="fa-regular fa-circle-check me-2"></i>Have everything ready for your scheduled pickup.</p>
+      </div>
 
       <div class="d-flex justify-content-center flex-wrap gap-2 mt-5">
-        <%= link_to "Go to homepage", root_path, class: "btn btn-dark" %>
-        <%= link_to "My donations", pickups_path, class: "btn btn-dark" %>
+        <%= link_to "Go to homepage", root_path, class: "btn btn-outline-dark" %>
+        <%= link_to "My donations", pickups_path, class: "btn btn-outline-dark" %>
         <%= link_to "Start a new donation", items_path, class: "btn btn-dark" %>
       </div>
 
