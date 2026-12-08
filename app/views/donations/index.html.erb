@@ -13,6 +13,9 @@
       <% elsif @matches.empty? %>
         <p class="text-center h5">Sorry, we haven't found a match for your items.</p>
 
+        <%# All the items have no match: show them with the ecocentre suggestion %>
+        <%= render "donations/no_match", items: @unmatched, show_title: true %>
+
         <div class="text-center mt-4">
           <%= link_to "Add more items", items_path, class: "btn btn-dark" %>
         </div>
@@ -37,6 +40,13 @@
               <%= link_to "Drop-off myself", recipients_path, class: "btn btn-dark w-100 h-100 d-flex align-items-center justify-content-center" %>
             </div>
           </div>
+        <% end %>
+
+        <%# Some items have no match: show them under the buttons, with their own title %>
+        <% if @unmatched.any? %>
+          <h5 class="mt-4">No match for these items:</h5>
+
+          <%= render "donations/no_match", items: @unmatched, show_title: false %>
         <% end %>
 
         <div class="text-center mt-4">

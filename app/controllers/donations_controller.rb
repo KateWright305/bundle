@@ -15,10 +15,17 @@ class DonationsController < ApplicationController
 
     @matches = {}
     @pairs = {}
+    # Items that no organisation accepts (shown in the "no match" card)
+    @unmatched = []
 
     @items.each do |item|
       recipient = best_recipient_for(item)
-      next unless recipient
+
+      # No organisation takes this category: keep the item aside instead of skipping it
+      if recipient.nil?
+        @unmatched << item
+        next
+      end
 
       @matches[recipient] ||= []
       @matches[recipient] << item
@@ -73,7 +80,6 @@ class DonationsController < ApplicationController
   private
 
   def best_recipient_for(item)
-
     candidates = Recipient.joins(:categories).where(categories: { id: item.category_ids }).distinct.to_a
 
     fewest_categories = candidates.map { |recipient| recipient.categories.count }.min

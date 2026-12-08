@@ -1,0 +1,30 @@
+<%# Items that no organisation accepts. We suggest an ecocentre instead. %>
+<%# show_title: false when the page already shows a title above the card %>
+<div class="card mb-3 border-secondary">
+  <div class="card-body">
+    <% if show_title %>
+      <h5 class="card-title fw-bold">No match for these items</h5>
+    <% end %>
+
+    <ul class="list-unstyled mb-3">
+      <% items.each do |item| %>
+        <li class="d-flex align-items-center mb-2">
+          <% if item.photos.attached? %>
+            <%= image_tag item.photos.first, alt: item.name, width: 48, height: 48, class: "rounded object-fit-cover me-3" %>
+          <% end %>
+          <span><%= item.name %></span>
+        </li>
+      <% end %>
+    </ul>
+
+    <p class="mb-2">None of our organisations can take these items right now.
+    You can bring them to one of Montreal's ecocentres, where they can be reused or recycled.</p>
+
+    <%# Map of the 7 ecocentres on the City of Montreal website (listType=map opens the map view). %>
+    <%# target: "_blank" opens it in a new tab, so the user keeps their matches %>
+    <%= link_to "See the ecocentres on a map",
+          "https://montreal.ca/en/places?mtl_content.lieux.type.code=ECOC&orderBy=dc_title&listType=map",
+          target: "_blank", rel: "noopener",
+          class: "btn btn-outline-dark btn-sm" %>
+  </div>
+</div>
