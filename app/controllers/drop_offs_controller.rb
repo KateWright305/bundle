@@ -4,6 +4,11 @@ class DropOffsController < ApplicationController
     @drop_off = DropOff.includes(donations: %i[recipient items]).find(params[:id])
     # DropOffPolicy checks that this drop-off belongs to the logged-in user
     authorize @drop_off
+
+    # Optional contribution card, same as the collection: one donation per charity,
+    # so one match per donation. $2 per donation + $2 service fee
+    @matches_count = @drop_off.donations.size
+    @contribution = (2 * @matches_count) + 2
   end
 
   def new

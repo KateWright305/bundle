@@ -69,12 +69,16 @@
 
         <%= render "shared/confirmation_tips" %>
 
+
         <%# Tips for a drop-off only %>
         <p><i class="fa-regular fa-circle-check me-2"></i>Check each organisation's opening hours on their website before you go.</p>
         <p class="mb-0"><i class="fa-regular fa-circle-check me-2"></i>Plan your route if you are visiting more than one organisation.</p>
       </div>
 
       <%= render "shared/confirmation_buttons" %>
+
+      <!-- Optional contribution -->
+      <%= render "shared/contribution", contribution: @contribution, matches_count: @matches_count %>
 
     </div>
   </div>
