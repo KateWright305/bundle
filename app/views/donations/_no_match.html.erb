@@ -1,7 +1,10 @@
 <%# Items that no organisation accepts. We suggest an ecocentre instead. %>
+<%# show_title: false when the page already shows a title above the card %>
 <div class="card mb-3 border-secondary">
   <div class="card-body">
-    <h5 class="card-title fw-bold">No match for these items</h5>
+    <% if show_title %>
+      <h5 class="card-title fw-bold">No match for these items</h5>
+    <% end %>
 
     <ul class="list-unstyled mb-3">
       <% items.each do |item| %>
