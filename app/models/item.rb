@@ -20,7 +20,12 @@ class Item < ApplicationRecord
 
   #TODO: Remove this limit when we introduce multiple photos per item.
   validates :photos, length: { maximum: 1, message: ": can only have one per item" }
-  validates :condition, inclusion: { in: CONDITIONS }, allow_nil: true
+  # allow_blank: an empty condition is checked by the presence validation below, not here.
+  validates :condition, inclusion: { in: CONDITIONS }, allow_blank: true
+
+  # A completed item must have its details, from the LLM or from the user (Add details form).
+  # if: only checks completed items, because a new or failed item has no details yet.
+  validates :name, :condition, :categories, presence: true, if: :analysis_status_completed?
 
   # pending -> processing -> completed or failed.
   enum :analysis_status, {

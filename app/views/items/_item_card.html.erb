@@ -1,12 +1,16 @@
-<div class="col-4 position-relative">
+<%# dom_id(item) gives a unique id like "item_12". %>
+<%# ItemAnalysisJob uses this id to replace this card when the analysis is finished. %>
+<div id="<%= dom_id(item) %>" class="col-4 position-relative">
   <% if item.photos.attached? %>
-    <%= image_tag item.photos.first, class: "img-fluid rounded" %>
+    <%# rails_blob_path gives a path without a host ("/rails/active_storage/..."). %>
+    <%# When the job renders this card, Rails doesn't know the host, so a full URL would be wrong. %>
+    <%= image_tag rails_blob_path(item.photos.first), class: "img-fluid rounded" %>
   <% else %>
     <div class="bg-light rounded p-4 text-center">No photo</div>
   <% end %>
 
-  <%# The analysis runs when the item is added, so the results are shown straight away. %>
-  <%# TODO: When analysis moves to a background job, update this block automatically (Turbo Streams, see #75). %>
+  <%# The analysis runs in a background job (ItemAnalysisJob), so the results may not be ready yet. %>
+  <%# When the job finishes, it sends a new version of this card to the page. %>
   <div class="mt-1">
     <% if item.analysis_status_completed? %>
       <%# toggle controller: "Edit" hides the details and shows the form, "Cancel" does the opposite %>
@@ -20,26 +24,26 @@
 
         <%# hidden: the form only shows after a click on "Edit". It starts with the LLM's values. %>
         <div data-toggle-target="form" hidden>
-          <%= simple_form_for(item) do |f| %>
-            <%= f.input :name, input_html: { class: "form-control-sm" } %>
-            <%= f.input :condition,
-                  collection: Item::CONDITIONS,
-                  include_blank: false,
-                  input_html: { class: "form-select-sm" } %>
-            <div class="item-categories">
-              <%= f.association :categories, as: :check_boxes %>
-            </div>
-            <%= f.button :submit, "Save", class: "btn btn-dark btn-sm" %>
-            <button type="button" class="btn btn-link btn-sm" data-action="toggle#hide">Cancel</button>
-          <% end %>
+          <%= render "items/details_form", item: item %>
         </div>
       </div>
     <% elsif item.analysis_status_failed? %>
-      <p class="small text-muted mb-0">Analysis unavailable</p>
-    <% elsif item.analysis_status_processing? %>
-      <p class="small text-muted mb-0">Analysis in progress</p>
+      <%# The LLM could not fill in the details, so the user adds them with the same form. %>
+      <div data-controller="toggle">
+        <div data-toggle-target="details">
+          <p class="small text-muted mb-0">Analysis unavailable. Please add the details.</p>
+          <button type="button" class="btn btn-link btn-sm p-0" data-action="toggle#show">Add details</button>
+        </div>
+
+        <%# hidden: the form only shows after a click on "Add details". Its fields start empty. %>
+        <div data-toggle-target="form" hidden>
+          <%= render "items/details_form", item: item %>
+        </div>
+      </div>
     <% else %>
-      <p class="small text-muted mb-0">Waiting for analysis</p>
+      <%# "pending" (the job has not started yet) or "processing" (the job is running). %>
+      <%# The user doesn't need to see the difference, so both show the same text. %>
+      <p class="small text-muted mb-0">Analysis in progress...</p>
     <% end %>
   </div>
 
