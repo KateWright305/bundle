@@ -12,8 +12,7 @@ class DonationsController < ApplicationController
     @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids).where.not(id: removed_ids)
     # true if the user has clicked "Arrange a collection" and has not changed their items since
     @has_pending_donations = current_user.pending_donation_ids.any?
-    
-    @items = current_user.items.where(donation_id: nil).where.not(id: removed_ids)
+
     @matches = {}
     @pairs = {}
 
