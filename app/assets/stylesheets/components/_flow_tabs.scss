@@ -1,0 +1,13 @@
+// Progress tabs for the donation flow (app/views/shared/_flow_tabs.html.erb).
+
+// Clickable steps: black text, also when the mouse is over them
+// (Bootstrap would otherwise make links blue).
+.flow-tabs a.nav-link,
+.flow-tabs a.nav-link:hover {
+  color: $body-color;
+}
+
+// Future steps: light grey, so they clearly look unavailable.
+.flow-tabs .nav-link.disabled {
+  color: $gray-500;
+}

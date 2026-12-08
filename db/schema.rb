@@ -74,6 +74,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_224343) do
     t.datetime "updated_at", null: false
     t.bigint "recipient_id", null: false
     t.bigint "pickup_id"
+    t.boolean "is_drop_off", default: false, null: false
     t.index ["pickup_id"], name: "index_donations_on_pickup_id"
     t.index ["recipient_id"], name: "index_donations_on_recipient_id"
   end

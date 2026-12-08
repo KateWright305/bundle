@@ -2,12 +2,7 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-6">
 
-      <ul class="nav nav-tabs mb-4">
-        <li class="nav-item"><span class="nav-link disabled">Donate</span></li>
-        <li class="nav-item"><span class="nav-link disabled">Match</span></li>
-        <li class="nav-item"><span class="nav-link disabled">Collect</span></li>
-        <li class="nav-item"><span class="nav-link active">Confirm</span></li>
-      </ul>
+      <%= render "shared/flow_tabs", active: "confirm" %>
 
       <!-- Collection details -->
       <h5>Your collection:</h5>
@@ -62,8 +57,9 @@
 
       <p class="fw-bold mb-0">Thank you for giving your items a second life!</p>
 
-      <div class="text-center mt-5">
+      <div class="d-flex justify-content-center gap-2 mt-5">
         <%= link_to "Go to homepage", root_path, class: "btn btn-dark" %>
+        <%= link_to "Start a new donation", items_path, class: "btn btn-dark" %>
       </div>
 
     </div>

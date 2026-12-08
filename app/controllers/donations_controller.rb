@@ -1,7 +1,18 @@
 class DonationsController < ApplicationController
   def index
+    # Remember that the user has reached the Match page, so the Match tab
+    # stays clickable on the Upload page until their items change.
+    session[:items_submitted] = true
+
     # Ids of the items the user took off the Match page with the ✕ (see ItemsController#remove_from_match)
     removed_ids = session[:removed_from_match] || []
+
+    # Items not given away yet: no donation, or a pending donation
+    # (no pickup and not a drop-off yet), minus the ones taken off with the ✕.
+    @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids).where.not(id: removed_ids)
+    # true if the user has clicked "Arrange a collection" and has not changed their items since
+    @has_pending_donations = current_user.pending_donation_ids.any?
+    
     @items = current_user.items.where(donation_id: nil).where.not(id: removed_ids)
     @matches = {}
     @pairs = {}
@@ -31,6 +42,10 @@ class DonationsController < ApplicationController
     pairs = params[:matches]
     return redirect_to(donations_path, alert: "No matches to arrange.") if pairs.blank?
 
+    # Replace any pending donations from an earlier "Arrange a collection",
+    # so every item has no donation again before we create the new ones.
+    current_user.clear_pending_donations
+
     items_by_recipient = {}
 
     pairs.each do |item_id, recipient_id|
@@ -46,16 +61,14 @@ class DonationsController < ApplicationController
       items_by_recipient[recipient] << item
     end
 
-    donation_ids = []
-
     Donation.transaction do
       items_by_recipient.each do |recipient, items|
-        donation = Donation.create!(recipient: recipient, items: items)
-        donation_ids << donation.id
+        Donation.create!(recipient: recipient, items: items)
       end
     end
 
-    redirect_to new_pickup_path(donation_ids: donation_ids)
+    # The Collect page finds these new pending donations itself (current_user.pending_donation_ids)
+    redirect_to new_pickup_path
   end
 
   private

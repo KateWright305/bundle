@@ -1,0 +1,50 @@
+<%# Progress tabs for the donation flow: Upload > Match > Collect > Confirm. %>
+<%# Pass the current step as a local, e.g. render "shared/flow_tabs", active: "match" %>
+<%# Steps already done are links. The current step is highlighted. Later steps are disabled. %>
+<%# On the Confirm page every other step is disabled: the donation is finished, so the user %>
+<%# starts a new one with the "Start a new donation" button instead. %>
+<ul class="nav nav-tabs mb-4 flow-tabs">
+  <li class="nav-item">
+    <% if active == "upload" %>
+      <span class="nav-link active">Upload</span>
+    <% elsif active == "confirm" %>
+      <span class="nav-link disabled">Upload</span>
+    <% else %>
+      <%= link_to "Upload", items_path, class: "nav-link" %>
+    <% end %>
+  </li>
+
+  <li class="nav-item">
+    <%# On the Upload page, Match is only a link after "Submit items" was clicked %>
+    <%# and the items have not changed since (@items_submitted, set in ItemsController#index). %>
+    <% if active == "match" %>
+      <span class="nav-link active">Match</span>
+    <% elsif active == "upload" && !@items_submitted %>
+      <span class="nav-link disabled">Match</span>
+    <% elsif active == "confirm" %>
+      <span class="nav-link disabled">Match</span>
+    <% else %>
+      <%= link_to "Match", donations_path, class: "nav-link" %>
+    <% end %>
+  </li>
+
+  <li class="nav-item">
+    <%# Collect is a link once the user has pending donations (@has_pending_donations, %>
+    <%# set in ItemsController#index and DonationsController#index). Grey on the Confirm page. %>
+    <% if active == "collect" %>
+      <span class="nav-link active">Collect</span>
+    <% elsif @has_pending_donations && active != "confirm" %>
+      <%= link_to "Collect", new_pickup_path, class: "nav-link" %>
+    <% else %>
+      <span class="nav-link disabled">Collect</span>
+    <% end %>
+  </li>
+
+  <li class="nav-item">
+    <% if active == "confirm" %>
+      <span class="nav-link active">Confirm</span>
+    <% else %>
+      <span class="nav-link disabled">Confirm</span>
+    <% end %>
+  </li>
+</ul>

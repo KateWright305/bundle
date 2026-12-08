@@ -14,27 +14,28 @@ class PickupsController < ApplicationController
     @pickup = Pickup.new
     authorize @pickup
     @pickup.driver = Driver.order("RANDOM()").first
-
-    @donation_ids = params[:donation_ids]
   end
 
   def create
     @pickup = Pickup.new(pickup_params)
     authorize @pickup
 
-    donation_ids = Array(params[:donation_ids])
-
-    # Only the logged-in user's donations can be added to the pickup
+    # Only the logged-in user's eligible pending donations
+    # from their last "Arrange a collection".
     selected_donations = current_user.donations.where(
-      id: donation_ids,
+      id: current_user.pending_donation_ids,
       pickup_id: nil,
       is_arrange_collection: false
     )
 
+    # Nothing to collect: don't save an empty pickup.
+    if selected_donations.empty?
+      redirect_to donations_path, alert: "There are no matched items to collect. Please arrange a collection first."
+      return
+    end
+
     if @pickup.collection_date.blank? || @pickup.address.blank? || @pickup.postal_code.blank?
       @pickup.errors.add(:collection_date, "is required.")
-      @donation_ids = donation_ids
-      load_donations
       render :new, status: :unprocessable_entity
       return
     end
@@ -49,6 +50,10 @@ class PickupsController < ApplicationController
 
     end
 
+    # The donation is finished, so the next one starts fresh:
+    # the Match tab is grey on the Upload page until "Submit items" is clicked.
+    session.delete(:items_submitted)
+
     redirect_to pickup_path(@pickup),
                 notice: "Pickup successfully created."
 
@@ -56,23 +61,11 @@ class PickupsController < ApplicationController
     Rails.logger.error "PICKUP ERROR: #{e.message}"
 
     @pickup.errors.add(:base, e.message)
-    @donation_ids = Array(params[:donation_ids])
-
-    load_donations
 
     render :new, status: :unprocessable_entity
   end
 
   private
-
-  def load_donations
-    # distinct: user.donations goes through items, so a donation
-    # with 3 items would come back 3 times without it
-    @donations = current_user.donations.where(
-      pickup_id: nil,
-      is_arrange_collection: false
-    ).distinct.includes(:recipient)
-  end
 
   def pickup_params
     params.require(:pickup).permit(
