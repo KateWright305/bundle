@@ -1,0 +1,7 @@
+// Edit form inside an item card (items/_item_card.html.erb).
+// There are 35 categories, so the checkboxes go in a small box that scrolls.
+.item-categories {
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 0.875rem;
+}

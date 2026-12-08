@@ -59,7 +59,19 @@ class ItemsController < ApplicationController
   end
 
   # PATCH/PUT /items/1
+  # The edit form in the item card (Donate page). The user's values replace the LLM's.
   def update
+    if @item.update(item_update_params)
+      # The item changed, so the user must click "Submit items" again,
+      # and a pending donation must not link this item to an old charity.
+      session.delete(:items_submitted)
+      current_user.clear_pending_donations
+
+      redirect_to items_path, status: :see_other, notice: "Item updated."
+    else
+      redirect_to items_path, status: :see_other,
+                              alert: "Item not updated: #{@item.errors.full_messages.to_sentence}"
+    end
   end
 
   # DELETE /items/1
@@ -112,5 +124,11 @@ class ItemsController < ApplicationController
 
     def item_params
       params.require(:item).permit(photos: [])
+    end
+
+    # Only the fields the user can change in the edit form.
+    # category_ids: [] because several categories can be checked.
+    def item_update_params
+      params.require(:item).permit(:name, :condition, category_ids: [])
     end
 end
