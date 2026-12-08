@@ -63,6 +63,34 @@
         <%= link_to "Start a new donation", items_path, class: "btn btn-dark" %>
       </div>
 
+      <!-- Optional contribution -->
+      <%# contribution controller: the − and + buttons change the amount, starting at @contribution %>
+      <div class="contribution-card text-center mt-5"
+           data-controller="contribution"
+           data-contribution-amount-value="<%= @contribution %>">
+        <i class="fa-solid fa-hand-holding-heart contribution-icon"></i>
+        <h5 class="fw-bold mt-3">Help us keep giving.</h5>
+        <p>
+          Your donation has <strong><%= pluralize(@matches_count, "match") %></strong>!
+          An optional contribution of <strong>$<%= @contribution %></strong>
+          helps cover the cost of getting them there.
+        </p>
+        <div class="d-flex justify-content-center align-items-center gap-4 my-3">
+          <button type="button" class="contribution-step" aria-label="Decrease amount"
+                  data-action="contribution#decrease">−</button>
+          <div>
+            <p class="contribution-amount mb-0" data-contribution-target="amount">$<%= @contribution %></p>
+            <p class="text-muted small mb-0">CAD</p>
+          </div>
+          <button type="button" class="contribution-step" aria-label="Increase amount"
+                  data-action="contribution#increase">+</button>
+        </div>
+
+        <%# Does nothing yet: no payment is made. %>
+        <button type="button" class="btn contribution-button w-100"
+                data-contribution-target="button">Contribute $<%= @contribution %> CAD</button>
+      </div>
+
     </div>
   </div>
 </div>

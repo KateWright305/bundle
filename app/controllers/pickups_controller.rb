@@ -19,6 +19,11 @@ class PickupsController < ApplicationController
     @pickup = Pickup.includes(:driver, donations: :recipient)
                     .find(params[:id])
     authorize @pickup
+
+    # Optional contribution card: one donation per charity, so one match per donation.
+    # $2 per donation + $2 service fee
+    @matches_count = @pickup.donations.size
+    @contribution = (2 * @matches_count) + 2
   end
 
   def new

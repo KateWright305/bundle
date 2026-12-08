@@ -1,0 +1,48 @@
+// Optional contribution card at the bottom of the confirmation page (pickups/show.html.erb).
+$contribution-green: #2A7550;
+
+.contribution-card {
+  border: 1px solid #E5E5E5;
+  border-radius: 16px;
+  padding: 24px;
+  background-color: #FFFFFF;
+}
+
+.contribution-icon {
+  font-size: 2rem;
+  color: $contribution-green;
+}
+
+// The amount in the middle, between − and +
+.contribution-amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+// The round − and + buttons
+.contribution-step {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #DDDDDD;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  font-size: 1.25rem;
+  line-height: 1;
+
+  &:hover {
+    background-color: #F4F4F4;
+  }
+}
+
+.contribution-button {
+  background-color: $contribution-green;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 12px;
+
+  &:hover,
+  &:focus {
+    background-color: darken($contribution-green, 8%);
+    color: #FFFFFF;
+  }
+}
