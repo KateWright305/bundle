@@ -94,10 +94,10 @@ class DonationsController < ApplicationController
   end
 
   # Donations the recipient will really get:
-  # a pickup that is not cancelled, or a drop-off
+  # a pickup that is not cancelled, or a drop-off that is not cancelled
   def confirmed_donations_count(recipient)
     picked_up = recipient.donations.joins(:pickup).where(pickups: { cancelled: false }).count
-    dropped_off = recipient.donations.where(is_drop_off: true).count
+    dropped_off = recipient.donations.joins(:drop_off).where(drop_offs: { cancelled: false }).count
     picked_up + dropped_off
   end
 end
