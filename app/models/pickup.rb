@@ -13,7 +13,8 @@ class Pickup < ApplicationRecord
 
   validates :address, presence: true
 
-  validate :validate_monday_or_friday
+  # Only when the date is new or changed, so a pickup of today can still be cancelled
+  validate :validate_monday_or_friday, if: :will_save_change_to_collection_date?
 
   # Gives the items of a cancelled pickup back to the user (no donation again),
   # then deletes the donations and the pickup.
@@ -34,8 +35,8 @@ class Pickup < ApplicationRecord
 
     errors.add(:collection_date, "must be a Sunday or Friday") unless [0, 5].include?(collection_date.wday)
 
-    return unless collection_date < Date.current
+    return unless collection_date <= Date.current
 
-    errors.add(:collection_date, "cannot be in the past")
+    errors.add(:collection_date, "must be tomorrow or later")
   end
 end
