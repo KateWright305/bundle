@@ -1,0 +1,15 @@
+<%# The form to edit (completed item) or add (failed item) the item details. %>
+<%# Used in _item_card.html.erb, inside a toggle controller (for the Cancel button). %>
+<%= simple_form_for(item) do |f| %>
+  <%= f.input :name, input_html: { class: "form-control-sm" } %>
+  <%# prompt only shows when the item has no condition yet (a failed analysis). %>
+  <%= f.input :condition,
+        collection: Item::CONDITIONS,
+        prompt: "Choose a condition",
+        input_html: { class: "form-select-sm" } %>
+  <div class="item-categories">
+    <%= f.association :categories, as: :check_boxes %>
+  </div>
+  <%= f.button :submit, "Save", class: "btn btn-dark btn-sm" %>
+  <button type="button" class="btn btn-link btn-sm" data-action="toggle#hide">Cancel</button>
+<% end %>

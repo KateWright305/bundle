@@ -24,22 +24,22 @@
 
         <%# hidden: the form only shows after a click on "Edit". It starts with the LLM's values. %>
         <div data-toggle-target="form" hidden>
-          <%= simple_form_for(item) do |f| %>
-            <%= f.input :name, input_html: { class: "form-control-sm" } %>
-            <%= f.input :condition,
-                  collection: Item::CONDITIONS,
-                  include_blank: false,
-                  input_html: { class: "form-select-sm" } %>
-            <div class="item-categories">
-              <%= f.association :categories, as: :check_boxes %>
-            </div>
-            <%= f.button :submit, "Save", class: "btn btn-dark btn-sm" %>
-            <button type="button" class="btn btn-link btn-sm" data-action="toggle#hide">Cancel</button>
-          <% end %>
+          <%= render "items/details_form", item: item %>
         </div>
       </div>
     <% elsif item.analysis_status_failed? %>
-      <p class="small text-muted mb-0">Analysis unavailable</p>
+      <%# The LLM could not fill in the details, so the user adds them with the same form. %>
+      <div data-controller="toggle">
+        <div data-toggle-target="details">
+          <p class="small text-muted mb-0">Analysis unavailable. Please add the details.</p>
+          <button type="button" class="btn btn-link btn-sm p-0" data-action="toggle#show">Add details</button>
+        </div>
+
+        <%# hidden: the form only shows after a click on "Add details". Its fields start empty. %>
+        <div data-toggle-target="form" hidden>
+          <%= render "items/details_form", item: item %>
+        </div>
+      </div>
     <% else %>
       <%# "pending" (the job has not started yet) or "processing" (the job is running). %>
       <%# The user doesn't need to see the difference, so both show the same text. %>

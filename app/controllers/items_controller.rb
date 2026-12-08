@@ -58,6 +58,10 @@ class ItemsController < ApplicationController
   # PATCH/PUT /items/1
   # The edit form in the item card (Donate page). The user's values replace the LLM's.
   def update
+    # A failed item gets its details from the user (Add details form), so it becomes completed.
+    # The validations in Item then check that name, condition and categories are filled in.
+    @item.analysis_status = "completed" if @item.analysis_status_failed?
+
     if @item.update(item_update_params)
       # The item changed, so the user must click "Submit items" again,
       # and a pending donation must not link this item to an old charity.

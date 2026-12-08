@@ -40,6 +40,8 @@ class ItemAnalysisJob < ApplicationJob
 
     # The card now shows that the analysis is not available, instead of "in progress".
     broadcast_item_card(item)
+    # A failed item must get its details first, so the "Submit items" button hides.
+    broadcast_submit_button(item)
   end
 
   private
@@ -56,16 +58,18 @@ class ItemAnalysisJob < ApplicationJob
     )
   end
 
-  # If the analysis worked, at least one item is analysed now,
-  # so the "Submit items" button can be shown.
+  # Sends the "Submit items" area again, because this item's new status can show or hide the button.
+  # The partial decides, from all the items on the Donate page.
   def broadcast_submit_button(item)
-    return unless item.analysis_status_completed?
+    user = item.user
+    # Same list as ItemsController#index: no donation, or a pending donation.
+    items = user.items.where(donation_id: [nil] + user.pending_donation_ids)
 
     Turbo::StreamsChannel.broadcast_replace_to(
-      [item.user, :items],
+      [user, :items],
       target: "submit_items",
       partial: "items/submit_items_button",
-      locals: { show_button: true }
+      locals: { items: items }
     )
   end
 end
