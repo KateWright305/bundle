@@ -13,9 +13,31 @@
   <%# When the job finishes, it sends a new version of this card to the page. %>
   <div class="mt-1">
     <% if item.analysis_status_completed? %>
-      <p class="small fw-bold mb-0"><%= item.name %></p>
-      <p class="small mb-0"><%= item.condition %></p>
-      <p class="small text-muted mb-0"><%= item.categories.map(&:name).join(", ") %></p>
+      <%# toggle controller: "Edit" hides the details and shows the form, "Cancel" does the opposite %>
+      <div data-controller="toggle">
+        <div data-toggle-target="details">
+          <p class="small fw-bold mb-0"><%= item.name %></p>
+          <p class="small mb-0"><%= item.condition %></p>
+          <p class="small text-muted mb-0"><%= item.categories.map(&:name).join(", ") %></p>
+          <button type="button" class="btn btn-link btn-sm p-0" data-action="toggle#show">Edit</button>
+        </div>
+
+        <%# hidden: the form only shows after a click on "Edit". It starts with the LLM's values. %>
+        <div data-toggle-target="form" hidden>
+          <%= simple_form_for(item) do |f| %>
+            <%= f.input :name, input_html: { class: "form-control-sm" } %>
+            <%= f.input :condition,
+                  collection: Item::CONDITIONS,
+                  include_blank: false,
+                  input_html: { class: "form-select-sm" } %>
+            <div class="item-categories">
+              <%= f.association :categories, as: :check_boxes %>
+            </div>
+            <%= f.button :submit, "Save", class: "btn btn-dark btn-sm" %>
+            <button type="button" class="btn btn-link btn-sm" data-action="toggle#hide">Cancel</button>
+          <% end %>
+        </div>
+      </div>
     <% elsif item.analysis_status_failed? %>
       <p class="small text-muted mb-0">Analysis unavailable</p>
     <% else %>
