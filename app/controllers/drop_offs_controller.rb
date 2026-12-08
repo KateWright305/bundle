@@ -12,15 +12,16 @@ class DropOffsController < ApplicationController
     donations = Donation.where(id: current_user.pending_donation_ids)
 
     # Nothing to drop off (for example, the page was open in two tabs): don't change anything.
-    if donations.empty?
-      redirect_to donations_path, alert: "There are no matched items to drop off."
-      return
-    end
+    return redirect_to(donations_path, alert: "There are no matched items to drop off.") if donations.empty?
 
-    # Same as PickupsController#create, but for a drop-off:
-    # is_drop_off becomes true, and pickup_id stays empty because there is no pickup.
-    Donation.transaction do
-      donations.update_all(is_drop_off: true)
+    @drop_off = DropOff.new(user: current_user)
+
+    # Same as PickupsController#create, but for a drop-off: save the drop-off,
+    # then link the donations to it. pickup_id stays empty because there is no pickup.
+    # If one of the two fails, the transaction undoes both.
+    DropOff.transaction do
+      @drop_off.save!
+      donations.update_all(drop_off_id: @drop_off.id)
     end
 
     # The donation is finished, so the next one starts fresh:

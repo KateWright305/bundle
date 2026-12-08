@@ -18,7 +18,6 @@ Rails.application.routes.draw do
   resources :donations, only: [:index, :show, :new, :create]
   # GET /drop_offs/new : the page that lists the charities for a drop-off.
   # POST /drop_offs : confirms the drop-off.
-  # There is no DropOff model: a drop-off is a set of donations with is_drop_off: true.
   resources :drop_offs, only: [:new, :create]
   resources :drivers, only: [ :index, :show, :new, :create ]
   resources :pickups, only: [ :index, :show, :new, :create, :edit, :update ] do
