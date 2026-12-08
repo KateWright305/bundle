@@ -1,0 +1,47 @@
+<%# Bottom navigation bar, like the design. Only on mobile (d-md-none) and only when logged in (see layout). %>
+<%# controller_name is the controller of the current page: it tells which tab is active. %>
+
+<%# Empty space at the bottom of the page, so the bar never hides the last button %>
+<div class="bottom-nav-spacer d-md-none"></div>
+
+<nav class="bottom-nav d-md-none">
+  <% if controller_name == "pages" %>
+    <%= link_to root_path, class: "bottom-nav-link active" do %>
+      <span class="bottom-nav-icon"><i class="fa-solid fa-house"></i></span>Home
+    <% end %>
+  <% else %>
+    <%= link_to root_path, class: "bottom-nav-link" do %>
+      <span class="bottom-nav-icon"><i class="fa-solid fa-house"></i></span>Home
+    <% end %>
+  <% end %>
+
+  <% if controller_name == "pickups" %>
+    <%= link_to pickups_path, class: "bottom-nav-link active" do %>
+      <span class="bottom-nav-icon"><i class="fa-regular fa-rectangle-list"></i></span>My donations
+    <% end %>
+  <% else %>
+    <%= link_to pickups_path, class: "bottom-nav-link" do %>
+      <span class="bottom-nav-icon"><i class="fa-regular fa-rectangle-list"></i></span>My donations
+    <% end %>
+  <% end %>
+
+  <% if controller_name == "items" %>
+    <%= link_to items_path, class: "bottom-nav-link active" do %>
+      <span class="bottom-nav-icon"><i class="fa-solid fa-circle-plus"></i></span>Add item
+    <% end %>
+  <% else %>
+    <%= link_to items_path, class: "bottom-nav-link" do %>
+      <span class="bottom-nav-icon"><i class="fa-solid fa-circle-plus"></i></span>Add item
+    <% end %>
+  <% end %>
+
+  <% if controller_name == "registrations" %>
+    <%= link_to edit_user_registration_path, class: "bottom-nav-link active" do %>
+      <span class="bottom-nav-icon"><i class="fa-regular fa-user"></i></span>Profile
+    <% end %>
+  <% else %>
+    <%= link_to edit_user_registration_path, class: "bottom-nav-link" do %>
+      <span class="bottom-nav-icon"><i class="fa-regular fa-user"></i></span>Profile
+    <% end %>
+  <% end %>
+</nav>

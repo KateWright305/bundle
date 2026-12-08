@@ -1,0 +1,64 @@
+// Bottom navigation bar (app/views/shared/_bottom_nav.html.erb), like the design
+
+.bottom-nav {
+  position: fixed; // stays at the bottom of the screen when scrolling
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030; // above the page content
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-top: 1px solid rgba($forest, 0.1);
+  padding: 8px 0;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom)); // room for the iPhone home bar
+}
+
+.bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: $gray-500;
+  text-decoration: none;
+}
+
+.bottom-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 30px;
+  border-radius: 50rem;
+  font-size: 1.1rem;
+}
+
+// Tab of the current page: forest green, pear pill behind the icon
+.bottom-nav-link.active {
+  color: $forest;
+  font-weight: 700;
+}
+
+.bottom-nav-link.active .bottom-nav-icon {
+  background: $pear;
+}
+
+// Same height as the bar, so the last button of a page is not hidden behind it
+.bottom-nav-spacer {
+  height: 80px;
+}
+
+.bottom-nav {
+  position: fixed; // stays at the bottom of the screen when scrolling
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030; // above the page content
+  display: flex;
+  justify-content: space-around;
+  background: $cream; // same background as the page, like the design
+  border-top: 1px solid rgba($forest, 0.1);
+  padding: 8px 0;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom)); // room for the iPhone home bar
+}

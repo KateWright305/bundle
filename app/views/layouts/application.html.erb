@@ -23,9 +23,15 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body><%= render "shared/navbar" %>
-<%= render "shared/flashes" %>
+  <body>
+    <%= render "shared/navbar" %>
+    <%= render "shared/flashes" %>
 
     <%= yield %>
+
+    <%# Bottom bar on mobile, only for logged-in users (the links need an account) %>
+    <% if user_signed_in? %>
+      <%= render "shared/bottom_nav" %>
+    <% end %>
   </body>
 </html>

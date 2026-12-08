@@ -1,0 +1,41 @@
+// Donate page (app/views/items/index.html.erb), with the colours of the design
+
+// Upload block: dashed forest border on a light pear background
+.upload-zone {
+  border: 2px dashed $forest;
+  border-radius: $border-radius-xl;
+  background: rgba($pear, 0.5);
+  padding: 24px;
+}
+
+// Item photos: all square, with rounded corners
+.item-photo {
+  width: 100%;
+  aspect-ratio: 1; // same width and height
+  object-fit: cover; // the photo fills the square without being stretched
+  border-radius: $border-radius-lg;
+}
+
+// Item without photo: same square, in pear
+.item-no-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: $pear;
+  border-radius: $border-radius-lg;
+  font-size: 0.875rem;
+}
+
+// Cross to remove an item: small white circle over the photo
+.item-remove {
+  width: 28px;
+  height: 28px;
+  margin: 4px 16px 0 0; // inside the photo, away from the column gap
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: $forest;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}

@@ -4,9 +4,10 @@
   <% if item.photos.attached? %>
     <%# rails_blob_path gives a path without a host ("/rails/active_storage/..."). %>
     <%# When the job renders this card, Rails doesn't know the host, so a full URL would be wrong. %>
-    <%= image_tag rails_blob_path(item.photos.first), class: "img-fluid rounded" %>
+    <%# item-photo: square photo with rounded corners (style in pages/_items.scss) %>
+    <%= image_tag rails_blob_path(item.photos.first), class: "item-photo" %>
   <% else %>
-    <div class="bg-light rounded p-4 text-center">No photo</div>
+    <div class="item-no-photo">No photo</div>
   <% end %>
 
   <%# The analysis runs in a background job (ItemAnalysisJob), so the results may not be ready yet. %>
@@ -47,5 +48,6 @@
     <% end %>
   </div>
 
-  <%= button_to "×", item_path(item), method: :delete, class: "btn btn-sm btn-light position-absolute top-0 end-0", form: { data: { turbo_confirm: "Remove this item?" } } %>
+  <%# item-remove: small white round button over the photo %>
+  <%= button_to "×", item_path(item), method: :delete, class: "item-remove position-absolute top-0 end-0", form: { data: { turbo_confirm: "Remove this item?" } } %>
 </div>
