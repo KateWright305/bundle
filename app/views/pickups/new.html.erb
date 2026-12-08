@@ -71,25 +71,19 @@
             <div class="list-group" data-address-autocomplete-target="results"></div>
           </div>
 
-          <%# readonly: the user can't type here, but the values are still sent with the form. %>
-          <%# form-control-plaintext: Bootstrap shows the field as plain text (no border, no background). %>
-          <div class="row g-2">
-            <div class="col-md-8">
-              <%= f.text_field :address,
-                    placeholder: "Street address",
-                    readonly: true,
-                    class: "form-control-plaintext",
-                    data: { address_autocomplete_target: "address" } %>
-            </div>
+          <%# Hidden fields: the user can't see them, but their values are sent with the form. %>
+          <%# They are filled in when the user picks a suggestion. %>
+          <%= f.hidden_field :address, data: { address_autocomplete_target: "address" } %>
+          <%= f.hidden_field :postal_code, data: { address_autocomplete_target: "postalCode" } %>
 
-            <div class="col-md-4">
-              <%= f.text_field :postal_code,
-                    placeholder: "Postal code",
-                    readonly: true,
-                    class: "form-control-plaintext",
-                    data: { address_autocomplete_target: "postalCode" } %>
-            </div>
-          </div>
+          <%# The chosen address, shown as one line of text. %>
+          <%# d-none: Bootstrap hides it until the user picks a suggestion. %>
+          <%# If the form comes back with an error, the address is already filled in, so we show it. %>
+          <% if @pickup.address.blank? %>
+            <p class="mb-0 d-none" data-address-autocomplete-target="selected"></p>
+          <% else %>
+            <p class="mb-0" data-address-autocomplete-target="selected"><%= @pickup.address %>, <%= @pickup.postal_code %></p>
+          <% end %>
         </div>
 
         <div class="text-center mt-5">
