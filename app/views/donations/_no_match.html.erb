@@ -3,7 +3,11 @@
 <div class="card mb-3 border-secondary">
   <div class="card-body">
     <% if show_title %>
-      <h5 class="card-title fw-bold">No match for these items</h5>
+      <% if items.size == 1 %>
+        <h5 class="card-title fw-bold">No match for this item</h5>
+      <% else %>
+        <h5 class="card-title fw-bold">No match for these items</h5>
+      <% end %>
     <% end %>
 
     <ul class="list-unstyled mb-3">
@@ -17,8 +21,13 @@
       <% end %>
     </ul>
 
-    <p class="mb-2">None of our organisations can take these items right now.
-    You can bring them to one of Montreal's ecocentres, where they can be reused or recycled.</p>
+    <% if items.size == 1 %>
+      <p class="mb-2">Unfortunately we couldn’t match your item, but it can still have a second life!
+      Find a Montréal ecocentre that accepts it.</p>
+    <% else %>
+      <p class="mb-2">Unfortunately we couldn’t match all your items, but they can still have a second life!
+      Find a Montréal ecocentre that accepts them.</p>
+    <% end %>
 
     <%# Map of the 7 ecocentres on the City of Montreal website (listType=map opens the map view). %>
     <%# target: "_blank" opens it in a new tab, so the user keeps their matches %>

@@ -11,7 +11,8 @@
           <%= link_to "Add an item", items_path, class: "btn btn-dark" %>
         </div>
       <% elsif @matches.empty? %>
-        <p class="text-center h5">Sorry, we haven't found a match for your items.</p>
+        <%# "item".pluralize(1) gives "item", "item".pluralize(2) gives "items" %>
+        <p class="text-center h5">Sorry, we haven't found a match for your <%= "item".pluralize(@unmatched.size) %>.</p>
 
         <%# All the items have no match: show them with the ecocentre suggestion %>
         <%= render "donations/no_match", items: @unmatched, show_title: true %>
@@ -20,8 +21,9 @@
           <%= link_to "Add more items", items_path, class: "btn btn-dark" %>
         </div>
       <% else %>
+        <%# @pairs has one entry per matched item, so @pairs.size is the number of matched items %>
         <p class="text-center h5">It's a match! We have found <strong><%= pluralize(@matches.size, "organisation") %></strong> who would
-        love to find a new home for your items!</p>
+        love to find a new home for your <%= "item".pluralize(@pairs.size) %>!</p>
 
         <hr class="my-4">
 
@@ -46,7 +48,11 @@
 
         <%# Some items have no match: show them under the buttons, with their own title %>
         <% if @unmatched.any? %>
-          <h5 class="mt-4">No match for these items:</h5>
+          <% if @unmatched.size == 1 %>
+            <h5 class="mt-4">No match for this item:</h5>
+          <% else %>
+            <h5 class="mt-4">No match for these items:</h5>
+          <% end %>
 
           <%= render "donations/no_match", items: @unmatched, show_title: false %>
         <% end %>
