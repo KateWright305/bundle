@@ -43,14 +43,11 @@ class ItemsController < ApplicationController
       session.delete(:items_submitted)
       current_user.clear_pending_donations
 
-      # TODO: Move item analysis into a background job.
-      # Replace the synchronous service call with:
-      # ItemAnalysisJob.perform_later(@item.id)
-      if ItemAnalysisService.new(@item).call
-        redirect_to items_path, notice: "Item added."
-      else
-        redirect_to items_path, alert: "Item added, but we couldn't analyse the photo."
-      end
+      # The photo analysis is slow, so it runs in a background job.
+      # perform_later puts the job in a queue and returns straight away,
+      # so the user gets the page back without waiting for the LLM.
+      ItemAnalysisJob.perform_later(@item.id)
+      redirect_to items_path, notice: "Item added. We are analysing the photo."
     else
       # Same list as in index: no donation, or a pending donation
       @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)

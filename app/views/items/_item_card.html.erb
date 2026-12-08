@@ -5,8 +5,8 @@
     <div class="bg-light rounded p-4 text-center">No photo</div>
   <% end %>
 
-  <%# The analysis runs when the item is added, so the results are shown straight away. %>
-  <%# TODO: When analysis moves to a background job, update this block automatically (Turbo Streams, see #75). %>
+  <%# The analysis runs in a background job (ItemAnalysisJob), so the results may not be ready yet. %>
+  <%# TODO: Update this block automatically when the job finishes (Turbo Streams, see #75). %>
   <div class="mt-1">
     <% if item.analysis_status_completed? %>
       <p class="small fw-bold mb-0"><%= item.name %></p>
@@ -14,10 +14,10 @@
       <p class="small text-muted mb-0"><%= item.categories.map(&:name).join(", ") %></p>
     <% elsif item.analysis_status_failed? %>
       <p class="small text-muted mb-0">Analysis unavailable</p>
-    <% elsif item.analysis_status_processing? %>
-      <p class="small text-muted mb-0">Analysis in progress</p>
     <% else %>
-      <p class="small text-muted mb-0">Waiting for analysis</p>
+      <%# "pending" (the job has not started yet) or "processing" (the job is running). %>
+      <%# The user doesn't need to see the difference, so both show the same text. %>
+      <p class="small text-muted mb-0">Analysis in progress...</p>
     <% end %>
   </div>
 
