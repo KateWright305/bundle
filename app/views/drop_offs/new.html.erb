@@ -43,6 +43,13 @@
         <div class="text-center mt-4">
           <%= button_to "Confirm drop-off", drop_offs_path, class: "btn btn-dark" %>
         </div>
+
+        <%# Changed your mind? Both links keep the pending donations as they are. %>
+        <%# The Collect page uses the same pending donations, so nothing needs to be created again. %>
+        <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
+          <%= link_to "Back to your matches", donations_path, class: "btn btn-outline-dark" %>
+          <%= link_to "Arrange a collection instead", new_pickup_path, class: "btn btn-outline-dark" %>
+        </div>
       <% end %>
 
     </div>

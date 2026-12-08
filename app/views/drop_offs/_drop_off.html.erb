@@ -1,0 +1,26 @@
+<%# One drop-off card on My donations (pickups/index). %>
+<%# drop_off is passed as a local, because this partial is rendered from the pickups page. %>
+<div class="card mb-3">
+  <div class="card-body">
+
+    <h5 class="card-title fw-bold mb-3"><%= drop_off.estimated_date.strftime("%A, %B %-d") %> (estimate)</h5>
+
+    <% drop_off.donations.each do |donation| %>
+      <p class="fw-bold mb-1"><%= donation.recipient.title %></p>
+      <p class="small mb-2"><i class="fa-solid fa-location-dot me-2"></i><%= donation.recipient.address %></p>
+      <ul class="list-unstyled">
+        <% donation.items.each do |item| %>
+          <li class="d-flex align-items-center mb-2">
+            <% if item.photos.attached? %>
+              <%= image_tag item.photos.first, alt: item.name, width: 48, height: 48, class: "rounded object-fit-cover me-3" %>
+            <% end %>
+            <span><%= item.name %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <%= link_to "See details", drop_off_path(drop_off), class: "btn btn-outline-dark btn-sm" %>
+
+  </div>
+</div>
