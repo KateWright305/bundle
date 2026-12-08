@@ -31,7 +31,7 @@
         <% end %>
 
         <% @upcoming_drop_offs.each do |drop_off| %>
-          <%= render "drop_offs/drop_off", drop_off: drop_off %>
+          <%= render "drop_offs/drop_off", drop_off: drop_off, status: "upcoming" %>
         <% end %>
 
         <hr class="my-4">
@@ -47,7 +47,7 @@
           <% if past_donation.is_a?(Pickup) %>
             <%= render "pickups/pickup", pickup: past_donation, status: "history" %>
           <% else %>
-            <%= render "drop_offs/drop_off", drop_off: past_donation %>
+            <%= render "drop_offs/drop_off", drop_off: past_donation, status: "history" %>
           <% end %>
         <% end %>
 
@@ -58,8 +58,13 @@
 
           <p class="small text-muted">Your items are kept. Recover them to donate them again.</p>
 
-          <% @cancelled.each do |pickup| %>
-            <%= render "pickups/pickup", pickup: pickup, status: "cancelled" %>
+          <%# @cancelled holds both pickups and drop-offs, so we check which one each is %>
+          <% @cancelled.each do |cancelled_donation| %>
+            <% if cancelled_donation.is_a?(Pickup) %>
+              <%= render "pickups/pickup", pickup: cancelled_donation, status: "cancelled" %>
+            <% else %>
+              <%= render "drop_offs/drop_off", drop_off: cancelled_donation, status: "cancelled" %>
+            <% end %>
           <% end %>
         <% end %>
 

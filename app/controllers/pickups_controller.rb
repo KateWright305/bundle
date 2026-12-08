@@ -5,7 +5,8 @@ class PickupsController < ApplicationController
     # policy_scope uses PickupPolicy::Scope: only the logged-in user's pickups
     pickups = policy_scope(Pickup).includes(:driver, donations: %i[recipient items])
 
-    drop_offs = current_user.drop_offs.includes(donations: %i[recipient items])
+    # Not cancelled: these are split into upcoming and past below
+    drop_offs = current_user.drop_offs.where(cancelled: false).includes(donations: %i[recipient items])
 
     # A drop-off's estimated date is one week after it was confirmed (DropOff#estimated_date).
     # So it is upcoming if it was confirmed on this day one week ago, or later.
@@ -20,8 +21,9 @@ class PickupsController < ApplicationController
     past_drop_offs = drop_offs.where("created_at < ?", one_week_ago)
     @history = newest_first(past_pickups, past_drop_offs)
 
-    # Cancelled: shown greyed, the items are kept
-    @cancelled = pickups.where(cancelled: true).order(collection_date: :desc)
+    # Cancelled: collections and drop-offs in one list, shown greyed, the items are kept
+    cancelled_drop_offs = current_user.drop_offs.where(cancelled: true).includes(donations: %i[recipient items])
+    @cancelled = newest_first(pickups.where(cancelled: true), cancelled_drop_offs)
   end
 
   def show
@@ -120,6 +122,7 @@ class PickupsController < ApplicationController
   private
 
   # Puts pickups and drop-offs in one array, sorted by their date, newest first.
+  # Used for both the Past donations list and the Cancelled list.
   # Pickups and drop-offs are different models, so we read each one's date ourselves.
   def newest_first(pickups, drop_offs)
     all_donations = pickups.to_a + drop_offs.to_a

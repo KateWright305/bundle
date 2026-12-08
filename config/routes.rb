@@ -19,7 +19,14 @@ Rails.application.routes.draw do
   # GET /drop_offs/new : the page that lists the charities for a drop-off.
   # POST /drop_offs : confirms the drop-off.
   # GET /drop_offs/:id : the Confirm page of one drop-off.
-  resources :drop_offs, only: [:show, :new, :create]
+  resources :drop_offs, only: [:show, :new, :create] do
+    # PATCH /drop_offs/:id/cancel and /drop_offs/:id/recover_items
+    # member, because they need the id of one drop-off (same as pickups).
+    member do
+      patch :cancel
+      patch :recover_items
+    end
+  end
   resources :drivers, only: [ :index, :show, :new, :create ]
   resources :pickups, only: [ :index, :show, :new, :create, :edit, :update ] do
     # PATCH /pickups/:id/cancel and /pickups/:id/recover_items.

@@ -37,4 +37,33 @@ class DropOffsController < ApplicationController
 
     redirect_to drop_off_path(@drop_off), notice: "Drop-off confirmed."
   end
+
+  # PATCH /drop_offs/1/cancel
+  # The drop-off is NOT deleted: it stays on My donations, greyed, with its items.
+  def cancel
+    @drop_off = DropOff.find(params[:id])
+    # DropOffPolicy#cancel? checks the owner and that the drop-off is upcoming
+    authorize @drop_off
+
+    if @drop_off.update(cancelled: true)
+      redirect_to pickups_path, status: :see_other,
+                                notice: "Drop-off cancelled. Your items are kept: you can recover them below."
+    else
+      redirect_to pickups_path, status: :see_other, alert: "We couldn't cancel this drop-off."
+    end
+  end
+
+  # PATCH /drop_offs/1/recover_items
+  def recover_items
+    @drop_off = DropOff.find(params[:id])
+    # DropOffPolicy#recover_items? checks the owner and that the drop-off is cancelled
+    authorize @drop_off
+
+    @drop_off.recover_items
+
+    # The items changed, so the user must click "Submit items" again.
+    session.delete(:items_submitted)
+
+    redirect_to items_path, status: :see_other, notice: "Items recovered. They are back in your items."
+  end
 end
