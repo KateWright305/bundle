@@ -73,8 +73,13 @@ class DonationsController < ApplicationController
       end
     end
 
-    # The Collect page finds these new pending donations itself (current_user.pending_donation_ids)
-    redirect_to new_pickup_path
+    # The next page finds these new pending donations itself (current_user.pending_donation_ids).
+    # Params always arrive as strings, so the "Drop-off myself" button sends "true".
+    if params[:drop_off] == "true"
+      redirect_to new_drop_off_path
+    else
+      redirect_to new_pickup_path
+    end
   end
 
   private

@@ -38,6 +38,11 @@
             </div>
           </div>
         <% end %>
+
+        <%# Sends a POST to DropOffsController#create, which marks these donations as drop-offs %>
+        <div class="text-center mt-4">
+          <%= button_to "Confirm drop-off", drop_offs_path, class: "btn btn-dark" %>
+        </div>
       <% end %>
 
     </div>
