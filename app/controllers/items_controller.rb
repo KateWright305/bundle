@@ -112,8 +112,13 @@ class ItemsController < ApplicationController
     session[:removed_from_match] ||= []
     session[:removed_from_match] = (session[:removed_from_match] + ids).uniq
 
-    redirect_to donations_path, status: :see_other,
-                                notice: "Items removed from your matches. They are still in your items."
+    if ids.size == 1
+      message = "Item removed from your matches. It is still in your items."
+    else
+      message = "Items removed from your matches. They are still in your items."
+    end
+
+    redirect_to donations_path, status: :see_other, notice: message
   end
   
   private

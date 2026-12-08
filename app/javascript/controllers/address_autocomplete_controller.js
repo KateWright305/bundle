@@ -4,7 +4,8 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   // search: the field the user types in (not saved)
   // address and postalCode: readonly fields, filled only by choosing a suggestion
-  static targets = ["search", "address", "postalCode", "results"]
+  // selected: the chosen address shown as one line of text, hidden until a suggestion is chosen
+  static targets = ["search", "address", "postalCode", "results", "selected"]
   static values = { apiKey: String }
 
   search() {
@@ -56,6 +57,14 @@ export default class extends Controller {
     // Copy the chosen address into the readonly fields
     this.addressTarget.value = item.dataset.address
     this.postalCodeTarget.value = item.dataset.postalCode
+
+    // Show the chosen address under the search field, as one line: "street, postal code".
+    // hasSelectedTarget is false on pages without a "selected" target (the edit page for now),
+    // so we only use selectedTarget when it exists.
+    if (this.hasSelectedTarget) {
+      this.selectedTarget.textContent = `${item.dataset.address}, ${item.dataset.postalCode}`
+      this.selectedTarget.classList.remove("d-none")
+    }
 
     // Empty the search field and hide the suggestions
     this.searchTarget.value = ""
