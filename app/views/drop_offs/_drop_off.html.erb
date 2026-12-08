@@ -1,0 +1,51 @@
+<%# One drop-off card on My donations (pickups/index). %>
+<%# drop_off is passed as a local, because this partial is rendered from the pickups page. %>
+<%# status is "upcoming", "history" or "cancelled", like the collection cards (pickups/_pickup). %>
+<div class="card mb-3">
+  <div class="card-body">
+
+    <%# A cancelled drop-off is greyed out (opacity-50), like a cancelled collection %>
+    <div class="<%= "opacity-50" if status == "cancelled" %>">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <h5 class="card-title fw-bold mb-0"><%= drop_off.estimated_date.strftime("%A, %B %-d") %> (estimate)</h5>
+        <% if status == "cancelled" %>
+          <span class="badge bg-secondary">Cancelled</span>
+        <% end %>
+      </div>
+
+      <% drop_off.donations.each do |donation| %>
+        <p class="fw-bold mb-1"><%= donation.recipient.title %></p>
+        <p class="small mb-2"><i class="fa-solid fa-location-dot me-2"></i><%= donation.recipient.address %></p>
+        <ul class="list-unstyled">
+          <% donation.items.each do |item| %>
+            <li class="d-flex align-items-center mb-2">
+              <% if item.photos.attached? %>
+                <%= image_tag item.photos.first, alt: item.name, width: 48, height: 48, class: "rounded object-fit-cover me-3" %>
+              <% end %>
+              <span><%= item.name %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+
+    <%# A cancelled drop-off has no "See details": its Confirm page no longer applies %>
+    <% if status == "cancelled" %>
+      <%= button_to "Recover my items", recover_items_drop_off_path(drop_off),
+            method: :patch,
+            class: "btn btn-dark btn-sm" %>
+    <% else %>
+      <div class="d-flex gap-2">
+        <%= link_to "See details", drop_off_path(drop_off), class: "btn btn-outline-dark btn-sm" %>
+
+        <% if status == "upcoming" %>
+          <%= button_to "Cancel drop-off", cancel_drop_off_path(drop_off),
+                method: :patch,
+                class: "btn btn-outline-danger btn-sm",
+                form: { data: { turbo_confirm: "Cancel this drop-off? Your items will stay here, greyed, and you can recover them." } } %>
+        <% end %>
+      </div>
+    <% end %>
+
+  </div>
+</div>

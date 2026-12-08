@@ -73,8 +73,13 @@ class DonationsController < ApplicationController
       end
     end
 
-    # The Collect page finds these new pending donations itself (current_user.pending_donation_ids)
-    redirect_to new_pickup_path
+    # The next page finds these new pending donations itself (current_user.pending_donation_ids).
+    # Params always arrive as strings, so the "Drop-off myself" button sends "true".
+    if params[:drop_off] == "true"
+      redirect_to new_drop_off_path
+    else
+      redirect_to new_pickup_path
+    end
   end
 
   private
@@ -89,10 +94,10 @@ class DonationsController < ApplicationController
   end
 
   # Donations the recipient will really get:
-  # a pickup that is not cancelled, or a drop-off
+  # a pickup that is not cancelled, or a drop-off that is not cancelled
   def confirmed_donations_count(recipient)
     picked_up = recipient.donations.joins(:pickup).where(pickups: { cancelled: false }).count
-    dropped_off = recipient.donations.where(is_drop_off: true).count
+    dropped_off = recipient.donations.joins(:drop_off).where(drop_offs: { cancelled: false }).count
     picked_up + dropped_off
   end
 end

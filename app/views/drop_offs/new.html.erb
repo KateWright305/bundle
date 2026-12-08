@@ -1,0 +1,57 @@
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
+
+      <h1 class="h4 text-center mb-4">Drop off your items yourself</h1>
+
+      <% if @donations.empty? %>
+        <p class="text-center">You have no matched items to drop off.</p>
+
+        <div class="text-center">
+          <%= link_to "Back to your matches", donations_path, class: "btn btn-dark" %>
+        </div>
+      <% else %>
+        <p class="text-center">Bring your items to these organisations:</p>
+
+        <% @donations.each do |donation| %>
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title fw-bold"><%= donation.recipient.title %></h5>
+
+              <p class="mb-1"><strong>Address:</strong> <%= donation.recipient.address %></p>
+
+              <% if donation.recipient.website_url.present? %>
+                <p class="mb-1">
+                  <strong>Website:</strong>
+                  <%= link_to donation.recipient.website_url, donation.recipient.website_url, target: "_blank", rel: "noopener" %>
+                </p>
+              <% end %>
+
+              <p><%= donation.recipient.overview %></p>
+
+              <h6>Items to bring:</h6>
+              <ul class="mb-0">
+                <% donation.items.each do |item| %>
+                  <li><%= item.name %></li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        <% end %>
+
+        <%# Sends a POST to DropOffsController#create, which marks these donations as drop-offs %>
+        <div class="text-center mt-4">
+          <%= button_to "Confirm drop-off", drop_offs_path, class: "btn btn-dark" %>
+        </div>
+
+        <%# Changed your mind? Both links keep the pending donations as they are. %>
+        <%# The Collect page uses the same pending donations, so nothing needs to be created again. %>
+        <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
+          <%= link_to "Back to your matches", donations_path, class: "btn btn-outline-dark" %>
+          <%= link_to "Arrange a collection instead", new_pickup_path, class: "btn btn-outline-dark" %>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+</div>
