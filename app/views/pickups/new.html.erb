@@ -82,12 +82,13 @@
           </div>
 
           <%# readonly: the user can't type here, but the values are still sent with the form. %>
+          <%# form-control-plaintext: Bootstrap shows the field as plain text (no border, no background). %>
           <div class="row g-2">
             <div class="col-md-8">
               <%= f.text_field :address,
                     placeholder: "Street address",
                     readonly: true,
-                    class: "form-control bg-light",
+                    class: "form-control-plaintext",
                     data: { address_autocomplete_target: "address" } %>
             </div>
 
@@ -95,7 +96,7 @@
               <%= f.text_field :postal_code,
                     placeholder: "Postal code",
                     readonly: true,
-                    class: "form-control bg-light",
+                    class: "form-control-plaintext",
                     data: { address_autocomplete_target: "postalCode" } %>
             </div>
           </div>
