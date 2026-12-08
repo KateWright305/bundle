@@ -1,13 +1,48 @@
 // Progress tabs for the donation flow (app/views/shared/_flow_tabs.html.erb).
+// Shown as rounded pills with the colours of the design.
 
-// Clickable steps: black text, also when the mouse is over them
-// (Bootstrap would otherwise make links blue).
-.flow-tabs a.nav-link,
-.flow-tabs a.nav-link:hover {
-  color: $body-color;
+// No grey line under the tabs, pills centred with a small space between them
+.flow-tabs {
+  border-bottom: none;
+  justify-content: center;
+  gap: 8px;
 }
 
-// Future steps: light grey, so they clearly look unavailable.
+.flow-tabs .nav-link {
+  border: none;
+  border-radius: 50rem; // pill
+  padding: 6px 16px;
+}
+
+// Steps already done (links): pear background
+.flow-tabs a.nav-link,
+.flow-tabs a.nav-link:hover {
+  color: $forest;
+  background: $pear;
+}
+
+// Current step: forest green, white text
+.flow-tabs .nav-link.active {
+  color: white;
+  background: $forest;
+}
+
+// Future steps: light grey, so they clearly look unavailable
 .flow-tabs .nav-link.disabled {
   color: $gray-500;
+  background: transparent;
+}
+
+
+// Small screens: smaller pills so the 4 steps stay on one line
+@media (max-width: 575.98px) {
+  .flow-tabs {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .flow-tabs .nav-link {
+    padding: 6px 10px;
+    font-size: 0.875rem;
+  }
 }

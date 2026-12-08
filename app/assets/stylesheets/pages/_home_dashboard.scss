@@ -1,0 +1,81 @@
+// Dashboard of the home page, like the home screen of the design (Bundle_Design_Options)
+
+// Pear block with the slogan and the gift
+.home-hero {
+  background: $pear;
+  border-radius: $border-radius-xxl;
+  padding: 24px;
+}
+
+.home-hero-title {
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+
+// Your impact: one coloured card per number
+.home-impact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  border-radius: $border-radius-xl;
+  padding: 16px;
+}
+
+.home-impact-lilac { background: $lilac; }
+.home-impact-peach { background: $peach; }
+
+.home-impact-number {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+// Your next collection: beige line, like the design
+.home-next {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #EFE8D8;
+  color: $forest;
+  border-radius: $border-radius-xl;
+  padding: 16px;
+}
+
+.home-next:hover {
+  color: $forest;
+}
+
+
+// "bundle." written big under the heart (logged-out home), like the logo
+.home-wordmark {
+  font-family: $body-font;
+  font-weight: 700;
+  font-size: 3.5rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 8px 0 12px;
+}
+
+
+// "bundle." written like the logo, inside a title
+.bundle-word {
+  font-family: $body-font;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+// How it works: one coloured box per step, like "Your impact"
+.home-how {
+  height: 100%;
+  text-align: center;
+  border-radius: $border-radius-xl;
+  padding: 16px;
+}
+
+.home-how-pear  { background: $pear; }
+.home-how-peach { background: $peach; }
+.home-how-lilac { background: $lilac; }
+.home-how-sand  { background: #EFE8D8; } // same beige as "Your next collection"

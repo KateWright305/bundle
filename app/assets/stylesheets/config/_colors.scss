@@ -1,10 +1,12 @@
-// Define variables for your color scheme
+// Bundle palette, from the design slides (Bundle_Design_Options, slide 1)
+$forest: #244D3B; // main colour: buttons, logo, titles, text
+$pear:   #DCE9B9; // light green: highlight blocks
+$cream:  #F8F4E9; // page background
+$peach:  #F5A98E; // accent
+$lilac:  #E0D8F3; // accent, smile of the logo
 
-// For example:
+// Status colours (errors, warnings), kept from before
 $red: #FD1015;
-$blue: #0D6EFD;
 $yellow: #FFC65A;
 $orange: #E67E22;
 $green: #1EDD88;
-$gray: #0E0000;
-$light-gray: #F4F4F4;

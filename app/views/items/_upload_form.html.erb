@@ -4,7 +4,12 @@
   <div class="mb-3">
 
     <!-- Choice: upload a file OR take a photo. Hidden when the camera is open or a photo is chosen. -->
-    <div data-camera-target="choice">
+    <%# upload-zone: dashed pear block, like the design (style in pages/_items.scss) %>
+    <div class="upload-zone" data-camera-target="choice">
+      <div class="text-center mb-2">
+        <i class="fa-solid fa-camera fa-2x"></i>
+      </div>
+
       <%= f.input :photos, as: :file,
                   label: "Upload an image of your item to donate:",
                   input_html: { name: "item[photos][]", accept: "image/*",

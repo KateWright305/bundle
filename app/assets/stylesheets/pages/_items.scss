@@ -1,0 +1,121 @@
+// Donate page (app/views/items/index.html.erb), with the colours of the design
+
+// Upload block: dashed forest border on a light pear background
+.upload-zone {
+  border: 2px dashed $forest;
+  border-radius: $border-radius-xl;
+  background: rgba($pear, 0.5);
+  padding: 24px;
+}
+
+// Photo preview and camera: never taller than 60% of the screen
+[data-camera-target="preview"],
+[data-camera-target="video"] {
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+// One item: white box, photo on top, details below, same height as its neighbours
+.item-tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: white;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  overflow: hidden; // the photo follows the rounded corners
+  overflow-wrap: anywhere; // a very long word goes to the next line instead of going out
+}
+
+// Item photos: all square
+.item-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1; // same width and height
+  object-fit: cover; // the photo fills the square without being stretched
+}
+
+// Item without photo: same square, in pear
+.item-no-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: $pear;
+  font-size: 0.875rem;
+}
+
+.item-tile-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; // takes the rest of the height, so the Edit buttons are all at the bottom
+  padding: 10px;
+}
+
+.item-tile-body > div {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+// :not([hidden]): when the toggle controller hides the details, they must stay hidden
+.item-details:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+// Name: always 2 lines high, so the lines below are aligned from one item to the next
+.item-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; // cut after 2 lines
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+  line-height: 1.3;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+// "Condition: Good" in a pill
+.item-condition {
+  align-self: flex-start;
+  border: 1px solid $forest;
+  border-radius: 50rem;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+}
+
+// Categories: small coloured pills
+.item-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.item-category {
+  border-radius: 50rem;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+}
+
+.item-category-0 { background: $pear; }
+.item-category-1 { background: $peach; }
+.item-category-2 { background: $lilac; }
+.item-category-3 { background: #EFE8D8; }
+
+// Cross to remove an item: small white circle over the photo
+.item-remove {
+  width: 28px;
+  height: 28px;
+  margin: 6px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: $forest;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}

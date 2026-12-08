@@ -1,0 +1,37 @@
+<%# Optional contribution card, shared by both Confirm pages: collection (pickups/show) and drop-off. %>
+<%# contribution: the starting amount, matches_count: the number of matches (both set in the controller) %>
+<%# contribution controller: the − and + buttons or the field change the amount %>
+<div class="contribution-card text-center mt-5"
+     data-controller="contribution"
+     data-contribution-amount-value="<%= contribution %>">
+  <i class="fa-solid fa-hand-holding-heart contribution-icon"></i>
+  <h5 class="fw-bold mt-3">Help us keep giving.</h5>
+  <p>
+    Your donation has <strong><%= pluralize(matches_count, "match") %></strong>!
+    An optional contribution of <strong>$<%= contribution %></strong>
+    helps cover the cost of getting them there.
+  </p>
+  <div class="d-flex justify-content-center align-items-center gap-3 my-3">
+    <button type="button" class="contribution-step" aria-label="Decrease amount"
+            data-action="contribution#decrease">−</button>
+    <div>
+      <%# The user can also type the amount. input: each key typed, change: when leaving the field %>
+      <div class="contribution-amount-box">
+        <span class="contribution-currency">$</span>
+        <input type="number" min="2" step="1" inputmode="numeric"
+               class="contribution-amount"
+               value="<%= contribution %>"
+               aria-label="Contribution amount in CAD"
+               data-contribution-target="amount"
+               data-action="input->contribution#type change->contribution#check">
+        <span class="contribution-currency-code">CAD</span>
+      </div>
+    </div>
+    <button type="button" class="contribution-step" aria-label="Increase amount"
+            data-action="contribution#increase">+</button>
+  </div>
+
+  <%# Does nothing yet: no payment is made. %>
+  <button type="button" class="btn contribution-button w-100"
+          data-contribution-target="button">Contribute $<%= contribution %> CAD</button>
+</div>

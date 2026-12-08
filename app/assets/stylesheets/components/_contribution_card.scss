@@ -1,48 +1,89 @@
-// Optional contribution card at the bottom of the confirmation page (pickups/show.html.erb).
-$contribution-green: #2A7550;
+// Optional contribution card at the bottom of the confirmation page (pickups/show.html.erb),
+// with the colours and fonts of the design.
 
 .contribution-card {
-  border: 1px solid #E5E5E5;
-  border-radius: 16px;
+  border-radius: $border-radius-xl;
   padding: 24px;
-  background-color: #FFFFFF;
+  background: white;
+  box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075); // same light shadow as the other cards
 }
 
 .contribution-icon {
   font-size: 2rem;
-  color: $contribution-green;
+  color: $forest;
 }
 
-// The amount in the middle, between − and +
-.contribution-amount {
+// "$", the field and "CAD" on one line
+.contribution-amount-box {
+  display: flex;
+  align-items: baseline; // the bottoms of the letters are on the same line
+  justify-content: center;
+  gap: 4px;
+}
+
+.contribution-currency {
   font-size: 1.75rem;
   font-weight: 700;
 }
 
-// The round − and + buttons
+// "CAD" after the amount: smaller than the amount, but still easy to read
+.contribution-currency-code {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+// The field where the amount is typed: no background and no line, it looks like plain text
+.contribution-amount {
+  width: 2.5em;
+  font-family: $body-font;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $forest;
+  text-align: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  -moz-appearance: textfield; // hides the small arrows in Firefox
+}
+
+// No blue frame around the field when the user types in it
+.contribution-amount:focus {
+  outline: none;
+}
+
+// Hides the small arrows of the number field in Chrome and Safari (we have − and + already)
+.contribution-amount::-webkit-outer-spin-button,
+.contribution-amount::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+// The round − and + buttons, in pear
 .contribution-step {
   width: 44px;
   height: 44px;
-  border: 1px solid #DDDDDD;
+  border: none;
   border-radius: 50%;
-  background-color: #FFFFFF;
+  background: $pear;
+  color: $forest;
   font-size: 1.25rem;
   line-height: 1;
 
   &:hover {
-    background-color: #F4F4F4;
+    background: darken($pear, 8%);
   }
 }
 
+// Main button: forest green pill, like the other buttons of the app
 .contribution-button {
-  background-color: $contribution-green;
-  color: #FFFFFF;
-  border-radius: 10px;
+  background: $forest;
+  color: white;
+  border-radius: 50rem;
   padding: 12px;
 
   &:hover,
   &:focus {
-    background-color: darken($contribution-green, 8%);
-    color: #FFFFFF;
+    background: darken($forest, 5%);
+    color: white;
   }
 }

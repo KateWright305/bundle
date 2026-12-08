@@ -4,10 +4,16 @@
 
       <%= render "shared/flow_tabs", active: "confirm" %>
 
+      <!-- Pear block: the collection is booked -->
+      <div class="confirm-banner text-center mb-4">
+        <i class="fa-solid fa-circle-check fa-2x mb-2"></i>
+        <p class="h5 fw-bold mb-0">Thank you for giving your items a second life!</p>
+      </div>
+
       <!-- Collection details -->
       <h5>Your collection:</h5>
 
-      <div class="card mb-3">
+      <div class="card mb-3 border-0 shadow-sm">
         <div class="card-body">
 
           <div class="d-flex">
@@ -42,47 +48,20 @@
         </div>
       </div>
 
-      <hr class="my-4">
+      <!-- Tips, in a lilac block -->
+      <div class="confirm-tips mt-4">
+        <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready for collection:</h5>
 
-      <!-- Tips -->
-      <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready for collection:</h5>
+        <%= render "shared/confirmation_tips" %>
 
-      <%= render "shared/confirmation_tips" %>
-
-      <%# Tips for a collection only %>
-      <p><i class="fa-regular fa-circle-check me-2"></i>Make sure your items are easily accessible for collection.</p>
-      <p><i class="fa-regular fa-circle-check me-2"></i>Have everything ready for your scheduled pickup.</p>
-
-      <%= render "shared/confirmation_buttons" %>
-
-      <!-- Optional contribution -->
-      <%# contribution controller: the − and + buttons change the amount, starting at @contribution %>
-      <div class="contribution-card text-center mt-5"
-           data-controller="contribution"
-           data-contribution-amount-value="<%= @contribution %>">
-        <i class="fa-solid fa-hand-holding-heart contribution-icon"></i>
-        <h5 class="fw-bold mt-3">Help us keep giving.</h5>
-        <p>
-          Your donation has <strong><%= pluralize(@matches_count, "match") %></strong>!
-          An optional contribution of <strong>$<%= @contribution %></strong>
-          helps cover the cost of getting them there.
-        </p>
-        <div class="d-flex justify-content-center align-items-center gap-4 my-3">
-          <button type="button" class="contribution-step" aria-label="Decrease amount"
-                  data-action="contribution#decrease">−</button>
-          <div>
-            <p class="contribution-amount mb-0" data-contribution-target="amount">$<%= @contribution %></p>
-            <p class="text-muted small mb-0">CAD</p>
-          </div>
-          <button type="button" class="contribution-step" aria-label="Increase amount"
-                  data-action="contribution#increase">+</button>
-        </div>
-
-        <%# Does nothing yet: no payment is made. %>
-        <button type="button" class="btn contribution-button w-100"
-                data-contribution-target="button">Contribute $<%= @contribution %> CAD</button>
+        <%# Tips for a collection only %>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Make sure your items are easily accessible for collection.</p>
+        <p class="mb-0"><i class="fa-regular fa-circle-check me-2"></i>Have everything ready for your scheduled pickup.</p>
       </div>
 
+      <%= render "shared/confirmation_buttons" %>
+      <!-- Optional contribution -->
+      <%= render "shared/contribution", contribution: @contribution, matches_count: @matches_count %>
     </div>
   </div>
 </div>

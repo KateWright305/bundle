@@ -5,9 +5,9 @@
       <%= render "shared/flow_tabs", active: "collect" %>
 
       <% if @pickup.errors.any? %>
-        <div class="text-danger">
+        <div class="bg-danger-subtle text-danger rounded-4 p-3 mb-3">
           <% @pickup.errors.full_messages.each do |message| %>
-            <p><%= message %></p>
+            <p class="mb-0"><%= message %></p>
           <% end %>
         </div>
       <% end %>
@@ -17,46 +17,47 @@
         <%= f.hidden_field :driver_id %>
 
         <!-- Collection Date -->
-        <h5>Choose a collection date:</h5>
+        <div class="card border-0 shadow-sm p-3 mb-3">
+          <h5><i class="fa-regular fa-calendar me-2"></i>Choose a collection date:</h5>
 
-        <%= f.text_field :collection_date,
-              placeholder: "Select an available date",
-              required: true,
-              class: "form-control",
-              id: "collection_date",
-              autocomplete: "off" %>
+          <%= f.text_field :collection_date,
+                placeholder: "Select an available date",
+                required: true,
+                class: "form-control",
+                id: "collection_date",
+                autocomplete: "off" %>
 
-        <p class="small text-muted mt-2">
-          Our current available days for collection are Sundays and Fridays!
-        </p>
-
-        <hr class="my-4">
-
-        <!-- Time Slot -->
-        <h5>Choose a timeslot:</h5>
-
-        <div class="time-options">
-          <label class="time-option">
-            <%= f.radio_button :time_slot,
-                  "9 a.m. - 12 p.m.",
-                  checked: true,
-                  required: true %>
-            <span>Morning (9am - 12pm)</span>
-          </label>
-          <label class="time-option">
-            <%= f.radio_button :time_slot,
-                  "2 p.m. - 7 p.m.",
-                  required: true %>
-            <span>Afternoon (2pm - 7pm)</span>
-          </label>
+          <p class="small text-muted mt-2 mb-0">
+            Our current available days for collection are Sundays and Fridays!
+          </p>
         </div>
 
-        <hr class="my-4">
+        <!-- Time Slot -->
+        <div class="card border-0 shadow-sm p-3 mb-3">
+          <h5><i class="fa-regular fa-clock me-2"></i>Choose a timeslot:</h5>
+
+          <div class="time-options">
+            <label class="time-option">
+              <%= f.radio_button :time_slot,
+                    "9 a.m. - 12 p.m.",
+                    checked: true,
+                    required: true %>
+              <span>Morning (9am - 12pm)</span>
+            </label>
+            <label class="time-option">
+              <%= f.radio_button :time_slot,
+                    "2 p.m. - 7 p.m.",
+                    required: true %>
+              <span>Afternoon (2pm - 7pm)</span>
+            </label>
+          </div>
+        </div>
 
         <!-- Collection Address -->
-        <div data-controller="address-autocomplete"
+        <div class="card border-0 shadow-sm p-3 mb-3"
+             data-controller="address-autocomplete"
              data-address-autocomplete-api-key-value="<%= ENV['GEOAPIFY_API_KEY'] %>">
-          <h5>Review or update the collection address:</h5>
+          <h5><i class="fa-solid fa-location-dot me-2"></i>Review or update the collection address:</h5>
 
           <%# The search field is not saved. It is only used to find an address. %>
           <div class="mb-2">
@@ -86,8 +87,8 @@
           <% end %>
         </div>
 
-        <div class="text-center mt-5">
-          <%= f.submit "Confirm", class: "btn btn-dark" %>
+        <div class="text-center mt-4">
+          <%= f.submit "Confirm", class: "btn btn-dark btn-lg w-100" %>
         </div>
       <% end %>
 

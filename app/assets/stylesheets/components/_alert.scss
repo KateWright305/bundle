@@ -2,5 +2,13 @@
   position: fixed;
   bottom: 16px;
   right: 16px;
-  z-index: 1000;
+  z-index: 1040; // above the bottom navigation bar (1030)
+}
+
+// On mobile, the flash goes above the bottom navigation bar
+@media (max-width: 767.98px) {
+  .alert {
+    bottom: 96px;
+    left: 16px;
+  }
 }

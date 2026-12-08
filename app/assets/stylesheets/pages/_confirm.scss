@@ -1,0 +1,15 @@
+// Confirm page (app/views/pickups/show.html.erb), with the colours of the design
+
+// "Your collection is booked" in a pear block
+.confirm-banner {
+  background: $pear;
+  border-radius: $border-radius-xl;
+  padding: 20px;
+}
+
+// Tips to get the items ready, in a lilac block
+.confirm-tips {
+  background: $lilac;
+  border-radius: $border-radius-xl;
+  padding: 20px;
+}

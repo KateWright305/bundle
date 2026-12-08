@@ -2,17 +2,104 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-6">
 
-      <div class="text-center my-5">
-        <h1 class="display-3 fw-bold">Bundle</h1>
-        <p class="h4 mb-4">Make room for good.</p>
-        <%= link_to "Donate", items_path, class: "btn btn-dark" %>
-        <% if user_signed_in? %>
-          <%= link_to "My donations", pickups_path, class: "btn btn-outline-dark ms-2" %>
+      <% if user_signed_in? %>
+        <%# Logged-in user: greeting, like the home screen of the design %>
+        <div class="my-4">
+          <% if current_user.first_name.present? %>
+            <h1 class="h2 fw-bold mb-1">Hello, <%= current_user.first_name %>!</h1>
+          <% else %>
+            <h1 class="h2 fw-bold mb-1">Hello, <%= current_user.email.split("@").first %>!</h1>
+          <% end %>
+          <p class="mb-0">Good things come in bundles.</p>
+        </div>
+      <% else %>
+        <%# Logged-out visitor: big heart logo, like slide 7 of the design %>
+        <div class="text-center my-4">
+          <svg width="96" height="88" viewBox="0 0 48 44" aria-hidden="true">
+            <path d="M24 42 C24 42 3 29 3 15 C3 8 8.5 3 15 3 C19 3 22 5 24 8 C26 5 29 3 33 3 C39.5 3 45 8 45 15 C45 29 24 42 24 42 Z" fill="#244D3B" />
+            <path d="M15 20 Q24 28 33 20" fill="none" stroke="#E0D8F3" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+          <h1 class="home-wordmark">bundle.</h1>
+          <p class="h4 mb-0">Make room for good.</p>
+        </div>
+      <% end %>
+
+      <%# Pear block for everyone: slogan, gift drawing and main button %>
+      <div class="home-hero mb-4">
+        <div class="d-flex justify-content-between align-items-end">
+          <h2 class="home-hero-title">Give a little.<br>Do a lot.</h2>
+          <svg width="130" height="115" viewBox="0 0 130 115" aria-hidden="true">
+            <g fill="none" stroke="#244D3B" stroke-width="4" stroke-linecap="round">
+              <rect x="30" y="50" width="70" height="55" rx="4" fill="#F5A98E" />
+              <rect x="24" y="38" width="82" height="16" rx="3" fill="#F5A98E" />
+              <line x1="65" y1="38" x2="65" y2="105" />
+              <line x1="30" y1="75" x2="100" y2="75" />
+              <path d="M65 38 C52 18 36 24 47 35 C53 39 60 38 65 38" />
+              <path d="M65 38 C78 18 94 24 83 35 C77 39 70 38 65 38" />
+              <line x1="106" y1="22" x2="114" y2="10" />
+              <line x1="110" y1="34" x2="124" y2="30" />
+              <line x1="6" y1="62" x2="18" y2="66" />
+              <line x1="8" y1="78" x2="20" y2="76" />
+            </g>
+          </svg>
+        </div>
+        <%= link_to items_path, class: "btn btn-dark btn-lg w-100 mt-3" do %>
+          <i class="fa-solid fa-plus me-2"></i>Start a bundle
         <% end %>
       </div>
 
-      <div class="card shadow-sm border-0 p-4 text-center mb-4">
-        <h5 class="fw-bold">Welcome to Bundle App!</h5>
+      <% if user_signed_in? %>
+        <%# Your impact: numbers computed in PagesController#home %>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h4 fw-bold mb-0">Your impact</h2>
+          <%= link_to "My donations", pickups_path, class: "small" %>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <div class="home-impact home-impact-lilac">
+              <i class="fa-solid fa-box-open fa-2x"></i>
+              <div>
+                <p class="home-impact-number"><%= @items_given %></p>
+                <p class="small mb-0">Items given</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="home-impact home-impact-peach">
+              <i class="fa-regular fa-heart fa-2x"></i>
+              <div>
+                <p class="home-impact-number"><%= @charities_supported %></p>
+                <p class="small mb-0">Charities supported</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <%# Next collection: the whole card is a link to My donations %>
+        <% if @next_pickup %>
+          <%= link_to pickups_path, class: "home-next text-decoration-none mb-5" do %>
+            <i class="fa-regular fa-calendar fa-2x"></i>
+            <div class="flex-grow-1">
+              <p class="fw-bold mb-0">Your next collection</p>
+              <p class="mb-0"><%= @next_pickup.collection_date.strftime("%A %-d %B") %> · <%= @next_pickup.time_slot %></p>
+            </div>
+            <i class="fa-solid fa-chevron-right"></i>
+          <% end %>
+        <% else %>
+          <div class="home-next mb-5">
+            <i class="fa-regular fa-calendar fa-2x"></i>
+            <div>
+              <p class="fw-bold mb-0">Your next collection</p>
+              <p class="mb-0 text-muted">No collection planned yet.</p>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+
+      <div class="card border-0 p-4 text-center mb-4">
+        <%# "bundle." written like the logo (style in pages/_home_dashboard.scss) %>
+        <h5 class="fw-bold">Welcome to <span class="bundle-word">bundle.</span></h5>
         <p class="text-muted mb-2">
           Donating your pre-loved items has never been easier.
           With Bundle, simply take a photo of the things you want to donate
@@ -24,39 +111,39 @@
         </p>
       </div>
 
-      <!-- How it works: the 4 steps of the donation journey -->
+      <!-- How it works: the 4 steps of the donation journey, one colour of the design each -->
       <h5 class="fw-bold text-center mb-3">How it works</h5>
 
       <div class="row g-3">
         <div class="col-6">
-          <div class="card shadow-sm border-0 p-3 text-center h-100">
+          <div class="home-how home-how-pear">
             <i class="fa-solid fa-camera fa-2x mb-2"></i>
             <p class="fw-bold mb-1">1. Upload</p>
-            <p class="small text-muted mb-0">Take or upload a photo of the items you'd like to donate. We'll help identify them for you.</p>
+            <p class="small mb-0">Take or upload a photo of the items you'd like to donate. We'll help identify them for you.</p>
           </div>
         </div>
 
         <div class="col-6">
-          <div class="card shadow-sm border-0 p-3 text-center h-100">
+          <div class="home-how home-how-peach">
             <i class="fa-solid fa-handshake fa-2x mb-2"></i>
             <p class="fw-bold mb-1">2. Match</p>
-            <p class="small text-muted mb-0">We'll find local charitable organisations that can get your items to the people who need them.</p>
+            <p class="small mb-0">We'll find local charitable organisations that can get your items to the people who need them.</p>
           </div>
         </div>
 
         <div class="col-6">
-          <div class="card shadow-sm border-0 p-3 text-center h-100">
+          <div class="home-how home-how-lilac">
             <i class="fa-solid fa-truck fa-2x mb-2"></i>
             <p class="fw-bold mb-1">3. Collect</p>
-            <p class="small text-muted mb-0">Choose a pickup date that suits you, and we'll collect your donations from your doorstep.</p>
+            <p class="small mb-0">Choose a pickup date that suits you, and we'll collect your donations from your doorstep.</p>
           </div>
         </div>
 
         <div class="col-6">
-          <div class="card shadow-sm border-0 p-3 text-center h-100">
+          <div class="home-how home-how-sand">
             <i class="fa-solid fa-circle-check fa-2x mb-2"></i>
             <p class="fw-bold mb-1">4. Confirm</p>
-            <p class="small text-muted mb-0">We'll make sure you have all the information you need ahead of collection!</p>
+            <p class="small mb-0">We'll make sure you have all the information you need ahead of collection!</p>
           </div>
         </div>
       </div>

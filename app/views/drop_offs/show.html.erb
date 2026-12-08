@@ -5,11 +5,17 @@
 
       <%= render "shared/flow_tabs", active: "confirm" %>
 
+      <!-- Pear block: the drop-off is confirmed -->
+      <div class="confirm-banner text-center mb-4">
+        <i class="fa-solid fa-circle-check fa-2x mb-2"></i>
+        <p class="h5 fw-bold mb-0">Thank you for giving your items a second life!</p>
+      </div>
+
       <!-- Drop-off details -->
       <h5>Your drop-off:</h5>
 
       <% @drop_off.donations.each do |donation| %>
-        <div class="card mb-3">
+        <div class="card mb-3 border-0 shadow-sm">
           <div class="card-body">
 
             <h5 class="card-title fw-bold"><%= donation.recipient.title %></h5>
@@ -57,18 +63,22 @@
         </div>
       <% end %>
 
-      <hr class="my-4">
+      <!-- Tips, in a lilac block -->
+      <div class="confirm-tips mt-4">
+        <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready for drop-off:</h5>
 
-      <!-- Tips -->
-      <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready for drop-off:</h5>
+        <%= render "shared/confirmation_tips" %>
 
-      <%= render "shared/confirmation_tips" %>
 
-      <%# Tips for a drop-off only %>
-      <p><i class="fa-regular fa-circle-check me-2"></i>Check each organisation's opening hours on their website before you go.</p>
-      <p><i class="fa-regular fa-circle-check me-2"></i>Plan your route if you are visiting more than one organisation.</p>
+        <%# Tips for a drop-off only %>
+        <p><i class="fa-regular fa-circle-check me-2"></i>Check each organisation's opening hours on their website before you go.</p>
+        <p class="mb-0"><i class="fa-regular fa-circle-check me-2"></i>Plan your route if you are visiting more than one organisation.</p>
+      </div>
 
       <%= render "shared/confirmation_buttons" %>
+
+      <!-- Optional contribution -->
+      <%= render "shared/contribution", contribution: @contribution, matches_count: @matches_count %>
 
     </div>
   </div>

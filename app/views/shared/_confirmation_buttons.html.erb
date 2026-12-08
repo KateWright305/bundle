@@ -1,8 +1,7 @@
-<%# Thank-you line and buttons shared by both Confirm pages: collection (pickups/show) and drop-off. %>
-<p class="fw-bold mb-0">Thank you for giving your items a second life!</p>
-
+<%# Buttons shared by both Confirm pages: collection (pickups/show) and drop-off. %>
+<%# The thank-you line is in the pear block at the top of each page. %>
 <div class="d-flex justify-content-center flex-wrap gap-2 mt-5">
-  <%= link_to "Go to homepage", root_path, class: "btn btn-dark" %>
-  <%= link_to "My donations", pickups_path, class: "btn btn-dark" %>
+  <%= link_to "Go to homepage", root_path, class: "btn btn-outline-dark" %>
+  <%= link_to "My donations", pickups_path, class: "btn btn-outline-dark" %>
   <%= link_to "Start a new donation", items_path, class: "btn btn-dark" %>
 </div>

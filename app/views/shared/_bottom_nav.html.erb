@@ -1,0 +1,52 @@
+<%# Bottom navigation bar, like the design. Only on mobile (d-md-none) and only when logged in (see layout). %>
+<%# controller_name and action_name tell which page is shown, so which tab is active. %>
+<% home_active = controller_name == "pages" %>
+<% donations_active = controller_name == "pickups" && ["index", "edit", "update"].include?(action_name) %>
+<%# The donation journey (Upload > Match > Collect > Confirm) belongs to "Add item" %>
+<% add_item_active = ["items", "donations"].include?(controller_name) || (controller_name == "pickups" && ["new", "create", "show"].include?(action_name)) %>
+<% profile_active = controller_name == "registrations" %>
+
+<%# Empty space at the bottom of the page, so the bar never hides the last button %>
+<div class="bottom-nav-spacer d-md-none"></div>
+
+<nav class="bottom-nav d-md-none">
+  <% if home_active %>
+    <%= link_to root_path, class: "bottom-nav-link active" do %>
+      <span class="bottom-nav-icon"><i class="fa-solid fa-house"></i></span>Home
+    <% end %>
+  <% else %>
+    <%= link_to root_path, class: "bottom-nav-link" do %>
+      <span class="bottom-nav-icon"><i class="fa-solid fa-house"></i></span>Home
+    <% end %>
+  <% end %>
+
+  <% if donations_active %>
+    <%= link_to pickups_path, class: "bottom-nav-link active" do %>
+      <span class="bottom-nav-icon"><i class="fa-regular fa-rectangle-list"></i></span>My donations
+    <% end %>
+  <% else %>
+    <%= link_to pickups_path, class: "bottom-nav-link" do %>
+      <span class="bottom-nav-icon"><i class="fa-regular fa-rectangle-list"></i></span>My donations
+    <% end %>
+  <% end %>
+
+  <% if add_item_active %>
+    <%= link_to items_path, class: "bottom-nav-link active" do %>
+      <span class="bottom-nav-icon"><i class="fa-solid fa-circle-plus"></i></span>Add item
+    <% end %>
+  <% else %>
+    <%= link_to items_path, class: "bottom-nav-link" do %>
+      <span class="bottom-nav-icon"><i class="fa-solid fa-circle-plus"></i></span>Add item
+    <% end %>
+  <% end %>
+
+  <% if profile_active %>
+    <%= link_to edit_user_registration_path, class: "bottom-nav-link active" do %>
+      <span class="bottom-nav-icon"><i class="fa-regular fa-user"></i></span>Profile
+    <% end %>
+  <% else %>
+    <%= link_to edit_user_registration_path, class: "bottom-nav-link" do %>
+      <span class="bottom-nav-icon"><i class="fa-regular fa-user"></i></span>Profile
+    <% end %>
+  <% end %>
+</nav>

@@ -13,7 +13,7 @@ Turbo.config.forms.confirm = (message) => {
     showCancelButton: true,
     confirmButtonText: "Yes, remove",
     cancelButtonText: "Cancel",
-    confirmButtonColor: "#212529",
+    confirmButtonColor: "#244D3B",
     cancelButtonColor: "#6c757d"
   }).then((result) => result.isConfirmed)
 }
