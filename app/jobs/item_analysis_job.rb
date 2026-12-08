@@ -4,6 +4,14 @@ class ItemAnalysisJob < ApplicationJob
 
   queue_as :default
 
+  # If the LLM provider is busy or down, run the job again after 5 seconds.
+  # attempts: 3 means 3 tries in total (the first one + 2 retries).
+  # The block runs only if the last try also fails.
+  # job is this ItemAnalysisJob, and job.arguments.first is the item_id given to perform_later.
+  retry_on(*ItemAnalysisService::TEMPORARY_ERRORS, wait: 5.seconds, attempts: 3) do |job, error|
+    job.mark_item_as_failed(job.arguments.first, error)
+  end
+
   # Runs after the page has been sent to the user.
   # ItemsController#create starts it with: ItemAnalysisJob.perform_later(item.id)
   def perform(item_id)
@@ -18,6 +26,20 @@ class ItemAnalysisJob < ApplicationJob
 
     broadcast_item_card(item)
     broadcast_submit_button(item)
+  end
+
+  # Called by retry_on (above) when all the tries failed.
+  # The status "failed" tells the app that the user must fill in the details.
+  # This method is public because retry_on calls it from outside the job.
+  def mark_item_as_failed(item_id, error)
+    item = Item.find_by(id: item_id)
+    return if item.nil?
+
+    item.analysis_status_failed!
+    Rails.logger.error("Item #{item.id} analysis failed after 3 tries: #{error.class}")
+
+    # The card now shows that the analysis is not available, instead of "in progress".
+    broadcast_item_card(item)
   end
 
   private

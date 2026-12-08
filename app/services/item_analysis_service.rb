@@ -1,12 +1,21 @@
 class ItemAnalysisService
   class Error < StandardError; end
 
+  # Errors where the LLM provider is busy or down for a moment.
+  # Trying again a bit later often works, so ItemAnalysisJob retries them.
+  TEMPORARY_ERRORS = [
+    RubyLLM::RateLimitError,
+    RubyLLM::OverloadedError,
+    RubyLLM::ServerError,
+    RubyLLM::ServiceUnavailableError
+  ].freeze
+
   def initialize(item)
     @item = item
   end
 
   # Returns true if the analysis worked, false if it failed.
-  # TODO: Retry behaviour will be coordinated with the future background job.
+  # Temporary errors are not caught here: they go up to ItemAnalysisJob, which tries again.
 
   def call
     @item.analysis_status_processing!
@@ -17,6 +26,12 @@ class ItemAnalysisService
     save_result(result)
     true
 
+  # Ruby checks the rescue lines from top to bottom and uses the first one that matches.
+  # The temporary errors are also RubyLLM::Error, so they must come first.
+  # *TEMPORARY_ERRORS means "every error in this list".
+  rescue *TEMPORARY_ERRORS
+    # raise with nothing after it sends the same error up again, to the job.
+    raise
   rescue Error, RubyLLM::Error, ActiveRecord::RecordInvalid => e
     @item.update_column(:analysis_status, "failed")
     Rails.logger.error("Item #{@item.id} analysis failed: #{e.class}: #{e.message.gsub(/sk-[\w*-]+/, "[key]")}")
