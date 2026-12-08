@@ -1,4 +1,11 @@
 class DropOffsController < ApplicationController
+  def show
+    # includes loads the donations, their charities and their items in a few queries.
+    @drop_off = DropOff.includes(donations: %i[recipient items]).find(params[:id])
+    # DropOffPolicy checks that this drop-off belongs to the logged-in user
+    authorize @drop_off
+  end
+
   def new
     # Only the logged-in user's pending donations (no pickup and not a drop-off yet).
     # We never take donation ids from the URL.
@@ -28,6 +35,6 @@ class DropOffsController < ApplicationController
     # the Match tab is grey on the Upload page until "Submit items" is clicked.
     session.delete(:items_submitted)
 
-    redirect_to items_path, notice: "Drop-off confirmed. Thank you for your donation!"
+    redirect_to drop_off_path(@drop_off), notice: "Drop-off confirmed."
   end
 end
