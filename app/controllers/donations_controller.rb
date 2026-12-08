@@ -90,6 +90,14 @@ class DonationsController < ApplicationController
     fewest_categories = candidates.map { |recipient| recipient.categories.count }.min
     specialists = candidates.select { |recipient| recipient.categories.count == fewest_categories }
 
-    specialists.min_by { |recipient| recipient.donations.where.not(pickup_id: nil).count }
+    specialists.min_by { |recipient| confirmed_donations_count(recipient) }
+  end
+
+  # Donations the recipient will really get:
+  # a pickup that is not cancelled, or a drop-off
+  def confirmed_donations_count(recipient)
+    picked_up = recipient.donations.joins(:pickup).where(pickups: { cancelled: false }).count
+    dropped_off = recipient.donations.where(is_drop_off: true).count
+    picked_up + dropped_off
   end
 end
