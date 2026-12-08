@@ -19,4 +19,8 @@ class ItemPolicy < ApplicationPolicy
   def destroy?
     record.user == user
   end
+
+  def remove_from_match?
+    record.user == user
+  end
 end
