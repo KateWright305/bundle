@@ -17,7 +17,14 @@ Rails.application.routes.draw do
   root to: "pages#home"
   resources :donations, only: [:index, :show, :new, :create]
   resources :drivers, only: [ :index, :show, :new, :create ]
-  resources :pickups, only: [ :index, :show, :new, :create ]
+  resources :pickups, only: [ :index, :show, :new, :create, :edit, :update ] do
+    # PATCH /pickups/:id/cancel and /pickups/:id/recover_items.
+    # member, because they need the id of one pickup.
+    member do
+      patch :cancel
+      patch :recover_items
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

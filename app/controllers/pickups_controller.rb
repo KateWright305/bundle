@@ -1,7 +1,18 @@
 class PickupsController < ApplicationController
+  before_action :set_pickup, only: %i[edit update cancel recover_items]
+
   def index
     # policy_scope uses PickupPolicy::Scope: only the logged-in user's pickups
-    @pickups = policy_scope(Pickup).includes(:driver, :donations)
+    pickups = policy_scope(Pickup).includes(:driver, donations: %i[recipient items])
+
+    # Upcoming: not cancelled, today or later
+    @upcoming = pickups.where(cancelled: false).where("collection_date >= ?", Date.current).order(:collection_date)
+
+    # History: not cancelled, already past
+    @history = pickups.where(cancelled: false).where("collection_date < ?", Date.current).order(collection_date: :desc)
+
+    # Cancelled: shown greyed, the items are kept
+    @cancelled = pickups.where(cancelled: true).order(collection_date: :desc)
   end
 
   def show
@@ -47,7 +58,6 @@ class PickupsController < ApplicationController
         pickup_id: @pickup.id,
         is_arrange_collection: true
       )
-
     end
 
     # The donation is finished, so the next one starts fresh:
@@ -56,7 +66,6 @@ class PickupsController < ApplicationController
 
     redirect_to pickup_path(@pickup),
                 notice: "Pickup successfully created."
-
   rescue ActiveRecord::RecordInvalid => e
     Rails.logger.error "PICKUP ERROR: #{e.message}"
 
@@ -65,11 +74,60 @@ class PickupsController < ApplicationController
     render :new, status: :unprocessable_entity
   end
 
+  # GET /pickups/1/edit
+  def edit
+  end
+
+  # PATCH/PUT /pickups/1
+  def update
+    if @pickup.update(pickup_update_params)
+      redirect_to pickups_path, status: :see_other, notice: "Collection updated."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  # PATCH /pickups/1/cancel
+  # The pickup is NOT deleted: it stays on My donations, greyed, with its items.
+  def cancel
+    if @pickup.update(cancelled: true)
+      redirect_to pickups_path, status: :see_other,
+                                notice: "Collection cancelled. Your items are kept: you can recover them below."
+    else
+      redirect_to pickups_path, status: :see_other, alert: "We couldn't cancel this collection."
+    end
+  end
+
+  # PATCH /pickups/1/recover_items
+  def recover_items
+    @pickup.recover_items
+
+    # The items changed, so the user must click "Submit items" again.
+    session.delete(:items_submitted)
+
+    redirect_to items_path, status: :see_other, notice: "Items recovered. They are back in your items."
+  end
+
   private
+
+  def set_pickup
+    @pickup = Pickup.find(params[:id])
+    # PickupPolicy checks the owner and, for edit / update / cancel, that the pickup is upcoming
+    authorize @pickup
+  end
 
   def pickup_params
     params.require(:pickup).permit(
       :driver_id,
+      :collection_date,
+      :time_slot,
+      :address,
+      :postal_code
+    )
+  end
+
+  def pickup_update_params
+    params.require(:pickup).permit(
       :collection_date,
       :time_slot,
       :address,

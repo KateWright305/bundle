@@ -18,7 +18,8 @@ export default class extends Controller {
     if (!dateInput) return
 
     this.calendar = flatpickr(dateInput, {
-      minDate: "today",
+      // From tomorrow: a collection cannot be booked for today
+      minDate: new Date().fp_incr(1),
       dateFormat: "Y-m-d",
 
       disable: [

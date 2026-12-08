@@ -13,6 +13,20 @@ class PickupPolicy < ApplicationPolicy
     record.items.where(user: user).exists?
   end
 
+  # Only the owner, and only an upcoming collection that is not cancelled.
+  def update?
+    show? && !record.cancelled? && record.collection_date >= Date.current
+  end
+
+  def cancel?
+    update?
+  end
+
+  # Only the owner, and only a cancelled collection.
+  def recover_items?
+    show? && record.cancelled?
+  end
+
   # Used by policy_scope(Pickup) in the index action:
   # it keeps only the pickups that hold donations of the logged-in user.
   class Scope < ApplicationPolicy::Scope
