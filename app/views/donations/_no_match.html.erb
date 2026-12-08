@@ -17,8 +17,10 @@
     <p class="mb-2">None of our organisations can take these items right now.
     You can bring them to one of Montreal's ecocentres, where they can be reused or recycled.</p>
 
-    <%# target: "_blank" opens the City of Montreal page in a new tab, so the user keeps their matches %>
-    <%= link_to "Find an ecocentre", "https://montreal.ca/en/topics/ecocentres",
+    <%# Map of the 7 ecocentres on the City of Montreal website (listType=map opens the map view). %>
+    <%# target: "_blank" opens it in a new tab, so the user keeps their matches %>
+    <%= link_to "See the ecocentres on a map",
+          "https://montreal.ca/en/places?mtl_content.lieux.type.code=ECOC&orderBy=dc_title&listType=map",
           target: "_blank", rel: "noopener",
           class: "btn btn-outline-dark btn-sm" %>
   </div>

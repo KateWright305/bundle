@@ -13,6 +13,9 @@
       <% elsif @matches.empty? %>
         <p class="text-center h5">Sorry, we haven't found a match for your items.</p>
 
+        <%# All the items have no match: show them with the ecocentre suggestion %>
+        <%= render "donations/no_match", items: @unmatched %>
+
         <div class="text-center mt-4">
           <%= link_to "Add more items", items_path, class: "btn btn-dark" %>
         </div>
@@ -26,6 +29,11 @@
 
         <% @matches.each do |recipient, items| %>
           <%= render "donations/donation", recipient: recipient, items: items %>
+        <% end %>
+
+        <%# Some items have no match: show them under the matches, so the user knows %>
+        <% if @unmatched.any? %>
+          <%= render "donations/no_match", items: @unmatched %>
         <% end %>
 
         <% if @pairs.any? %>
