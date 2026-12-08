@@ -60,9 +60,8 @@
       </div>
 
       <%= render "shared/confirmation_buttons" %>
-
       <!-- Optional contribution -->
-      <%# contribution controller: the − and + buttons change the amount, starting at @contribution %>
+      <%# contribution controller: the − and + buttons or the field change the amount, starting at @contribution %>
       <div class="contribution-card text-center mt-5"
            data-controller="contribution"
            data-contribution-amount-value="<%= @contribution %>">
@@ -73,12 +72,21 @@
           An optional contribution of <strong>$<%= @contribution %></strong>
           helps cover the cost of getting them there.
         </p>
-        <div class="d-flex justify-content-center align-items-center gap-4 my-3">
+        <div class="d-flex justify-content-center align-items-center gap-3 my-3">
           <button type="button" class="contribution-step" aria-label="Decrease amount"
                   data-action="contribution#decrease">−</button>
           <div>
-            <p class="contribution-amount mb-0" data-contribution-target="amount">$<%= @contribution %></p>
-            <p class="text-muted small mb-0">CAD</p>
+            <%# The user can also type the amount. input: each key typed, change: when leaving the field %>
+            <div class="contribution-amount-box">
+              <span class="contribution-currency">$</span>
+              <input type="number" min="2" step="1" inputmode="numeric"
+                     class="contribution-amount"
+                     value="<%= @contribution %>"
+                     aria-label="Contribution amount in CAD"
+                     data-contribution-target="amount"
+                     data-action="input->contribution#type change->contribution#check">
+              <span class="contribution-currency-code">CAD</span>
+            </div>
           </div>
           <button type="button" class="contribution-step" aria-label="Increase amount"
                   data-action="contribution#increase">+</button>
@@ -88,7 +96,3 @@
         <button type="button" class="btn contribution-button w-100"
                 data-contribution-target="button">Contribute $<%= @contribution %> CAD</button>
       </div>
-
-    </div>
-  </div>
-</div>

@@ -2,7 +2,8 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-6">
 
-      <h1 class="h4 text-center mb-4">Drop off your items yourself</h1>
+      <%# This page replaces Collect when the user drops off the items themselves %>
+      <%= render "shared/flow_tabs", active: "collect" %>
 
       <% if @donations.empty? %>
         <p class="text-center">You have no matched items to drop off.</p>
@@ -11,28 +12,48 @@
           <%= link_to "Back to your matches", donations_path, class: "btn btn-dark" %>
         </div>
       <% else %>
-        <p class="text-center">Bring your items to these organisations:</p>
+        <%# Pear block, like the Match and Confirm pages %>
+        <div class="match-banner text-center mb-4">
+          <i class="fa-solid fa-location-dot fa-2x mb-2"></i>
+          <p class="h5 fw-bold mb-1">Drop off your items yourself</p>
+          <p class="mb-0">Bring them to these organisations, whenever suits you.</p>
+        </div>
 
         <% @donations.each do |donation| %>
-          <div class="card mb-3">
+          <%# Built like a match card (donations/_donation.html.erb) %>
           <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
               <h5 class="card-title fw-bold"><%= donation.recipient.title %></h5>
 
-              <p class="mb-1"><strong>Address:</strong> <%= donation.recipient.address %></p>
+              <p class="small text-muted mb-2">
+                <i class="fa-solid fa-location-dot me-1"></i><%= donation.recipient.address %>
+              </p>
 
-              <% if donation.recipient.website_url.present? %>
-                <p class="mb-1">
-                  <strong>Website:</strong>
-                  <%= link_to donation.recipient.website_url, donation.recipient.website_url, target: "_blank", rel: "noopener" %>
-                </p>
-              <% end %>
+              <%# Short buttons instead of the long address and website texts %>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <%# url_encode turns the address into a text that can go in a link (spaces, accents) %>
+                <%= link_to "https://www.google.com/maps/search/?api=1&query=#{ERB::Util.url_encode(donation.recipient.address)}",
+                      target: "_blank", rel: "noopener", class: "btn btn-outline-dark btn-sm" do %>
+                  <i class="fa-solid fa-diamond-turn-right me-1"></i>Directions
+                <% end %>
 
-              <p><%= donation.recipient.overview %></p>
+                <% if donation.recipient.website_url.present? %>
+                  <%= link_to donation.recipient.website_url,
+                        target: "_blank", rel: "noopener", class: "btn btn-outline-dark btn-sm" do %>
+                    <i class="fa-solid fa-globe me-1"></i>Website
+                  <% end %>
+                <% end %>
+              </div>
 
-              <h6>Items to bring:</h6>
-              <ul class="mb-0">
+              <%# Items to bring, with their photo, like on the Match page %>
+              <ul class="list-unstyled mb-0">
                 <% donation.items.each do |item| %>
-                  <li><%= item.name %></li>
+                  <li class="d-flex align-items-center mb-2">
+                    <% if item.photos.attached? %>
+                      <%= image_tag item.photos.first, alt: item.name, width: 48, height: 48, class: "rounded object-fit-cover me-3" %>
+                    <% end %>
+                    <span><%= item.name %></span>
+                  </li>
                 <% end %>
               </ul>
             </div>
@@ -40,15 +61,15 @@
         <% end %>
 
         <%# Sends a POST to DropOffsController#create, which marks these donations as drop-offs %>
-        <div class="text-center mt-4">
-          <%= button_to "Confirm drop-off", drop_offs_path, class: "btn btn-dark" %>
+        <div class="mt-4">
+          <%= button_to "Confirm drop-off", drop_offs_path, class: "btn btn-dark btn-lg w-100" %>
         </div>
 
         <%# Changed your mind? Both links keep the pending donations as they are. %>
         <%# The Collect page uses the same pending donations, so nothing needs to be created again. %>
-        <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
-          <%= link_to "Back to your matches", donations_path, class: "btn btn-outline-dark" %>
-          <%= link_to "Arrange a collection instead", new_pickup_path, class: "btn btn-outline-dark" %>
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-3">
+          <%= link_to "Back to your matches", donations_path, class: "small" %>
+          <%= link_to "Arrange a collection instead", new_pickup_path, class: "small" %>
         </div>
       <% end %>
 
