@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_224343) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_160616) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -108,6 +108,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_224343) do
     t.string "time_slot"
     t.string "address"
     t.string "postal_code"
+    t.boolean "cancelled", default: false, null: false
     t.index ["driver_id"], name: "index_pickups_on_driver_id"
   end
 

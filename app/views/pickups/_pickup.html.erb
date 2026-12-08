@@ -1,0 +1,27 @@
+<div class="card mb-3">
+  <div class="card-body">
+
+    <% if status == "cancelled" %>
+      <div class="opacity-50">
+        <%= render "pickups/pickup_details", pickup: pickup, status: status %>
+      </div>
+    <% else %>
+      <%= render "pickups/pickup_details", pickup: pickup, status: status %>
+    <% end %>
+
+    <% if status == "upcoming" %>
+      <div class="d-flex gap-2 mt-3">
+        <%= link_to "Change date", edit_pickup_path(pickup), class: "btn btn-outline-dark btn-sm" %>
+        <%= button_to "Cancel collection", cancel_pickup_path(pickup),
+              method: :patch,
+              class: "btn btn-outline-danger btn-sm",
+              form: { data: { turbo_confirm: "Cancel this collection? Your items will stay here, greyed, and you can recover them." } } %>
+      </div>
+    <% elsif status == "cancelled" %>
+      <%= button_to "Recover my items", recover_items_pickup_path(pickup),
+            method: :patch,
+            class: "btn btn-dark btn-sm mt-3" %>
+    <% end %>
+
+  </div>
+</div>

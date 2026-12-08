@@ -7,25 +7,35 @@ class Pickup < ApplicationRecord
 
   validates :collection_date, presence: true
   validates :time_slot, presence: true,
-            inclusion: {
-              in: ["9 a.m. - 12 p.m.", "2 p.m. - 7 p.m."]
-            }
+                        inclusion: {
+                          in: ["9 a.m. - 12 p.m.", "2 p.m. - 7 p.m."]
+                        }
 
   validates :address, presence: true
 
   validate :validate_monday_or_friday
+
+  # Gives the items of a cancelled pickup back to the user (no donation again),
+  # then deletes the donations and the pickup.
+  def recover_items
+    Pickup.transaction do
+      donation_ids = donations.pluck(:id)
+
+      Item.where(donation_id: donation_ids).update_all(donation_id: nil)
+      Donation.where(id: donation_ids).destroy_all
+      destroy
+    end
+  end
 
   private
 
   def validate_monday_or_friday
     return if collection_date.blank?
 
-    unless [0, 5].include?(collection_date.wday)
-      errors.add(:collection_date, "must be a Sunday or Friday")
-    end
+    errors.add(:collection_date, "must be a Sunday or Friday") unless [0, 5].include?(collection_date.wday)
 
-    if collection_date < Date.current
-      errors.add(:collection_date, "cannot be in the past")
-    end
+    return unless collection_date < Date.current
+
+    errors.add(:collection_date, "cannot be in the past")
   end
 end

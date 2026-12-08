@@ -6,6 +6,9 @@
         <h1 class="display-3 fw-bold">Bundle</h1>
         <p class="h4 mb-4">Make room for good.</p>
         <%= link_to "Donate", items_path, class: "btn btn-dark" %>
+        <% if user_signed_in? %>
+          <%= link_to "My donations", pickups_path, class: "btn btn-outline-dark ms-2" %>
+        <% end %>
       </div>
 
       <div class="card shadow-sm border-0 p-4 text-center mb-4">

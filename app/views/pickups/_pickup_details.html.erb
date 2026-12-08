@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-between align-items-start mb-2">
+  <h5 class="card-title fw-bold mb-0"><%= pickup.collection_date.strftime("%A, %B %-d") %></h5>
+  <% if status == "cancelled" %>
+    <span class="badge bg-secondary">Cancelled</span>
+  <% end %>
+</div>
+
+<p class="mb-1"><i class="fa-regular fa-clock me-2"></i><%= pickup.time_slot %></p>
+<p class="mb-3"><i class="fa-solid fa-location-dot me-2"></i><%= pickup.address %>, <%= pickup.postal_code %></p>
+
+<% pickup.donations.each do |donation| %>
+  <p class="fw-bold mb-1"><%= donation.recipient.title %></p>
+  <ul class="list-unstyled">
+    <% donation.items.each do |item| %>
+      <li class="d-flex align-items-center mb-2">
+        <% if item.photos.attached? %>
+          <%= image_tag item.photos.first, alt: item.name, width: 48, height: 48, class: "rounded object-fit-cover me-3" %>
+        <% end %>
+        <span><%= item.name %></span>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

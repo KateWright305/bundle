@@ -1,5 +1,56 @@
-<h1>Pickups</h1>
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
 
-<% @pickups.each do |pickup| %>
-  <p><%= link_to "Pickup ##{pickup.id}", pickup_path(pickup) %></p>
-<% end %>
+      <h1 class="h3 fw-bold text-center mb-4">My donations</h1>
+
+      <% if @upcoming.empty? && @history.empty? && @cancelled.empty? %>
+        <p class="text-center">You haven't made a donation yet. Add some items and we'll match them with
+        organisations that would love to give them a second life.</p>
+
+        <div class="text-center">
+          <%= link_to "Start a donation", items_path, class: "btn btn-dark" %>
+        </div>
+      <% else %>
+        <h5>Upcoming:</h5>
+
+        <% if @upcoming.empty? %>
+          <p class="text-muted">You have no upcoming collection.</p>
+        <% end %>
+
+        <% @upcoming.each do |pickup| %>
+          <%= render "pickups/pickup", pickup: pickup, status: "upcoming" %>
+        <% end %>
+
+        <hr class="my-4">
+
+        <h5>History:</h5>
+
+        <% if @history.empty? %>
+          <p class="text-muted">Your past collections will appear here.</p>
+        <% end %>
+
+        <% @history.each do |pickup| %>
+          <%= render "pickups/pickup", pickup: pickup, status: "history" %>
+        <% end %>
+
+        <% if @cancelled.any? %>
+          <hr class="my-4">
+
+          <h5>Cancelled:</h5>
+
+          <p class="small text-muted">Your items are kept. Recover them to donate them again.</p>
+
+          <% @cancelled.each do |pickup| %>
+            <%= render "pickups/pickup", pickup: pickup, status: "cancelled" %>
+          <% end %>
+        <% end %>
+
+        <div class="text-center mt-4">
+          <%= link_to "Start a new donation", items_path, class: "btn btn-outline-dark" %>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+</div>

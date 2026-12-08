@@ -1,0 +1,92 @@
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6" data-controller="pickup">
+
+      <h1 class="h3 fw-bold text-center mb-4">Change your collection</h1>
+
+      <% if @pickup.errors.any? %>
+        <div class="text-danger">
+          <% @pickup.errors.full_messages.each do |message| %>
+            <p><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= form_with model: @pickup, local: true do |f| %>
+        <!-- Collection Date -->
+        <h5>Choose a collection date:</h5>
+
+        <%= f.text_field :collection_date,
+              placeholder: "Select an available date",
+              required: true,
+              class: "form-control",
+              id: "collection_date",
+              autocomplete: "off" %>
+
+        <p class="small text-muted mt-2">
+          Our current available days for collection are Sundays and Fridays!
+        </p>
+
+        <hr class="my-4">
+
+        <!-- Time Slot -->
+        <h5>Choose a timeslot:</h5>
+
+        <div class="time-options">
+          <label class="time-option">
+            <%= f.radio_button :time_slot,
+                  "9 a.m. - 12 p.m.",
+                  required: true %>
+            <span>Morning (9am - 12pm)</span>
+          </label>
+          <label class="time-option">
+            <%= f.radio_button :time_slot,
+                  "2 p.m. - 7 p.m.",
+                  required: true %>
+            <span>Afternoon (2pm - 7pm)</span>
+          </label>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Collection Address -->
+        <div data-controller="address-autocomplete"
+             data-address-autocomplete-api-key-value="<%= ENV['GEOAPIFY_API_KEY'] %>">
+          <h5>Review or update the collection address:</h5>
+
+          <div class="row g-2">
+            <div class="col-md-8">
+              <%= f.text_field :address,
+                    placeholder: "Street address",
+                    required: true,
+                    autocomplete: "off",
+                    class: "form-control",
+                    data: {
+                      address_autocomplete_target: "input",
+                      action: "input->address-autocomplete#search"
+                    } %>
+              <div class="list-group" data-address-autocomplete-target="results"></div>
+            </div>
+
+            <div class="col-md-4">
+              <%= f.text_field :postal_code,
+                    placeholder: "Postal code",
+                    required: true,
+                    class: "form-control",
+                    data: { address_autocomplete_target: "postalCode" } %>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <%= f.submit "Save changes", class: "btn btn-dark" %>
+        </div>
+      <% end %>
+
+      <div class="text-center mt-3">
+        <%= link_to "Back", pickups_path %>
+      </div>
+
+    </div>
+  </div>
+</div>
