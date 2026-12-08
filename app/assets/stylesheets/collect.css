@@ -1,4 +1,3 @@
-
 .collect-page {
   max-width: 500px;
   margin: 30px auto;
@@ -97,16 +96,18 @@
 
 .time-option span {
   display: inline-block;
-  padding: 9px 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  padding: 9px 16px;
+  border: 1px solid #244D3B; /* forest */
+  border-radius: 50rem;      /* pill, like the buttons */
+  background: white;
   font-size: 13px;
 }
 
+/* Selected time slot: forest green, like the "Like new" pill in the design */
 .time-option input:checked + span {
-  background: #222;
+  background: #244D3B; /* forest */
   color: white;
-  border-color: #222;
+  border-color: #244D3B;
 }
 
 /* Address */
@@ -194,19 +195,21 @@
 .flatpickr-calendar {
   border-radius: 15px;
   box-shadow: 0 5px 20px rgba(0,0,0,0.12);
-  font-family: Arial, sans-serif;
+  font-family: "DM Sans", sans-serif; /* same font as the app */
 }
 
 .flatpickr-day {
   border-radius: 50%;
 }
 
+/* Selected day: forest green */
 .flatpickr-day.selected {
-  background: #222 !important;
-  border-color: #222 !important;
+  background: #244D3B !important;
+  border-color: #244D3B !important;
 }
 
+/* Day under the mouse: pear (light green of the palette) */
 .flatpickr-day:not(.flatpickr-disabled):hover {
-  background: #d9f2df;
-  border-color: #d9f2df;
+  background: #DCE9B9;
+  border-color: #DCE9B9;
 }

@@ -1,8 +1,14 @@
 <nav class="navbar navbar-light navbar-lewagon">
   <div class="container-fluid">
 
-    <!-- Left: brand -->
-    <%= link_to "Bundle", root_path, class: "navbar-brand fw-bold" %>
+    <!-- Left: logo (heart with a smile, from the design slides) + "bundle." -->
+    <%= link_to root_path, class: "navbar-brand bundle-logo" do %>
+      <svg width="34" height="31" viewBox="0 0 48 44" aria-hidden="true">
+        <path d="M24 42 C24 42 3 29 3 15 C3 8 8.5 3 15 3 C19 3 22 5 24 8 C26 5 29 3 33 3 C39.5 3 45 8 45 15 C45 29 24 42 24 42 Z" fill="#244D3B" />
+        <path d="M15 20 Q24 28 33 20" fill="none" stroke="#E0D8F3" stroke-width="3.5" stroke-linecap="round" />
+      </svg>
+      <span>bundle.</span>
+    <% end %>
 
     <% if user_signed_in? %>
       <!-- Right: profile and log out -->
@@ -22,9 +28,9 @@
       </div>
     <% else %>
       <!-- Right: login and sign up -->
-      <div>
+      <div class="d-flex align-items-center">
         <%= link_to "Login", new_user_session_path, class: "me-3" %>
-        <%= link_to "Sign up", new_user_registration_path %>
+        <%= link_to "Sign up", new_user_registration_path, class: "btn btn-dark btn-sm" %>
       </div>
     <% end %>
 
