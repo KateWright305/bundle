@@ -97,8 +97,9 @@
         <% end %>
       <% end %>
 
-      <div class="card shadow-sm border-0 p-4 text-center mb-4">
-        <h5 class="fw-bold">Welcome to Bundle App!</h5>
+            <div class="card shadow-sm border-0 p-4 text-center mb-4">
+        <%# "bundle." written like the logo (style in pages/_home_dashboard.scss) %>
+        <h5 class="fw-bold">Welcome to <span class="bundle-word">bundle.</span></h5>
         <p class="text-muted mb-2">
           Donating your pre-loved items has never been easier.
           With Bundle, simply take a photo of the things you want to donate
@@ -110,39 +111,39 @@
         </p>
       </div>
 
-      <!-- How it works: the 4 steps of the donation journey -->
+      <!-- How it works: the 4 steps of the donation journey, one colour of the design each -->
       <h5 class="fw-bold text-center mb-3">How it works</h5>
 
       <div class="row g-3">
         <div class="col-6">
-          <div class="card shadow-sm border-0 p-3 text-center h-100">
+          <div class="home-how home-how-pear">
             <i class="fa-solid fa-camera fa-2x mb-2"></i>
             <p class="fw-bold mb-1">1. Upload</p>
-            <p class="small text-muted mb-0">Take or upload a photo of the items you'd like to donate. We'll help identify them for you.</p>
+            <p class="small mb-0">Take or upload a photo of the items you'd like to donate. We'll help identify them for you.</p>
           </div>
         </div>
 
         <div class="col-6">
-          <div class="card shadow-sm border-0 p-3 text-center h-100">
+          <div class="home-how home-how-peach">
             <i class="fa-solid fa-handshake fa-2x mb-2"></i>
             <p class="fw-bold mb-1">2. Match</p>
-            <p class="small text-muted mb-0">We'll find local charitable organisations that can get your items to the people who need them.</p>
+            <p class="small mb-0">We'll find local charitable organisations that can get your items to the people who need them.</p>
           </div>
         </div>
 
         <div class="col-6">
-          <div class="card shadow-sm border-0 p-3 text-center h-100">
+          <div class="home-how home-how-lilac">
             <i class="fa-solid fa-truck fa-2x mb-2"></i>
             <p class="fw-bold mb-1">3. Collect</p>
-            <p class="small text-muted mb-0">Choose a pickup date that suits you, and we'll collect your donations from your doorstep.</p>
+            <p class="small mb-0">Choose a pickup date that suits you, and we'll collect your donations from your doorstep.</p>
           </div>
         </div>
 
         <div class="col-6">
-          <div class="card shadow-sm border-0 p-3 text-center h-100">
+          <div class="home-how home-how-sand">
             <i class="fa-solid fa-circle-check fa-2x mb-2"></i>
             <p class="fw-bold mb-1">4. Confirm</p>
-            <p class="small text-muted mb-0">We'll make sure you have all the information you need ahead of collection!</p>
+            <p class="small mb-0">We'll make sure you have all the information you need ahead of collection!</p>
           </div>
         </div>
       </div>

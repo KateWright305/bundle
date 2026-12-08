@@ -13,8 +13,8 @@
     <% if user_signed_in? %>
       <!-- Right: profile and log out -->
       <div class="d-flex align-items-center">
-        <i class="fa-solid fa-circle-user fa-2x me-2"></i>
-        <div class="me-3">
+        <i class="fa-solid fa-circle-user fa-2x me-2 d-none d-md-inline"></i>
+        <div class="me-3 d-none d-md-block">
           <% if current_user.first_name.present? %>
             <p class="mb-0 fw-bold">Hi, <%= current_user.first_name %></p>
           <% else %>

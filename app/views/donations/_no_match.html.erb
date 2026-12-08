@@ -1,10 +1,11 @@
-<%# Items that no organisation accepts. We suggest an ecocentre instead. %>
-<%# show_title: false when the page already shows a title above the card %>
-<div class="card mb-3 border-0 no-match-card">
+<%# Items that no organisation accepts. Built like a match card (_donation.html.erb), %>
+<%# with Montreal's ecocentres in place of the organisation. %>
+<div class="card mb-3 border-0 shadow-sm">
   <div class="card-body">
-    <% if show_title %>
-      <h5 class="card-title fw-bold">No match for these items</h5>
-    <% end %>
+    <div class="d-flex justify-content-between align-items-start">
+      <h5 class="card-title fw-bold">Montreal ecocentres</h5>
+      <span class="no-match-badge">No match</span>
+    </div>
 
     <ul class="list-unstyled mb-3">
       <% items.each do |item| %>

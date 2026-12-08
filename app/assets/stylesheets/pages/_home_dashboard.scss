@@ -58,3 +58,24 @@
   line-height: 1;
   margin: 8px 0 12px;
 }
+
+
+// "bundle." written like the logo, inside a title
+.bundle-word {
+  font-family: $body-font;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+// How it works: one coloured box per step, like "Your impact"
+.home-how {
+  height: 100%;
+  text-align: center;
+  border-radius: $border-radius-xl;
+  padding: 16px;
+}
+
+.home-how-pear  { background: $pear; }
+.home-how-peach { background: $peach; }
+.home-how-lilac { background: $lilac; }
+.home-how-sand  { background: #EFE8D8; } // same beige as "Your next collection"

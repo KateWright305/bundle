@@ -58,3 +58,13 @@
     stroke-dashoffset: 0;
   }
 }
+
+
+// "No match" pill on the ecocentre card
+.no-match-badge {
+  background: $peach;
+  border-radius: 50rem;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}

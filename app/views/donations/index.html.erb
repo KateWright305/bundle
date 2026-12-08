@@ -14,7 +14,8 @@
         <p class="text-center h5">Sorry, we haven't found a match for your items.</p>
 
         <%# All the items have no match: show them with the ecocentre suggestion %>
-        <%= render "donations/no_match", items: @unmatched, show_title: true %>
+        <h5 class="mt-4">No match for these items:</h5>
+        <%= render "donations/no_match", items: @unmatched %>
 
         <div class="text-center mt-4">
           <%= link_to "Add more items", items_path, class: "btn btn-dark" %>
@@ -58,7 +59,7 @@
         <% if @unmatched.any? %>
           <h5 class="mt-4">No match for these items:</h5>
 
-          <%= render "donations/no_match", items: @unmatched, show_title: false %>
+          <%= render "donations/no_match", items: @unmatched %>
         <% end %>
 
         <div class="text-center mt-4">

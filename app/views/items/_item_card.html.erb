@@ -1,53 +1,62 @@
 <%# dom_id(item) gives a unique id like "item_12". %>
 <%# ItemAnalysisJob uses this id to replace this card when the analysis is finished. %>
-<div id="<%= dom_id(item) %>" class="col-4 position-relative">
-  <% if item.photos.attached? %>
-    <%# rails_blob_path gives a path without a host ("/rails/active_storage/..."). %>
-    <%# When the job renders this card, Rails doesn't know the host, so a full URL would be wrong. %>
-    <%# item-photo: square photo with rounded corners (style in pages/_items.scss) %>
-    <%= image_tag rails_blob_path(item.photos.first), class: "item-photo" %>
-  <% else %>
-    <div class="item-no-photo">No photo</div>
-  <% end %>
-
-  <%# The analysis runs in a background job (ItemAnalysisJob), so the results may not be ready yet. %>
-  <%# When the job finishes, it sends a new version of this card to the page. %>
-  <div class="mt-1">
-    <% if item.analysis_status_completed? %>
-      <%# toggle controller: "Edit" hides the details and shows the form, "Cancel" does the opposite %>
-      <div data-controller="toggle">
-        <div data-toggle-target="details">
-          <p class="small fw-bold mb-0"><%= item.name %></p>
-          <p class="small mb-0"><%= item.condition %></p>
-          <p class="small text-muted mb-0"><%= item.categories.map(&:name).join(", ") %></p>
-          <button type="button" class="btn btn-link btn-sm p-0" data-action="toggle#show">Edit</button>
-        </div>
-
-        <%# hidden: the form only shows after a click on "Edit". It starts with the LLM's values. %>
-        <div data-toggle-target="form" hidden>
-          <%= render "items/details_form", item: item %>
-        </div>
-      </div>
-    <% elsif item.analysis_status_failed? %>
-      <%# The LLM could not fill in the details, so the user adds them with the same form. %>
-      <div data-controller="toggle">
-        <div data-toggle-target="details">
-          <p class="small text-muted mb-0">Analysis unavailable. Please add the details.</p>
-          <button type="button" class="btn btn-link btn-sm p-0" data-action="toggle#show">Add details</button>
-        </div>
-
-        <%# hidden: the form only shows after a click on "Add details". Its fields start empty. %>
-        <div data-toggle-target="form" hidden>
-          <%= render "items/details_form", item: item %>
-        </div>
-      </div>
+<%# col-6: 2 items per line on phones, col-md-4: 3 per line on bigger screens %>
+<div id="<%= dom_id(item) %>" class="col-6 col-md-4">
+  <%# item-tile: white box with the photo on top and the details below (style in pages/_items.scss) %>
+  <div class="item-tile position-relative">
+    <% if item.photos.attached? %>
+      <%# rails_blob_path gives a path without a host ("/rails/active_storage/..."). %>
+      <%# When the job renders this card, Rails doesn't know the host, so a full URL would be wrong. %>
+      <%= image_tag rails_blob_path(item.photos.first), class: "item-photo" %>
     <% else %>
-      <%# "pending" (the job has not started yet) or "processing" (the job is running). %>
-      <%# The user doesn't need to see the difference, so both show the same text. %>
-      <p class="small text-muted mb-0">Analysis in progress...</p>
+      <div class="item-no-photo">No photo</div>
     <% end %>
-  </div>
 
-  <%# item-remove: small white round button over the photo %>
-  <%= button_to "×", item_path(item), method: :delete, class: "item-remove position-absolute top-0 end-0", form: { data: { turbo_confirm: "Remove this item?" } } %>
+    <%# The analysis runs in a background job (ItemAnalysisJob), so the results may not be ready yet. %>
+    <%# When the job finishes, it sends a new version of this card to the page. %>
+    <div class="item-tile-body">
+      <% if item.analysis_status_completed? %>
+        <%# toggle controller: "Edit" hides the details and shows the form, "Cancel" does the opposite %>
+        <div data-controller="toggle">
+          <div class="item-details" data-toggle-target="details">
+            <%# title: the full name shows when the mouse is over it, if it is cut after 2 lines %>
+            <p class="item-name" title="<%= item.name %>"><%= item.name %></p>
+            <span class="item-condition">Condition: <%= item.condition %></span>
+            <div class="item-category-list">
+              <% item.categories.each do |category| %>
+                <%# 4 colours of the design, chosen from the category id: a category always has the same colour %>
+                <span class="item-category item-category-<%= category.id % 4 %>"><%= category.name %></span>
+              <% end %>
+            </div>
+            <button type="button" class="btn btn-outline-dark btn-sm w-100 mt-auto" data-action="toggle#show">Edit</button>
+          </div>
+
+          <%# hidden: the form only shows after a click on "Edit". It starts with the LLM's values. %>
+          <div data-toggle-target="form" hidden>
+            <%= render "items/details_form", item: item %>
+          </div>
+        </div>
+      <% elsif item.analysis_status_failed? %>
+        <%# The LLM could not fill in the details, so the user adds them with the same form. %>
+        <div data-controller="toggle">
+          <div class="item-details" data-toggle-target="details">
+            <p class="small text-muted mb-2">Analysis unavailable. Please add the details.</p>
+            <button type="button" class="btn btn-outline-dark btn-sm w-100 mt-auto" data-action="toggle#show">Add details</button>
+          </div>
+
+          <%# hidden: the form only shows after a click on "Add details". Its fields start empty. %>
+          <div data-toggle-target="form" hidden>
+            <%= render "items/details_form", item: item %>
+          </div>
+        </div>
+      <% else %>
+        <%# "pending" (the job has not started yet) or "processing" (the job is running). %>
+        <%# The user doesn't need to see the difference, so both show the same text. %>
+        <p class="small text-muted mb-0">Analysis in progress...</p>
+      <% end %>
+    </div>
+
+    <%# item-remove: small white round button over the photo %>
+    <%= button_to "×", item_path(item), method: :delete, class: "item-remove position-absolute top-0 end-0", form: { data: { turbo_confirm: "Remove this item?" } } %>
+  </div>
 </div>
