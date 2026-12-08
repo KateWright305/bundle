@@ -58,25 +58,35 @@
              data-address-autocomplete-api-key-value="<%= ENV['GEOAPIFY_API_KEY'] %>">
           <h5>Review or update the collection address:</h5>
 
+          <%# The search field is not saved. It is only used to find an address. %>
+          <div class="mb-2">
+            <%= text_field_tag :address_search, nil,
+                  placeholder: "Search for an address in Montreal",
+                  autocomplete: "off",
+                  class: "form-control",
+                  data: {
+                    address_autocomplete_target: "search",
+                    action: "input->address-autocomplete#search"
+                  } %>
+            <div class="list-group" data-address-autocomplete-target="results"></div>
+          </div>
+
+          <%# readonly: the user can't type here, but the values are still sent with the form. %>
+          <%# form-control-plaintext: Bootstrap shows the field as plain text (no border, no background). %>
           <div class="row g-2">
             <div class="col-md-8">
               <%= f.text_field :address,
                     placeholder: "Street address",
-                    required: true,
-                    autocomplete: "off",
-                    class: "form-control",
-                    data: {
-                      address_autocomplete_target: "input",
-                      action: "input->address-autocomplete#search"
-                    } %>
-              <div class="list-group" data-address-autocomplete-target="results"></div>
+                    readonly: true,
+                    class: "form-control-plaintext",
+                    data: { address_autocomplete_target: "address" } %>
             </div>
 
             <div class="col-md-4">
               <%= f.text_field :postal_code,
                     placeholder: "Postal code",
-                    required: true,
-                    class: "form-control",
+                    readonly: true,
+                    class: "form-control-plaintext",
                     data: { address_autocomplete_target: "postalCode" } %>
             </div>
           </div>

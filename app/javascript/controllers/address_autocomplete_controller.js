@@ -2,11 +2,13 @@ import { Controller } from "@hotwired/stimulus"
 
 // Connects to data-controller="address-autocomplete"
 export default class extends Controller {
-  static targets = ["input", "postalCode", "results"]
+  // search: the field the user types in (not saved)
+  // address and postalCode: readonly fields, filled only by choosing a suggestion
+  static targets = ["search", "address", "postalCode", "results"]
   static values = { apiKey: String }
 
   search() {
-    const query = this.inputTarget.value
+    const query = this.searchTarget.value
 
     // Wait until the user has typed at least 3 characters
     if (query.length < 3) {
@@ -51,10 +53,12 @@ export default class extends Controller {
   select(event) {
     const item = event.currentTarget
 
-    this.inputTarget.value = item.dataset.address
+    // Copy the chosen address into the readonly fields
+    this.addressTarget.value = item.dataset.address
     this.postalCodeTarget.value = item.dataset.postalCode
 
-    // Hide the suggestions once the user has chosen one
+    // Empty the search field and hide the suggestions
+    this.searchTarget.value = ""
     this.resultsTarget.innerHTML = ""
   }
 }
