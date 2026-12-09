@@ -25,3 +25,20 @@
 .user_role .form-check-input ~ .form-check-label {
   color: inherit;
 }
+
+// Preview of the chosen logo, next to the file field.
+// It keeps the look of .recipient-logo (white box, rounded corners, whole logo visible),
+// but is bigger. Mobile first: the first size is for phones,
+// the media query makes it bigger on wider screens.
+.logo-preview {
+  width: 80px;
+  height: 80px;
+}
+
+// md: 768px wide and more (tablets and computers)
+@include media-breakpoint-up(md) {
+  .logo-preview {
+    width: 120px;
+    height: 120px;
+  }
+}

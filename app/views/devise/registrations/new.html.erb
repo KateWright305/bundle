@@ -83,8 +83,10 @@
                                           accept: "image/*",
                                           class: "form-control",
                                           data: { logo_preview_target: "input", action: "change->logo-preview#show" } %>
-                  <%# Hidden (d-none) until a file is chosen. Same size and style as the logos on the other pages. %>
-                  <img class="recipient-logo d-none" alt="Your logo" data-logo-preview-target="image">
+                  <%# Hidden (d-none) until a file is chosen.
+                      recipient-logo: same style as the logos on the other pages.
+                      logo-preview: bigger size, set in pages/_sign_up.scss. %>
+                  <img class="recipient-logo logo-preview d-none" alt="Your logo" data-logo-preview-target="image">
                 </div>
 
                 <%= charity.hint "An image (PNG or JPG). If the form shows an error, choose your logo again." %>
