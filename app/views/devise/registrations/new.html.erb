@@ -34,10 +34,15 @@
                         label: "I am signing up as",
                         collection: [["A donor", "donor"], ["An organisation", "charity"]],
                         input_html: { data: { charity_fields_target: "role", action: "change->charity-fields#update" } } %>
-            <%= f.input :first_name,
-                        required: true,
-                        autofocus: true,
-                        input_html: { autocomplete: "given-name" } %>
+            <%# First name: for donors only. An organisation gives its "Organisation name" instead,
+                and the User model copies it into first_name (before_validation in user.rb).
+                In a <fieldset>, so the JS can hide and disable it in one line, like the organisation fields. %>
+            <fieldset data-charity-fields-target="donorFields">
+              <%= f.input :first_name,
+                          required: true,
+                          autofocus: true,
+                          input_html: { autocomplete: "given-name" } %>
+            </fieldset>
             <%= f.input :email,
                         required: true,
                         input_html: { autocomplete: "email" } %>

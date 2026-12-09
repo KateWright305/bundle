@@ -29,6 +29,13 @@ class User < ApplicationRecord
   # even if someone sends the charity fields by hand.
   validates :recipient, absence: true, unless: :charity?
 
+  # Callback: before_validation runs when a user is saved, BEFORE the validations are checked.
+  # on: :create and if: :charity?: only when an organisation signs up (Devise registrations#create).
+  # The sign up form does not ask an organisation for a first name, so we copy
+  # its "Organisation name" (recipient.title) into first_name.
+  # It must run before the validations, because validates :first_name, presence: true needs a value.
+  before_validation :use_organisation_name_as_first_name, on: :create, if: :charity?
+
   # true when this user signed up as an organization
   def charity?
     role == "charity"
@@ -51,5 +58,14 @@ class User < ApplicationRecord
       items.where(donation_id: my_pending_ids).update_all(donation_id: nil)
       Donation.where(id: my_pending_ids).destroy_all
     end
+  end
+
+  private
+
+  def use_organisation_name_as_first_name
+    # No recipient: the "Please fill in your organisation details" error will show instead
+    return if recipient.nil?
+
+    self.first_name = recipient.title
   end
 end
