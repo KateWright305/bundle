@@ -25,7 +25,6 @@ class PickupsController < ApplicationController
     cancelled_drop_offs = current_user.drop_offs.where(cancelled: true).includes(donations: %i[recipient items])
     @cancelled = newest_first(pickups.where(cancelled: true), cancelled_drop_offs)
 
-
     # The tab and the filter chosen with the links at the top of the page.
     # Anything else in the URL falls back to the default: upcoming, all types.
     @tab = params[:tab]
@@ -90,15 +89,11 @@ class PickupsController < ApplicationController
     end
 
     # Check each field on its own, so the message names what is really missing.
-    if @pickup.collection_date.blank?
-      @pickup.errors.add(:collection_date, "is required.")
-    end
+    @pickup.errors.add(:collection_date, "is required.") if @pickup.collection_date.blank?
 
     # The address and the postal code are both filled in when the user picks an address,
     # so one message about the address is enough.
-    if @pickup.address.blank? || @pickup.postal_code.blank?
-      @pickup.errors.add(:address, "is required.")
-    end
+    @pickup.errors.add(:address, "is required.") if @pickup.address.blank? || @pickup.postal_code.blank?
 
     if @pickup.errors.any?
       render :new, status: :unprocessable_entity
