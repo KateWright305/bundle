@@ -61,8 +61,18 @@ class PickupsController < ApplicationController
       return
     end
 
-    if @pickup.collection_date.blank? || @pickup.address.blank? || @pickup.postal_code.blank?
+    # Check each field on its own, so the message names what is really missing.
+    if @pickup.collection_date.blank?
       @pickup.errors.add(:collection_date, "is required.")
+    end
+
+    # The address and the postal code are both filled in when the user picks an address,
+    # so one message about the address is enough.
+    if @pickup.address.blank? || @pickup.postal_code.blank?
+      @pickup.errors.add(:address, "is required.")
+    end
+
+    if @pickup.errors.any?
       render :new, status: :unprocessable_entity
       return
     end
