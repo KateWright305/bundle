@@ -266,7 +266,7 @@ ActiveRecord::Base.transaction do
   )
   past_pickup.save!(validate: false)
 
-  # Donation 1: Renaissance, 4 items
+  # Donation 1: Renaissance, 6 items
   kate_donation1 = Donation.new(
     recipient: recipient1,
     pickup: past_pickup,
@@ -318,17 +318,7 @@ ActiveRecord::Base.transaction do
     analysis_status: "completed"
   )
 
-  kate_donation1.save!
-
-  # Donation 2: Renaissance, 2 items
-  kate_donation2 = Donation.new(
-    recipient: recipient1,
-    pickup: past_pickup,
-    is_arrange_collection: true,
-    created_at: 5.days.ago
-  )
-
-  kate_donation2.items.build(
+  kate_donation1.items.build(
     user: kate,
     name: "Glass vase",
     description: "Tall clear glass vase",
@@ -339,7 +329,7 @@ ActiveRecord::Base.transaction do
     analysis_status: "completed"
   )
 
-  kate_donation2.items.build(
+  kate_donation1.items.build(
     user: kate,
     name: "Cookbook",
     description: "Hardcover cookbook with simple recipes",
@@ -350,17 +340,17 @@ ActiveRecord::Base.transaction do
     analysis_status: "completed"
   )
 
-  kate_donation2.save!
+  kate_donation1.save!
 
-  # Donation 3: Chez Doris, 3 items
-  kate_donation3 = Donation.new(
+  # Donation 2: Chez Doris, 3 items
+  kate_donation2 = Donation.new(
     recipient: recipient2,
     pickup: past_pickup,
     is_arrange_collection: true,
     created_at: 5.days.ago
   )
 
-  kate_donation3.items.build(
+  kate_donation2.items.build(
     user: kate,
     name: "Winter coat",
     description: "Warm navy winter coat, cleaned",
@@ -371,7 +361,7 @@ ActiveRecord::Base.transaction do
     analysis_status: "completed"
   )
 
-  kate_donation3.items.build(
+  kate_donation2.items.build(
     user: kate,
     name: "Snow boots",
     description: "Waterproof snow boots, size 8",
@@ -382,7 +372,7 @@ ActiveRecord::Base.transaction do
     analysis_status: "completed"
   )
 
-  kate_donation3.items.build(
+  kate_donation2.items.build(
     user: kate,
     name: "Notebook set",
     description: "Pack of five unused notebooks",
@@ -393,7 +383,7 @@ ActiveRecord::Base.transaction do
     analysis_status: "completed"
   )
 
-  kate_donation3.save!
+  kate_donation2.save!
 end
 
 puts "Seeding complete!"
