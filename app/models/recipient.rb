@@ -8,6 +8,9 @@ class Recipient < ApplicationRecord
   has_many :categories, through: :category_recipients
 
   validates :title, :address, :categories, presence: true
+  # One user can have only one recipient.
+  # allow_nil: true, because the charities from the seeds have no user.
+  validates :user_id, uniqueness: true, allow_nil: true
 
   # The title without the part in brackets:
   # "Sun Youth (Jeunesse au Soleil)" gives "Sun Youth". A title without brackets stays the same.
