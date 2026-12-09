@@ -1,5 +1,5 @@
 class ItemsController < ApplicationController
-  before_action :set_item, only: %i[ show edit update destroy remove_from_match ]
+  before_action :set_item, only: %i[ update destroy remove_from_match ]
 
   # GET /items : the Donate page (form + "Your items")
   def index
@@ -15,20 +15,6 @@ class ItemsController < ApplicationController
     @items_submitted = session[:items_submitted]
     # true if the user has clicked "Arrange a collection" and has not changed their items since
     @has_pending_donations = current_user.pending_donation_ids.any?
-  end
-
-  # GET /items/1
-  def show
-  end
-
-  # GET /items/new
-  def new
-    @item = Item.new
-    authorize @item
-  end
-
-  # GET /items/1/edit
-  def edit
   end
 
   # POST /items
