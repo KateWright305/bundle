@@ -21,8 +21,8 @@ class User < ApplicationRecord
   # reject_if: :all_blank: if every charity field is empty (a donor), no recipient is created.
   accepts_nested_attributes_for :recipient, reject_if: :all_blank
   # An organization must send its profile when it signs up (on: :create).
-  # The message is shown at the top of the "Your organization" section of the form.
-  validates :recipient, presence: { message: "Please fill in your organization details" },
+  # The message is shown at the top of the "Your organisation" section of the form.
+  validates :recipient, presence: { message: "Please fill in your organisation details" },
                         on: :create,
                         if: :charity?
   # A donor (or an admin) never has an organization profile,

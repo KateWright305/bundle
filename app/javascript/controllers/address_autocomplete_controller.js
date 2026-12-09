@@ -71,11 +71,16 @@ export default class extends Controller {
       this.postalCodeTarget.value = item.dataset.postalCode
     }
 
-    // Show the chosen address under the search field, as one line: "street, postal code".
+    // Show the chosen address under the search field, as one line.
+    // Full address (sign up page): the whole address. Otherwise: "street, postal code".
     // hasSelectedTarget is false on pages without a "selected" target (the edit page for now),
     // so we only use selectedTarget when it exists.
     if (this.hasSelectedTarget) {
-      this.selectedTarget.textContent = `${item.dataset.address}, ${item.dataset.postalCode}`
+      if (this.fullAddressValue) {
+        this.selectedTarget.textContent = item.dataset.formatted
+      } else {
+        this.selectedTarget.textContent = `${item.dataset.address}, ${item.dataset.postalCode}`
+      }
       this.selectedTarget.classList.remove("d-none")
     }
 

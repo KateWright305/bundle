@@ -24,7 +24,7 @@
 
           <div class="form-inputs">
             <%# Two radio buttons. Each pair is [text shown, value saved in users.role].
-                The page says "organization", but the value saved stays "charity",
+                The page says "organisation", but the value saved stays "charity",
                 because the rest of the code checks role == "charity".
                 "donor" is checked by default, because it is the default of the role column.
                 input_html goes on each radio button: it is a "role" target,
@@ -32,7 +32,7 @@
             <%= f.input :role,
                         as: :radio_buttons,
                         label: "I am signing up as",
-                        collection: [["A donor", "donor"], ["An organization", "charity"]],
+                        collection: [["A donor", "donor"], ["An organisation", "charity"]],
                         input_html: { data: { charity_fields_target: "role", action: "change->charity-fields#update" } } %>
             <%= f.input :first_name,
                         required: true,
@@ -58,12 +58,12 @@
               every field inside is disabled too, and none of them is sent.
               The JS hides and disables it while "A donor" is checked. %>
           <fieldset class="form-inputs" data-charity-fields-target="fields">
-            <h2 class="h5 fw-bold mt-4">Your organization</h2>
-            <%# Shows "Please fill in your organization details" when every field was left empty
+            <h2 class="h5 fw-bold mt-4">Your organisation</h2>
+            <%# Shows "Please fill in your organisation details" when every field was left empty
                 (the error is on :recipient, which has no field of its own). %>
             <%= f.error :recipient, class: "text-danger small mb-2" %>
             <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
-              <%= charity.input :title, label: "Organization name" %>
+              <%= charity.input :title, label: "Organisation name" %>
               <%# Address with suggestions from Geoapify, limited to Montreal
                   (address_autocomplete_controller.js, also used on the pickup pages).
                   full-address-value: true saves the whole address in one field. %>
@@ -84,16 +84,29 @@
                   <div class="list-group" data-address-autocomplete-target="results"></div>
                 </div>
 
-                <%# readonly: the user can't type here, it is filled by choosing a suggestion.
-                    The value is still sent with the form, and "can't be blank" shows here. %>
-                <%# as: :string: a one-line field (the column is "text", which would give a big textarea) %>
-                <%= charity.input :address,
-                                  as: :string,
-                                  label: false,
-                                  placeholder: "Choose an address from the suggestions",
-                                  input_html: { readonly: true, data: { address_autocomplete_target: "address" } } %>
+                <%# Same as the collection page (pickups/new):
+                    a hidden field, filled in when the user picks a suggestion.
+                    The user can't see it, but its value is sent with the form. %>
+                <%= charity.hidden_field :address, data: { address_autocomplete_target: "address" } %>
+
+                <%# The chosen address, shown as one line of text.
+                    d-none: Bootstrap hides it until the user picks a suggestion.
+                    If the form comes back with an error, the address is already filled in, so we show it. %>
+                <% if charity.object.address.blank? %>
+                  <p class="mb-0 d-none" data-address-autocomplete-target="selected"></p>
+                <% else %>
+                  <p class="mb-0" data-address-autocomplete-target="selected"><%= charity.object.address %></p>
+                <% end %>
+
+                <%# A hidden field has no place for errors, so we show "Address can't be blank" here. %>
+                <%= charity.full_error :address, class: "text-danger small" %>
               </div>
-              <%= charity.input :overview, label: "About your organization", input_html: { rows: 4 } %>
+              <%# maxlength: 150 stops the browser from accepting more than 150 characters.
+                  The model checks it again on the server (validates :overview, length). %>
+              <%= charity.input :overview,
+                                label: "About your organisation",
+                                hint: "150 characters maximum",
+                                input_html: { rows: 4, maxlength: 150 } %>
               <%= charity.input :website_url, label: "Website", placeholder: "https://..." %>
               <%# A <select multiple>: you can choose several categories.
                   data-controller="tom-select" turns it into a searchable dropdown
