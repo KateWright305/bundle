@@ -23,7 +23,11 @@
           <%# Built like a match card (donations/_donation.html.erb) %>
           <div class="card mb-3 border-0 shadow-sm">
             <div class="card-body">
-              <h5 class="card-title fw-bold"><%= donation.recipient.title %></h5>
+              <%# Logo and name side by side %>
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <%= render "drop_offs/recipient_logo", recipient: donation.recipient %>
+                <h5 class="card-title fw-bold mb-0"><%= donation.recipient.title %></h5>
+              </div>
 
               <p class="small text-muted mb-2">
                 <i class="fa-solid fa-location-dot me-1"></i><%= donation.recipient.address %>

@@ -1,0 +1,10 @@
+<%# Logo of the charity, on the drop-off pages (drop_offs/new and drop_offs/show). %>
+<%# recipient.logo is a file name in app/assets/images/logos/ (set in db/seeds/recipients.rb). %>
+<%# 3 charities have no logo: we show a pear circle with a heart instead, so all cards look the same. %>
+<% if recipient.logo.present? %>
+  <%= image_tag recipient.logo, alt: "#{recipient.title} logo", class: "recipient-logo" %>
+<% else %>
+  <div class="recipient-logo recipient-logo-empty" aria-hidden="true">
+    <i class="fa-solid fa-hand-holding-heart"></i>
+  </div>
+<% end %>
