@@ -103,7 +103,7 @@
 
       <div class="card border-0 p-4 text-center mb-4">
         <%# "bundle." written like the logo (style in pages/_home_dashboard.scss) %>
-        <h5 class="fw-bold">Welcome to <span class="bundle-word">bundle.</span></h5>
+        <h4 class="fw-bold mb-3">Welcome to <span class="bundle-word">bundle.</span></h4>
         <p class="text-muted mb-2">
           Donating your pre-loved items has never been easier.
           With bundle, simply take a photo of the things you want to donate
@@ -116,7 +116,7 @@
       </div>
 
       <!-- How it works: the 4 steps of the donation journey, one colour of the design each -->
-      <h5 class="fw-bold text-center mb-3">How it works</h5>
+      <h4 class="fw-bold text-center mb-3">How it works</h4>
 
       <div class="row g-3">
         <div class="col-6">
@@ -154,17 +154,17 @@
 
       <!-- Partner organisations: 3 random partners, each in one pastel colour of the design -->
       <div class="home-partners text-center mt-5" data-controller="partners">
-        <h5 class="fw-bold mb-1">Good goes further together.</h5>
-        <p class="text-muted mb-4">Meet the local organisations helping us give your items a second life.</p>
+        <h4 class="fw-bold mb-3">Good goes further together.</h4>
+        <p class="mb-4">Meet the local organisations helping us give your items a second life.</p>
 
         <% colours = ["pear", "peach", "lilac"] %>
-        <% partners = random_partners %>
+        <% icons = ["fa-hand-holding-heart", "fa-house", "fa-shirt"] %>
 
         <%# The logos: tapping one runs partners#select. The first one starts selected.
             With more than 3 partners, the row scrolls sideways (swipe on a phone). %>
         <div class="partner-row" role="group" aria-label="Partner organisations"
              data-action="scroll->partners#pointTriangles resize@window->partners#pointTriangles">
-          <% partners.each_with_index do |partner, index| %>
+          <% @partners.each_with_index do |partner, index| %>
             <div class="partner-item">
               <button type="button"
                       class="partner-button <%= "is-selected" if index == 0 %>"
@@ -172,9 +172,9 @@
                       data-partners-target="button"
                       data-action="click->partners#select">
                 <span class="partner-circle partner-circle-<%= colours[index % 3] %> mx-auto">
-                  <i class="fa-solid <%= partner[:icon] %> fa-2x" aria-hidden="true"></i>
+                  <i class="fa-solid <%= icons[index % 3] %> fa-2x" aria-hidden="true"></i>
                 </span>
-                <span class="d-block small fw-bold mt-2"><%= partner[:name] %></span>
+                <span class="partner-name d-block mt-2"><%= short_name(partner) %></span>
               </button>
             </div>
           <% end %>
@@ -183,24 +183,26 @@
         <%# The information cards sit on top of each other, so the space is always as tall as the
             tallest card and nothing jumps. Only the selected card is visible; the triangle points at its logo. %>
         <div class="partner-cards mt-4" aria-live="polite">
-          <% partners.each_with_index do |partner, index| %>
+          <% @partners.each_with_index do |partner, index| %>
             <div class="partner-card partner-card-<%= colours[index % 3] %> <%= "is-selected" if index == 0 %>"
                  data-partners-target="card">
-              <h6 class="fw-bold mb-1"><%= partner[:name] %></h6>
-              <p class="small mb-2"><%= partner[:description] %></p>
-              <%= link_to "Visit website", partner[:website], class: "partner-card-link small fw-bold",
-                          target: "_blank", rel: "noopener" %>
+              <h5 class="fs-6 fw-bold mb-2"><%= short_name(partner) %></h5>
+              <%# Always 4 lines tall: shorter texts leave space, longer texts are cut with "..." (see the SCSS) %>
+              <p class="partner-card-text mb-2"><%= partner.overview %></p>
+              <%= link_to partner.website_url, class: "partner-card-link", target: "_blank", rel: "noopener" do %>
+                Visit website <i class="fa-solid fa-arrow-up-right-from-square ms-1 small" aria-hidden="true"></i>
+              <% end %>
             </div>
           <% end %>
         </div>
 
-        <p class="small mt-4 mb-0">
-          <%= link_to "Want to partner with Bundle? Get in touch.", "#", class: "partner-contact-link" %>
-        </p>
+        <hr class="partner-divider my-4">
+        <p class="mb-2">Want to partner with bundle?</p>
+        <%= link_to "Get in touch", "#", class: "partner-contact-link" %>
       </div>
 
       <div class="text-center my-5">
-        <p class="h5 fw-bold mb-1">Give your things a second life.</p>
+        <p class="h4 fw-bold mb-1">Give your things a second life.</p>
         <p class="text-muted mb-3">Start donating today.</p>
         <%= link_to items_path, class: "btn btn-dark" do %>
           <i class="fa-solid fa-plus me-2"></i>Start a bundle
