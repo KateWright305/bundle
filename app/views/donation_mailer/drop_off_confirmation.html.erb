@@ -1,0 +1,19 @@
+<h1 style="color: #244D3B;">Thank you, <%= @user.first_name %>!</h1>
+
+<p>Your drop-off is confirmed. Here is where to bring your items:</p>
+
+<%# One block per charity, with its address and the items that go to it %>
+<% @drop_off.donations.each do |donation| %>
+  <p>
+    <strong><%= donation.recipient.title %></strong><br>
+    <%= donation.recipient.address %>
+  </p>
+  <ul>
+    <% donation.items.each do |item| %>
+      <li><%= item.name %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p>Thank you for making room for good!</p>
+<p style="color: #244D3B;"><strong>bundle.</strong></p>

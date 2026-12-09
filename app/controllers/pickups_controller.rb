@@ -76,6 +76,12 @@ class PickupsController < ApplicationController
       )
     end
 
+    # Emails to the donor and to each charity (not really sent for now, see DonationMailer)
+    DonationMailer.with(user: current_user, pickup: @pickup).pickup_confirmation.deliver_now
+    @pickup.donations.each do |donation|
+      DonationMailer.with(donation: donation).charity_notification.deliver_now
+    end
+
     # The donation is finished, so the next one starts fresh:
     # the Match tab is grey on the Upload page until "Submit items" is clicked.
     session.delete(:items_submitted)

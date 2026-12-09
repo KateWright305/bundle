@@ -1,0 +1,22 @@
+<h1 style="color: #244D3B;">Thank you, <%= @user.first_name %>!</h1>
+
+<p>Your collection is confirmed.</p>
+
+<p>
+  <strong>Date:</strong> <%= @pickup.collection_date.strftime("%A, %B %-d") %><br>
+  <strong>Time:</strong> <%= @pickup.time_slot %><br>
+  <strong>Address:</strong> <%= @pickup.address %>, <%= @pickup.postal_code %>
+</p>
+
+<%# One block per charity, with the items that go to it %>
+<% @pickup.donations.each do |donation| %>
+  <p><strong><%= donation.recipient.title %></strong></p>
+  <ul>
+    <% donation.items.each do |item| %>
+      <li><%= item.name %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p>Please have your items ready at the door. Thank you for making room for good!</p>
+<p style="color: #244D3B;"><strong>bundle.</strong></p>

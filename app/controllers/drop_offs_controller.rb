@@ -36,6 +36,12 @@ class DropOffsController < ApplicationController
       donations.update_all(drop_off_id: @drop_off.id)
     end
 
+    # Emails to the donor and to each charity (not really sent for now, see DonationMailer)
+    DonationMailer.with(user: current_user, drop_off: @drop_off).drop_off_confirmation.deliver_now
+    @drop_off.donations.each do |donation|
+      DonationMailer.with(donation: donation).charity_notification.deliver_now
+    end
+
     # The donation is finished, so the next one starts fresh:
     # the Match tab is grey on the Upload page until "Submit items" is clicked.
     session.delete(:items_submitted)

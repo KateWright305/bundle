@@ -1,0 +1,18 @@
+<h1 style="color: #244D3B;">New donation for <%= @recipient.title %></h1>
+
+<% if @donation.pickup.present? %>
+  <p>
+    The bundle. team will bring these items on
+    <%= @donation.pickup.collection_date.strftime("%A, %B %-d") %>:
+  </p>
+<% else %>
+  <p>A donor will drop off these items at your address in the coming days:</p>
+<% end %>
+
+<ul>
+  <% @donation.items.each do |item| %>
+    <li><%= item.name %></li>
+  <% end %>
+</ul>
+
+<p style="color: #244D3B;"><strong>bundle.</strong></p>
