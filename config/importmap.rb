@@ -9,3 +9,4 @@ pin "bootstrap", to: "bootstrap.min.js", preload: true
 pin "@popperjs/core", to: "popper.js", preload: true
 pin "flatpickr", to: "flatpickr.js", preload: true
 pin "sweetalert2" # @11.26.26
+pin "tom-select" # @2.3.1

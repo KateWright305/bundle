@@ -11,14 +11,39 @@
 
       <%# Same card style as the log in page %>
       <div class="card shadow-sm border-0 p-4">
-        <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+        <%# data-controller connects charity_fields_controller.js to this form.
+            The two -value attributes are the button texts for a donor and for a charity. %>
+        <%= simple_form_for(resource,
+                            as: resource_name,
+                            url: registration_path(resource_name),
+                            html: { data: {
+                              controller: "charity-fields",
+                              charity_fields_donor_text_value: "Create an account",
+                              charity_fields_charity_text_value: "Submit for approval"
+                            } }) do |f| %>
           <%= f.error_notification %>
 
           <div class="form-inputs">
-            <%= f.input :first_name,
-                        required: true,
-                        autofocus: true,
-                        input_html: { autocomplete: "given-name" } %>
+            <%# Two radio buttons. Each pair is [text shown, value saved in users.role].
+                The page says "organisation", but the value saved stays "charity",
+                because the rest of the code checks role == "charity".
+                "donor" is checked by default, because it is the default of the role column.
+                input_html goes on each radio button: it is a "role" target,
+                and changing it calls update in charity_fields_controller.js. %>
+            <%= f.input :role,
+                        as: :radio_buttons,
+                        label: "I am signing up as",
+                        collection: [["A donor", "donor"], ["An organisation", "charity"]],
+                        input_html: { data: { charity_fields_target: "role", action: "change->charity-fields#update" } } %>
+            <%# First name: for donors only. An organisation gives its "Organisation name" instead,
+                and the User model copies it into first_name (before_validation in user.rb).
+                In a <fieldset>, so the JS can hide and disable it in one line, like the organisation fields. %>
+            <fieldset data-charity-fields-target="donorFields">
+              <%= f.input :first_name,
+                          required: true,
+                          autofocus: true,
+                          input_html: { autocomplete: "given-name" } %>
+            </fieldset>
             <%= f.input :email,
                         required: true,
                         input_html: { autocomplete: "email" } %>
@@ -31,9 +56,132 @@
                         input_html: { autocomplete: "new-password" } %>
           </div>
 
+          <%# Charity fields. simple_fields_for puts them inside the user form,
+              named user[recipient_attributes][...], so one submit saves both.
+              It needs a recipient object to fill: the one from the last submit
+              (if there were errors), or a new empty one (build_recipient).
+              It is a <fieldset> (a group of fields): when the fieldset is disabled,
+              every field inside is disabled too, and none of them is sent.
+              The JS hides and disables it while "A donor" is checked. %>
+          <fieldset class="form-inputs" data-charity-fields-target="fields">
+            <h2 class="h5 fw-bold mt-4">Your organisation</h2>
+            <%# Shows "Please fill in your organisation details" when every field was left empty
+                (the error is on :recipient, which has no field of its own). %>
+            <%= f.error :recipient, class: "text-danger small mb-2" %>
+            <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
+              <%= charity.input :title, label: "Organisation name" %>
+              <%# Logo field, built in parts (label, file field, button, hint, error) instead of one charity.input,
+                  so the button and the preview image can sit on the same line.
+                  data-controller connects logo_preview_controller.js to this group.
+                  Choosing a file calls show (change->logo-preview#show),
+                  which puts the chosen image in the <img> (the "image" target).
+                  A file field makes Rails send the form as multipart (needed to upload files).
+                  Browsers never refill a file field, so after an error the logo must be chosen again. %>
+              <div class="mb-3" data-controller="logo-preview">
+                <%# required: true adds the * (Simple Form can't tell by itself, because the validation has a condition) %>
+                <%= charity.label :logo_image, label: "Logo", required: true, class: "form-label" %>
+
+                <%# d-flex: the button and the preview side by side. gap-3: space between them. %>
+                <div class="d-flex align-items-center gap-3">
+                  <%# The real file field. The browser writes its own text on it ("Choose file"),
+                      and that text can't be changed, so we hide it (visually-hidden).
+                      It is still in the form: the chosen file is sent as usual.
+                      accept: "image/*" lets the user choose images only. %>
+                  <%= charity.input_field :logo_image,
+                                          as: :file,
+                                          accept: "image/*",
+                                          class: "visually-hidden",
+                                          data: { logo_preview_target: "input", action: "change->logo-preview#show" } %>
+                  <%# Our own button: a <label> linked to the file field (for="..." is the field's id).
+                      Clicking a label opens its file field, so this opens the file picker.
+                      The JS changes its text to "Change logo" once a file is chosen (the "button" target). %>
+                  <%= charity.label :logo_image, "Choose logo",
+                                    class: "btn btn-outline-dark mb-0",
+                                    data: { logo_preview_target: "button" } %>
+                  <%# Hidden (d-none) until a file is chosen.
+                      recipient-logo: same style as the logos on the other pages.
+                      logo-preview: bigger size, set in pages/_sign_up.scss. %>
+                  <img class="recipient-logo logo-preview d-none" alt="Your logo" data-logo-preview-target="image">
+                </div>
+
+                <%= charity.hint "An image (PNG or JPG). If the form shows an error, choose your logo again." %>
+                <%# "Logo image is required" when no file was chosen %>
+                <%= charity.full_error :logo_image, class: "text-danger small d-block" %>
+              </div>
+              <%# Address with suggestions from Geoapify, limited to Montreal
+                  (address_autocomplete_controller.js, also used on the pickup pages).
+                  full-address-value: true saves the whole address in one field. %>
+              <div data-controller="address-autocomplete"
+                   data-address-autocomplete-api-key-value="<%= ENV['GEOAPIFY_API_KEY'] %>"
+                   data-address-autocomplete-full-address-value="true">
+                <%# The search field is not saved. It is only used to find an address. %>
+                <div class="mb-2">
+                  <%= label_tag :address_search, "Address" %>
+                  <%= text_field_tag :address_search, nil,
+                        placeholder: "Search for an address in Montreal",
+                        autocomplete: "off",
+                        class: "form-control",
+                        data: {
+                          address_autocomplete_target: "search",
+                          action: "input->address-autocomplete#search"
+                        } %>
+                  <div class="list-group" data-address-autocomplete-target="results"></div>
+                </div>
+
+                <%# Same as the collection page (pickups/new):
+                    a hidden field, filled in when the user picks a suggestion.
+                    The user can't see it, but its value is sent with the form. %>
+                <%= charity.hidden_field :address, data: { address_autocomplete_target: "address" } %>
+
+                <%# The chosen address, shown as one line of text.
+                    d-none: Bootstrap hides it until the user picks a suggestion.
+                    If the form comes back with an error, the address is already filled in, so we show it. %>
+                <% if charity.object.address.blank? %>
+                  <p class="mb-0 d-none" data-address-autocomplete-target="selected"></p>
+                <% else %>
+                  <p class="mb-0" data-address-autocomplete-target="selected"><%= charity.object.address %></p>
+                <% end %>
+
+                <%# A hidden field has no place for errors, so we show "Address can't be blank" here. %>
+                <%= charity.full_error :address, class: "text-danger small" %>
+              </div>
+              <%# maxlength: 150 stops the browser from accepting more than 150 characters.
+                  The model checks it again on the server (validates :overview, length). %>
+              <%= charity.input :overview,
+                                label: "About your organisation",
+                                hint: "150 characters maximum",
+                                input_html: { rows: 4, maxlength: 150 } %>
+              <%# Website: "https://" is shown in a grey box before the field (Bootstrap input-group),
+                  so the user only types "example.org". The model adds "https://" before saving
+                  (add_https_to_website in recipient.rb). %>
+              <div class="mb-3">
+                <%= charity.label :website_url, label: "Website", class: "form-label" %>
+                <div class="input-group">
+                  <span class="input-group-text">https://</span>
+                  <%= charity.input_field :website_url,
+                                          as: :string,
+                                          placeholder: "example.org",
+                                          class: "form-control" %>
+                </div>
+                <%= charity.full_error :website_url, class: "text-danger small d-block" %>
+              </div>
+              <%# A <select multiple>: you can choose several categories.
+                  data-controller="tom-select" turns it into a searchable dropdown
+                  (tom_select_controller.js). The chosen ids are still sent as category_ids.
+                  include_hidden: false: when nothing is chosen, nothing is sent.
+                  So a donor sends only empty fields, and reject_if: :all_blank skips the recipient. %>
+              <%= charity.association :categories,
+                                      as: :select,
+                                      include_hidden: false,
+                                      label: "Which items do you accept?",
+                                      input_html: { multiple: true, data: { controller: "tom-select" } } %>
+            <% end %>
+          </fieldset>
+
           <div class="form-actions">
             <%# btn-dark: same black button as the other pages. w-100: full width of the card %>
-            <%= f.button :submit, "Create an account", class: "btn btn-dark w-100" %>
+            <%# The JS changes this text when "A charity" is checked (the "button" target) %>
+            <%= f.button :submit, "Create an account", class: "btn btn-dark w-100", data: { charity_fields_target: "button" } %>
           </div>
         <% end %>
       </div>

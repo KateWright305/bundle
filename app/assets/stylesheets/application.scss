@@ -13,3 +13,5 @@
 
 @import "collect.css";
 @import url("https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css");
+// Tom Select (searchable dropdown), Bootstrap 5 look. Same version as in config/importmap.rb.
+@import url("https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css");

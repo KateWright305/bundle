@@ -1,0 +1,44 @@
+// Sign up page: the "I am signing up as" radio buttons (donor / organisation).
+// .user_role is the class Simple Form puts on the group of radio buttons.
+//
+// Simple Form adds the class is-valid to these radios (the role already has a value),
+// and Bootstrap colours is-valid fields in $success (bright green).
+// Here we use the main forest green ($forest, #244D3B) instead.
+
+// Border of the circle
+.user_role .form-check-input {
+  border-color: $forest;
+}
+
+// The chosen radio: filled circle
+.user_role .form-check-input:checked {
+  background-color: $forest;
+  border-color: $forest;
+}
+
+// Light ring around the radio when it is clicked or selected with the keyboard
+.user_role .form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem rgba($forest, 0.25);
+}
+
+// The text next to the radio ("A donor"): normal text colour, not green
+.user_role .form-check-input ~ .form-check-label {
+  color: inherit;
+}
+
+// Preview of the chosen logo, next to the file field.
+// It keeps the look of .recipient-logo (white box, rounded corners, whole logo visible),
+// but is bigger. Mobile first: the first size is for phones,
+// the media query makes it bigger on wider screens.
+.logo-preview {
+  width: 80px;
+  height: 80px;
+}
+
+// md: 768px wide and more (tablets and computers)
+@include media-breakpoint-up(md) {
+  .logo-preview {
+    width: 120px;
+    height: 120px;
+  }
+}

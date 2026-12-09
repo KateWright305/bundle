@@ -25,6 +25,11 @@ Rails.application.routes.draw do
       patch :recover_items
     end
   end
+  # Organizations create their profile on the sign up page (Devise), so there is no new/create here.
+  # GET /recipients/:id : shows one charity profile and its approval status.
+  # GET /recipients : admin page with the charities waiting for approval.
+  # PATCH /recipients/:id : the admin approves one charity.
+  resources :recipients, only: [:index, :show, :update]
   resources :pickups, only: [ :index, :show, :new, :create, :edit, :update ] do
     # PATCH /pickups/:id/cancel and /pickups/:id/recover_items.
     # member, because they need the id of one pickup.

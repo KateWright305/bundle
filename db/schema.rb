@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_205242) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_194412) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -129,6 +129,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_205242) do
     t.datetime "updated_at", null: false
     t.string "website_url"
     t.string "logo"
+    t.bigint "user_id"
+    t.boolean "approved", default: false, null: false
+    t.index ["user_id"], name: "index_recipients_on_user_id", unique: true
   end
 
   create_table "solid_cable_messages", force: :cascade do |t|
@@ -312,6 +315,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_205242) do
     t.string "address"
     t.string "postal_code"
     t.string "first_name"
+    t.string "role", default: "donor", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -329,6 +333,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_205242) do
   add_foreign_key "items", "donations"
   add_foreign_key "items", "users"
   add_foreign_key "pickups", "drivers"
+  add_foreign_key "recipients", "users"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
