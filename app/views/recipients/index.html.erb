@@ -1,0 +1,37 @@
+<%# Admin page: one card per charity waiting for approval %>
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8">
+
+      <div class="text-center my-4">
+        <h1 class="fw-bold">Charities waiting for approval</h1>
+      </div>
+
+      <% if @recipients.empty? %>
+        <p class="text-center text-muted">No charity is waiting for approval.</p>
+      <% end %>
+
+      <% @recipients.each do |recipient| %>
+        <div class="card shadow-sm border-0 p-4 mb-3">
+          <h2 class="h5 fw-bold"><%= recipient.title %></h2>
+          <%# The charities from the seeds have no user, so we check first %>
+          <% if recipient.user %>
+            <p class="mb-1"><strong>Signed up by:</strong> <%= recipient.user.email %></p>
+          <% end %>
+          <p class="mb-1"><strong>Address:</strong> <%= recipient.address %></p>
+          <p class="mb-1"><strong>Website:</strong> <%= recipient.website_url %></p>
+          <p><strong>About:</strong> <%= recipient.overview %></p>
+
+          <%# button_to makes a small form. It sends PATCH /recipients/:id
+              with recipient[approved]=true, which goes to the update action. %>
+          <%= button_to "Approve",
+                        recipient_path(recipient),
+                        method: :patch,
+                        params: { recipient: { approved: true } },
+                        class: "btn btn-dark" %>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+</div>

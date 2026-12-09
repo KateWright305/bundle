@@ -13,6 +13,10 @@
     <% if user_signed_in? %>
       <!-- Right: profile and log out -->
       <div class="d-flex align-items-center">
+        <%# Only admins see the link to the approval page %>
+        <% if current_user.role == "admin" %>
+          <%= link_to "Pending charities", recipients_path, class: "me-3" %>
+        <% end %>
         <i class="fa-solid fa-circle-user fa-2x me-2 d-none d-md-inline"></i>
         <div class="me-3 d-none d-md-block">
           <% if current_user.first_name.present? %>
