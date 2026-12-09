@@ -1,4 +1,6 @@
 class Recipient < ApplicationRecord
+  # optional: true, because the charities from the seeds have no user account.
+  belongs_to :user, optional: true
   has_many :donations
   has_many :items, through: :donations
 

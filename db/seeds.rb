@@ -61,6 +61,10 @@ puts "Creating recipients..."
 # because each charity is linked to categories.
 load Rails.root.join("db/seeds/recipients.rb")
 
+# New charities start as "pending approval" (approved: false).
+# The charities from the seeds are real partners, so we approve them all.
+Recipient.update_all(approved: true)
+
 # The donations below need some of these charities,
 # so we find them again by their title.
 recipient1 = Recipient.find_by!(title: "Renaissance")

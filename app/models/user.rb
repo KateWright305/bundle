@@ -11,6 +11,8 @@ class User < ApplicationRecord
   validates :role, inclusion: { in: ["donor", "charity", "admin"] }
   has_many :donations, through: :items
   has_many :drop_offs
+  # Only a charity user has a recipient: its charity profile.
+  has_one :recipient, dependent: :destroy
 
   # Ids of this user's pending donations (no pickup and not a drop-off yet).
   # These are the donations from their last "Arrange a collection".
