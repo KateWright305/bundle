@@ -25,10 +25,29 @@ class Recipient < ApplicationRecord
   # The form shows the attribute name first, so the error reads "Logo image is required".
   validates :logo_image, presence: { message: "is required" }, if: :user, on: :create
 
+  # Callback: before_save runs every time a recipient is saved, AFTER the validations
+  # have passed and just BEFORE it is written to the database.
+  # It runs when an organisation signs up (Devise registrations#create saves the user and its recipient),
+  # and when the admin approves (RecipientsController#update).
+  # It adds "https://" to the website if it is missing ("example.org" becomes "https://example.org").
+  # before_save and not before_validation: if the form comes back with an error,
+  # the field still shows what the user typed, without a second "https://".
+  before_save :add_https_to_website
+
   # The title without the part in brackets:
   # "Sun Youth (Jeunesse au Soleil)" gives "Sun Youth". A title without brackets stays the same.
   # split(" (") cuts the title at the first " (" and .first keeps the part before it.
   def short_title
     title.split(" (").first
+  end
+
+  private
+
+  def add_https_to_website
+    # Nothing to do if there is no website, or if it already starts with http:// or https://
+    return if website_url.blank?
+    return if website_url.start_with?("http://", "https://")
+
+    self.website_url = "https://#{website_url}"
   end
 end

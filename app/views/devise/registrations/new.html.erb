@@ -145,7 +145,20 @@
                                 label: "About your organisation",
                                 hint: "150 characters maximum",
                                 input_html: { rows: 4, maxlength: 150 } %>
-              <%= charity.input :website_url, label: "Website", placeholder: "https://..." %>
+              <%# Website: "https://" is shown in a grey box before the field (Bootstrap input-group),
+                  so the user only types "example.org". The model adds "https://" before saving
+                  (add_https_to_website in recipient.rb). %>
+              <div class="mb-3">
+                <%= charity.label :website_url, label: "Website", class: "form-label" %>
+                <div class="input-group">
+                  <span class="input-group-text">https://</span>
+                  <%= charity.input_field :website_url,
+                                          as: :string,
+                                          placeholder: "example.org",
+                                          class: "form-control" %>
+                </div>
+                <%= charity.full_error :website_url, class: "text-danger small d-block" %>
+              </div>
               <%# A <select multiple>: you can choose several categories.
                   data-controller="tom-select" turns it into a searchable dropdown
                   (tom_select_controller.js). The chosen ids are still sent as category_ids.
