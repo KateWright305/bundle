@@ -10,16 +10,28 @@
 
       <%# Same card style as the log in page %>
       <div class="card shadow-sm border-0 p-4">
-        <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+        <%# data-controller connects charity_fields_controller.js to this form.
+            The two -value attributes are the button texts for a donor and for a charity. %>
+        <%= simple_form_for(resource,
+                            as: resource_name,
+                            url: registration_path(resource_name),
+                            html: { data: {
+                              controller: "charity-fields",
+                              charity_fields_donor_text_value: "Create an account",
+                              charity_fields_charity_text_value: "Create account and send for approval"
+                            } }) do |f| %>
           <%= f.error_notification %>
 
           <div class="form-inputs">
             <%# Two radio buttons. Each pair is [text shown, value saved in users.role].
-                "donor" is checked by default, because it is the default of the role column. %>
+                "donor" is checked by default, because it is the default of the role column.
+                input_html goes on each radio button: it is a "role" target,
+                and changing it calls update in charity_fields_controller.js. %>
             <%= f.input :role,
                         as: :radio_buttons,
                         label: "I am signing up as",
-                        collection: [["A donor", "donor"], ["A charity", "charity"]] %>
+                        collection: [["A donor", "donor"], ["A charity", "charity"]],
+                        input_html: { data: { charity_fields_target: "role", action: "change->charity-fields#update" } } %>
             <%= f.input :first_name,
                         required: true,
                         autofocus: true,
@@ -39,8 +51,11 @@
           <%# Charity fields. simple_fields_for puts them inside the user form,
               named user[recipient_attributes][...], so one submit saves both.
               It needs a recipient object to fill: the one from the last submit
-              (if there were errors), or a new empty one (build_recipient). %>
-          <div class="form-inputs">
+              (if there were errors), or a new empty one (build_recipient).
+              It is a <fieldset> (a group of fields): when the fieldset is disabled,
+              every field inside is disabled too, and none of them is sent.
+              The JS hides and disables it while "A donor" is checked. %>
+          <fieldset class="form-inputs" data-charity-fields-target="fields">
             <h2 class="h5 fw-bold mt-4">Your charity</h2>
             <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
               <%= charity.input :title, label: "Charity name" %>
@@ -54,11 +69,12 @@
                                       include_hidden: false,
                                       label: "Which items do you accept?" %>
             <% end %>
-          </div>
+          </fieldset>
 
           <div class="form-actions">
             <%# btn-dark: same black button as the other pages. w-100: full width of the card %>
-            <%= f.button :submit, "Create an account", class: "btn btn-dark w-100" %>
+            <%# The JS changes this text when "A charity" is checked (the "button" target) %>
+            <%= f.button :submit, "Create an account", class: "btn btn-dark w-100", data: { charity_fields_target: "button" } %>
           </div>
         <% end %>
       </div>
