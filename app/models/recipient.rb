@@ -7,6 +7,11 @@ class Recipient < ApplicationRecord
   has_many :category_recipients, dependent: :destroy
   has_many :categories, through: :category_recipients
 
+  # The logo uploaded by an organisation at sign up (stored by Active Storage, on Cloudinary).
+  # Not the same as the "logo" column: that one is the file name of an image
+  # in app/assets/images/logos/, used by the charities from the seeds.
+  has_one_attached :logo_image
+
   validates :title, :address, :categories, presence: true
   # One user can have only one recipient.
   # allow_nil: true, because the charities from the seeds have no user.
