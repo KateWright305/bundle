@@ -1,0 +1,37 @@
+<%# Same layout as the charity profile form: one centred column with a card %>
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8">
+
+      <div class="text-center my-4">
+        <h1 class="fw-bold"><%= @recipient.title %></h1>
+      </div>
+
+      <%# Approval status: a yellow box while pending, a green box once approved %>
+      <% if @recipient.approved %>
+        <div class="alert alert-success">
+          Your charity is approved. Donors can now find it.
+        </div>
+      <% else %>
+        <div class="alert alert-warning">
+          <strong>Pending approval.</strong>
+          An admin will check your charity profile soon.
+          You will get access to the app once it is approved.
+        </div>
+      <% end %>
+
+      <div class="card shadow-sm border-0 p-4">
+        <p><strong>Address:</strong> <%= @recipient.address %></p>
+        <p><strong>About:</strong> <%= @recipient.overview %></p>
+        <p><strong>Website:</strong> <%= @recipient.website_url %></p>
+        <p class="mb-1"><strong>Items you accept:</strong></p>
+        <ul class="mb-0">
+          <% @recipient.categories.each do |category| %>
+            <li><%= category.name %></li>
+          <% end %>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>

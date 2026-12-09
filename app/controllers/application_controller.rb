@@ -4,6 +4,7 @@ class ApplicationController < ActionController::Base
 
   before_action :authenticate_user!
   before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :send_charity_to_profile, unless: :devise_controller?
 
   # Handle Pundit authorization errors
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
@@ -16,14 +17,16 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:account_update, keys: [:first_name])
   end
 
-  # Devise calls this method to choose the page shown after log in and after sign up.
-  # A charity user without a charity profile goes to the profile form first.
-  # Everyone else goes where Devise normally sends them (super).
-  def after_sign_in_path_for(user)
-    if user.role == "charity" && user.recipient.nil?
-      new_recipient_path
-    else
-      super
+  # Runs before every page, except the Devise pages (log in, log out, sign up, edit account).
+  # A charity user only gets access to the app once an admin has approved it.
+  # Until then, they are sent to the profile form or to their profile page.
+  def send_charity_to_profile
+    return unless user_signed_in? && current_user.role == "charity"
+
+    if current_user.recipient.nil?
+      redirect_to new_recipient_path
+    elsif !current_user.recipient.approved
+      redirect_to recipient_path(current_user.recipient)
     end
   end
 

@@ -27,7 +27,8 @@ Rails.application.routes.draw do
   end
   # GET /recipients/new : the charity profile form.
   # POST /recipients : saves the charity profile.
-  resources :recipients, only: [:new, :create]
+  # GET /recipients/:id : shows one charity profile and its approval status.
+  resources :recipients, only: [:show, :new, :create]
   resources :drivers, only: [ :index, :show, :new, :create ]
   resources :pickups, only: [ :index, :show, :new, :create, :edit, :update ] do
     # PATCH /pickups/:id/cancel and /pickups/:id/recover_items.
