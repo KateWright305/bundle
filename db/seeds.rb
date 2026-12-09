@@ -12,6 +12,7 @@ puts "Cleaning the database..."
 # This lets us run rails db:seed again without rails db:reset (not allowed on Heroku).
 Item.destroy_all
 Donation.destroy_all
+DropOff.destroy_all
 Pickup.destroy_all
 Driver.destroy_all
 Recipient.destroy_all
@@ -31,6 +32,9 @@ electronics = Category.find_by!(name: "Electronics")
 toys = Category.find_by!(name: "Toys & Games")
 kitchenware = Category.find_by!(name: "Kitchenware")
 footwear = Category.find_by!(name: "Footwear")
+accessories = Category.find_by!(name: "Fashion Accessories")
+home_decor = Category.find_by!(name: "Home Décor")
+office = Category.find_by!(name: "Office & School Supplies")
 
 puts "Creating users..."
 
@@ -239,6 +243,157 @@ ActiveRecord::Base.transaction do
     categories: [furniture],
     photos: [placeholder_photo]
   )
+  puts "Creating Kate, the demo user, with last week's collection..."
+
+  kate = User.create!(
+    first_name: "Kate",
+    email: "kate@example.com",
+    password: "password123",
+    address: "88 Example Street, Montreal",
+    postal_code: "H2T 1A1"
+  )
+
+  # Last week's Friday. Pickup validations only allow future dates,
+  # so we skip them (validate: false) to create a collection in the past.
+  last_friday = Date.current.prev_occurring(:friday)
+
+  past_pickup = Pickup.new(
+    driver: driver1,
+    collection_date: last_friday,
+    time_slot: "2 p.m. - 7 p.m.",
+    address: kate.address,
+    postal_code: kate.postal_code
+  )
+  past_pickup.save!(validate: false)
+
+  # Donation 1: Renaissance, 4 items
+  kate_donation1 = Donation.new(
+    recipient: recipient1,
+    pickup: past_pickup,
+    is_arrange_collection: true,
+    created_at: 5.days.ago
+  )
+
+  kate_donation1.items.build(
+    user: kate,
+    name: "Paperback novels",
+    description: "Five paperback novels in good condition",
+    condition: "Good",
+    suggested_value: 15.00,
+    categories: [books],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation1.items.build(
+    user: kate,
+    name: "Scrabble",
+    description: "Complete Scrabble board game",
+    condition: "Good",
+    suggested_value: 12.00,
+    categories: [toys],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation1.items.build(
+    user: kate,
+    name: "Ceramic mugs",
+    description: "Set of four white ceramic mugs",
+    condition: "Like new",
+    suggested_value: 16.00,
+    categories: [kitchenware],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation1.items.build(
+    user: kate,
+    name: "Wool scarf",
+    description: "Grey wool scarf",
+    condition: "Good",
+    suggested_value: 14.00,
+    categories: [accessories],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation1.save!
+
+  # Donation 2: Renaissance, 2 items
+  kate_donation2 = Donation.new(
+    recipient: recipient1,
+    pickup: past_pickup,
+    is_arrange_collection: true,
+    created_at: 5.days.ago
+  )
+
+  kate_donation2.items.build(
+    user: kate,
+    name: "Glass vase",
+    description: "Tall clear glass vase",
+    condition: "Like new",
+    suggested_value: 18.00,
+    categories: [home_decor],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation2.items.build(
+    user: kate,
+    name: "Cookbook",
+    description: "Hardcover cookbook with simple recipes",
+    condition: "Good",
+    suggested_value: 10.00,
+    categories: [books],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation2.save!
+
+  # Donation 3: Chez Doris, 3 items
+  kate_donation3 = Donation.new(
+    recipient: recipient2,
+    pickup: past_pickup,
+    is_arrange_collection: true,
+    created_at: 5.days.ago
+  )
+
+  kate_donation3.items.build(
+    user: kate,
+    name: "Winter coat",
+    description: "Warm navy winter coat, cleaned",
+    condition: "Good",
+    suggested_value: 50.00,
+    categories: [clothing],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation3.items.build(
+    user: kate,
+    name: "Snow boots",
+    description: "Waterproof snow boots, size 8",
+    condition: "Good",
+    suggested_value: 35.00,
+    categories: [footwear],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation3.items.build(
+    user: kate,
+    name: "Notebook set",
+    description: "Pack of five unused notebooks",
+    condition: "New",
+    suggested_value: 12.00,
+    categories: [office],
+    photos: [placeholder_photo],
+    analysis_status: "completed"
+  )
+
+  kate_donation3.save!
 end
 
 puts "Seeding complete!"
