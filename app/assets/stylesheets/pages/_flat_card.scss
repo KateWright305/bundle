@@ -1,0 +1,11 @@
+// Flat beige cards with no shadow, like the boxes of the home page.
+// Used on the collection page (pickups/new) and the drop-off page (drop_offs/new).
+.flat-card {
+  background: #EFE8D8; // same beige as "Your next collection" on the home page
+}
+
+// White fields, so they stand out on the beige card
+.flat-card .form-control,
+.flat-card .list-group-item {
+  background: white;
+}

@@ -1,0 +1,25 @@
+<h1 style="margin: 0 0 8px; font-family: Georgia, serif; font-size: 26px; color: #244D3B;">Your collection has been updated</h1>
+<p style="margin: 0 0 24px;">Hi <%= @user.first_name %>, here are the new details of your collection:</p>
+
+<%# The new date, time and address, in a pear green box %>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #DCE9B9; border-radius: 12px; margin-bottom: 24px;">
+  <tr>
+    <td style="padding: 16px 20px;">
+      <strong>Date:</strong> <%= @pickup.collection_date.strftime("%A, %B %-d") %><br>
+      <strong>Time:</strong> <%= @pickup.time_slot %><br>
+      <strong>Address:</strong> <%= @pickup.address %>, <%= @pickup.postal_code %>
+    </td>
+  </tr>
+</table>
+
+<%# One block per charity, with the items that go to it %>
+<% @pickup.donations.each do |donation| %>
+  <p style="margin: 0 0 4px; font-weight: bold;"><%= donation.recipient.title %></p>
+  <ul style="margin: 0 0 16px; padding-left: 20px;">
+    <% donation.items.each do |item| %>
+      <li><%= item.name %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p style="margin: 24px 0 0;">If you did not make this change, please contact us. Thank you for making room for good!</p>

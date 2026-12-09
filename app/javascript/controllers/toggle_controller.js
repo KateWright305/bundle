@@ -5,7 +5,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["details", "form"]
 
-  // "Edit" button: hide the details, show the form
+  // pencil button (or "Add details"): hide the details, show the form
   show() {
     this.detailsTarget.hidden = true
     this.formTarget.hidden = false

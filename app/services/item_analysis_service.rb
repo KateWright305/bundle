@@ -32,7 +32,9 @@ class ItemAnalysisService
   rescue *TEMPORARY_ERRORS
     # raise with nothing after it sends the same error up again, to the job.
     raise
-  rescue Error, RubyLLM::Error, ActiveRecord::RecordInvalid => e
+  # StandardError is the parent of almost all Ruby errors. It catches the unexpected ones too
+  # (a network timeout, a photo that cannot be read), so an item is never left on "processing".
+  rescue StandardError => e
     @item.update_column(:analysis_status, "failed")
     Rails.logger.error("Item #{@item.id} analysis failed: #{e.class}: #{e.message.gsub(/sk-[\w*-]+/, "[key]")}")
     false

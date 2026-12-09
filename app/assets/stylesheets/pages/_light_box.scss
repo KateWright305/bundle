@@ -1,0 +1,14 @@
+// One light box with a title around the beige cards.
+// Used on the drop-off page (drop_offs/new) and the collection Confirm page (pickups/show).
+.light-box {
+  background: #FCFAF5; // a little lighter than the page, so the beige cards stand out
+  border-radius: $border-radius-xxl;
+  padding: 16px;
+}
+
+// One item to bring: a light box with the photo and the name
+.drop-off-item {
+  background: $cream;
+  border-radius: $border-radius-lg;
+  padding: 6px;
+}

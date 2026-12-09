@@ -1,0 +1,8 @@
+<%# "Start a new bundle" button shared by the two Confirm pages (pickups/show, drop_offs/show) and My donations (pickups/index). %>
+<%# It goes at the bottom of the page and starts a new donation. %>
+<%# No w-100: the button is only as wide as its text, so it stays on one line. text-nowrap does the same on narrow screens. %>
+<div class="text-center mt-4">
+  <%= link_to items_path, class: "btn btn-dark text-nowrap" do %>
+    <i class="fa-solid fa-plus me-2"></i>Start a new bundle
+  <% end %>
+</div>

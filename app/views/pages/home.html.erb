@@ -4,11 +4,12 @@
 
       <% if user_signed_in? %>
         <%# Logged-in user: greeting, like the home screen of the design %>
-        <div class="my-4">
+        <%# No top margin: the title starts at the same height as the tabs on the donation pages %>
+        <div class="mb-4">
           <% if current_user.first_name.present? %>
-            <h1 class="h2 fw-bold mb-1">Hello, <%= current_user.first_name %>!</h1>
+            <h1 class="fw-bold mb-1">Hello, <%= current_user.first_name %>!</h1>
           <% else %>
-            <h1 class="h2 fw-bold mb-1">Hello, <%= current_user.email.split("@").first %>!</h1>
+            <h1 class="fw-bold mb-1">Hello, <%= current_user.email.split("@").first %>!</h1>
           <% end %>
           <p class="mb-0">Good things come in bundles.</p>
         </div>
@@ -52,7 +53,7 @@
         <%# Your impact: numbers computed in PagesController#home %>
         <div class="d-flex justify-content-between align-items-center mb-2">
           <h2 class="h4 fw-bold mb-0">Your impact</h2>
-          <%= link_to "My donations", pickups_path, class: "small" %>
+          <%= link_to "See my donations", pickups_path, class: "small" %>
         </div>
 
         <div class="row g-3 mb-3">
@@ -61,16 +62,20 @@
               <i class="fa-solid fa-box-open fa-2x"></i>
               <div>
                 <p class="home-impact-number"><%= @items_given %></p>
-                <p class="small mb-0">Items given</p>
+                <p class="small mb-0">Items given a second life</p>
               </div>
             </div>
           </div>
           <div class="col-6">
             <div class="home-impact home-impact-peach">
-              <i class="fa-regular fa-heart fa-2x"></i>
+              <%# Same heart as the logo above, smaller %>
+              <svg width="48" height="44" viewBox="0 0 48 44" aria-hidden="true">
+                <path d="M24 42 C24 42 3 29 3 15 C3 8 8.5 3 15 3 C19 3 22 5 24 8 C26 5 29 3 33 3 C39.5 3 45 8 45 15 C45 29 24 42 24 42 Z" fill="#244D3B" />
+                <path d="M15 20 Q24 28 33 20" fill="none" stroke="#E0D8F3" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
               <div>
                 <p class="home-impact-number"><%= @charities_supported %></p>
-                <p class="small mb-0">Charities supported</p>
+                <p class="small mb-0">Organisations supported</p>
               </div>
             </div>
           </div>
@@ -78,8 +83,8 @@
 
         <%# Next collection: the whole card is a link to My donations %>
         <% if @next_pickup %>
-          <%= link_to pickups_path, class: "home-next text-decoration-none mb-5" do %>
-            <i class="fa-regular fa-calendar fa-2x"></i>
+          <%= link_to pickups_path, class: "home-next text-decoration-none mb-3" do %>
+            <i class="fa-solid fa-calendar fa-2x"></i>
             <div class="flex-grow-1">
               <p class="fw-bold mb-0">Your next collection</p>
               <p class="mb-0"><%= @next_pickup.collection_date.strftime("%A %-d %B") %> · <%= @next_pickup.time_slot %></p>
@@ -87,8 +92,8 @@
             <i class="fa-solid fa-chevron-right"></i>
           <% end %>
         <% else %>
-          <div class="home-next mb-5">
-            <i class="fa-regular fa-calendar fa-2x"></i>
+          <div class="home-next mb-3">
+            <i class="fa-solid fa-calendar fa-2x"></i>
             <div>
               <p class="fw-bold mb-0">Your next collection</p>
               <p class="mb-0 text-muted">No collection planned yet.</p>
@@ -99,27 +104,27 @@
 
       <div class="card border-0 p-4 text-center mb-4">
         <%# "bundle." written like the logo (style in pages/_home_dashboard.scss) %>
-        <h5 class="fw-bold">Welcome to <span class="bundle-word">bundle.</span></h5>
+        <h4 class="fw-bold mb-3">Welcome to <span class="bundle-word">bundle.</span></h4>
         <p class="text-muted mb-2">
           Donating your pre-loved items has never been easier.
-          With Bundle, simply take a photo of the things you want to donate
+          With bundle, simply take a photo of the things you want to donate
           and choose a pickup date. We'll find the local organisations
           that need them most and take care of the rest.
         </p>
-        <p class="fw-bold mb-0">
+        <p class="fw-bold fs-5 mt-4 mb-0">
           Less waste. More impact. Stronger community.
         </p>
       </div>
 
       <!-- How it works: the 4 steps of the donation journey, one colour of the design each -->
-      <h5 class="fw-bold text-center mb-3">How it works</h5>
+      <h4 class="fw-bold text-center mb-3">How it works</h4>
 
       <div class="row g-3">
         <div class="col-6">
           <div class="home-how home-how-pear">
             <i class="fa-solid fa-camera fa-2x mb-2"></i>
             <p class="fw-bold mb-1">1. Upload</p>
-            <p class="small mb-0">Take or upload a photo of the items you'd like to donate. We'll help identify them for you.</p>
+            <p class="small mb-0">Snap or upload a photo of the items you want to donate.</p>
           </div>
         </div>
 
@@ -127,7 +132,7 @@
           <div class="home-how home-how-peach">
             <i class="fa-solid fa-handshake fa-2x mb-2"></i>
             <p class="fw-bold mb-1">2. Match</p>
-            <p class="small mb-0">We'll find local charitable organisations that can get your items to the people who need them.</p>
+            <p class="small mb-0">We'll match your items with organisations that need them.</p>
           </div>
         </div>
 
@@ -135,7 +140,7 @@
           <div class="home-how home-how-lilac">
             <i class="fa-solid fa-truck fa-2x mb-2"></i>
             <p class="fw-bold mb-1">3. Collect</p>
-            <p class="small mb-0">Choose a pickup date that suits you, and we'll collect your donations from your doorstep.</p>
+            <p class="small mb-0">Choose a pickup date and we'll collect from your doorstep.</p>
           </div>
         </div>
 
@@ -143,15 +148,66 @@
           <div class="home-how home-how-sand">
             <i class="fa-solid fa-circle-check fa-2x mb-2"></i>
             <p class="fw-bold mb-1">4. Confirm</p>
-            <p class="small mb-0">We'll make sure you have all the information you need ahead of collection!</p>
+            <p class="small mb-0">Get all the details you need to prepare your items for collection.</p>
           </div>
         </div>
       </div>
 
+      <!-- Partner organisations: 3 random partners, each in one pastel colour of the design -->
+      <div class="home-partners text-center mt-5" data-controller="partners">
+        <h4 class="fw-bold mb-3">Good goes further together.</h4>
+        <p class="mb-4">Meet the local organisations helping us give your items a second life.</p>
+
+        <% colours = ["pear", "peach", "lilac"] %>
+        <% icons = ["fa-hand-holding-heart", "fa-house", "fa-shirt"] %>
+
+        <%# The logos: tapping one runs partners#select. The first one starts selected.
+            With more than 3 partners, the row scrolls sideways (swipe on a phone). %>
+        <div class="partner-row" role="group" aria-label="Partner organisations"
+             data-action="scroll->partners#pointTriangles resize@window->partners#pointTriangles">
+          <% @partners.each_with_index do |partner, index| %>
+            <div class="partner-item">
+              <button type="button"
+                      class="partner-button <%= "is-selected" if index == 0 %>"
+                      aria-pressed="<%= index == 0 %>"
+                      data-partners-target="button"
+                      data-action="click->partners#select">
+                <span class="partner-circle partner-circle-<%= colours[index % 3] %> mx-auto">
+                  <i class="fa-solid <%= icons[index % 3] %> fa-2x" aria-hidden="true"></i>
+                </span>
+                <span class="partner-name d-block mt-2"><%= short_name(partner) %></span>
+              </button>
+            </div>
+          <% end %>
+        </div>
+
+        <%# The information cards sit on top of each other, so the space is always as tall as the
+            tallest card and nothing jumps. Only the selected card is visible; the triangle points at its logo. %>
+        <div class="partner-cards mt-4" aria-live="polite">
+          <% @partners.each_with_index do |partner, index| %>
+            <div class="partner-card partner-card-<%= colours[index % 3] %> <%= "is-selected" if index == 0 %>"
+                 data-partners-target="card">
+              <h5 class="fs-6 fw-bold mb-2"><%= short_name(partner) %></h5>
+              <%# Always 4 lines tall: shorter texts leave space, longer texts are cut with "..." (see the SCSS) %>
+              <p class="partner-card-text mb-2"><%= partner.overview %></p>
+              <%= link_to partner.website_url, class: "partner-card-link", target: "_blank", rel: "noopener" do %>
+                Visit website <i class="fa-solid fa-arrow-up-right-from-square ms-1 small" aria-hidden="true"></i>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+
+        <hr class="partner-divider my-4">
+        <p class="mb-2">Want to partner with bundle?</p>
+        <%= link_to "Get in touch", "#", class: "partner-contact-link" %>
+      </div>
+
       <div class="text-center my-5">
-        <p class="h5 fw-bold mb-1">Give your things a second life.</p>
+        <p class="h4 fw-bold mb-1">Give your things a second life.</p>
         <p class="text-muted mb-3">Start donating today.</p>
-        <%= link_to "Donate", items_path, class: "btn btn-dark" %>
+        <%= link_to items_path, class: "btn btn-dark" do %>
+          <i class="fa-solid fa-plus me-2"></i>Start a bundle
+        <% end %>
       </div>
 
     </div>

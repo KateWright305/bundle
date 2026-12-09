@@ -10,47 +10,49 @@
         <p class="h5 fw-bold mb-0">Thank you for giving your items a second life!</p>
       </div>
 
-      <!-- Collection details -->
-      <h5>Your collection:</h5>
+      <%# Same light box and flat card as the drop-off pages (style in pages/_light_box.scss) %>
+      <div class="light-box mb-3">
+        <h5 class="mb-3">Your collection:</h5>
 
-      <div class="card mb-3 border-0 shadow-sm">
-        <div class="card-body">
+        <div class="card flat-card border-0">
+          <div class="card-body">
 
-          <div class="d-flex">
-            <i class="fa-regular fa-calendar me-3 mt-1"></i>
-            <div>
-              <p class="text-muted fw-bold mb-1">Collection date</p>
-              <p class="mb-0"><%= @pickup.collection_date.strftime("%A, %B %-d") %></p>
+            <div class="d-flex">
+              <i class="fa-regular fa-calendar me-3 mt-1"></i>
+              <div>
+                <p class="small text-muted fw-bold mb-0">Collection date</p>
+                <p class="mb-0"><%= @pickup.collection_date.strftime("%A, %B %-d") %></p>
+              </div>
             </div>
-          </div>
 
-          <hr>
+            <hr class="my-3">
 
-          <div class="d-flex">
-            <i class="fa-regular fa-clock me-3 mt-1"></i>
-            <div>
-              <p class="text-muted fw-bold mb-1">Pick-up time</p>
-              <p class="mb-0"><%= @pickup.time_slot %></p>
+            <div class="d-flex">
+              <i class="fa-regular fa-clock me-3 mt-1"></i>
+              <div>
+                <p class="small text-muted fw-bold mb-0">Pick-up time</p>
+                <p class="mb-0"><%= @pickup.time_slot %></p>
+              </div>
             </div>
-          </div>
 
-          <hr>
+            <hr class="my-3">
 
-          <div class="d-flex">
-            <i class="fa-solid fa-location-dot me-3 mt-1"></i>
-            <div>
-              <p class="text-muted fw-bold mb-1">Pick-up address</p>
-              <p class="mb-0"><%= @pickup.address %>, <%= @pickup.postal_code %></p>
-              <p class="small mb-0">Montréal, Québec</p>
+            <div class="d-flex">
+              <i class="fa-solid fa-location-dot me-3 mt-1"></i>
+              <div>
+                <p class="small text-muted fw-bold mb-0">Pick-up address</p>
+                <p class="mb-0"><%= @pickup.address %>, <%= @pickup.postal_code %></p>
+                <p class="small mb-0">Montréal, Québec</p>
+              </div>
             </div>
-          </div>
 
+          </div>
         </div>
       </div>
 
       <!-- Tips, in a lilac block -->
       <div class="confirm-tips mt-4">
-        <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready for collection:</h5>
+        <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready:</h5>
 
         <%= render "shared/confirmation_tips" %>
 
@@ -59,9 +61,10 @@
         <p class="mb-0"><i class="fa-regular fa-circle-check me-2"></i>Have everything ready for your scheduled pickup.</p>
       </div>
 
-      <%= render "shared/confirmation_buttons" %>
       <!-- Optional contribution -->
       <%= render "shared/contribution", contribution: @contribution, matches_count: @matches_count %>
+
+      <%= render "shared/start_bundle_button" %>
     </div>
   </div>
 </div>

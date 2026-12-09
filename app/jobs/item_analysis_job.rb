@@ -40,7 +40,7 @@ class ItemAnalysisJob < ApplicationJob
 
     # The card now shows that the analysis is not available, instead of "in progress".
     broadcast_item_card(item)
-    # A failed item must get its details first, so the "Submit items" button hides.
+    # A failed item must get its details first, so the "Match items" button hides.
     broadcast_submit_button(item)
   end
 
@@ -58,7 +58,7 @@ class ItemAnalysisJob < ApplicationJob
     )
   end
 
-  # Sends the "Submit items" area again, because this item's new status can show or hide the button.
+  # Sends the "Match items" area again, because this item's new status can show or hide the button.
   # The partial decides, from all the items on the Donate page.
   def broadcast_submit_button(item)
     user = item.user

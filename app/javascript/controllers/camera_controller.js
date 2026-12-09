@@ -14,6 +14,8 @@ export default class extends Controller {
         title: "Camera not available",
         text: "Please allow camera access or upload an image instead.",
         icon: "error",
+        iconColor: "#244D3B",
+        background: "#F8F4E9",
         confirmButtonColor: "#244D3B"
       })
       return
@@ -76,6 +78,8 @@ export default class extends Controller {
         title: "Photo too large",
         text: "Please choose a photo smaller than 10 MB.",
         icon: "warning",
+        iconColor: "#244D3B",
+        background: "#F8F4E9",
         confirmButtonColor: "#244D3B"
       })
       this.inputTarget.value = ""

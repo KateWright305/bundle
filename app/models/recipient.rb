@@ -6,4 +6,11 @@ class Recipient < ApplicationRecord
   has_many :categories, through: :category_recipients
 
   validates :title, :address, :categories, presence: true
+
+  # The title without the part in brackets:
+  # "Sun Youth (Jeunesse au Soleil)" gives "Sun Youth". A title without brackets stays the same.
+  # split(" (") cuts the title at the first " (" and .first keeps the part before it.
+  def short_title
+    title.split(" (").first
+  end
 end

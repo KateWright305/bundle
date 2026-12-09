@@ -64,6 +64,8 @@ class PickupsController < ApplicationController
   end
 
   def new
+    # The user is on the Collect page, so the tabs say "Collect" from now on
+    session[:journey] = "collect"
     @pickup = Pickup.new
     authorize @pickup
     @pickup.driver = Driver.order("RANDOM()").first
@@ -87,8 +89,18 @@ class PickupsController < ApplicationController
       return
     end
 
-    if @pickup.collection_date.blank? || @pickup.address.blank? || @pickup.postal_code.blank?
+    # Check each field on its own, so the message names what is really missing.
+    if @pickup.collection_date.blank?
       @pickup.errors.add(:collection_date, "is required.")
+    end
+
+    # The address and the postal code are both filled in when the user picks an address,
+    # so one message about the address is enough.
+    if @pickup.address.blank? || @pickup.postal_code.blank?
+      @pickup.errors.add(:address, "is required.")
+    end
+
+    if @pickup.errors.any?
       render :new, status: :unprocessable_entity
       return
     end
@@ -102,8 +114,14 @@ class PickupsController < ApplicationController
       )
     end
 
+    # Emails to the donor and to each charity (not really sent for now, see DonationMailer)
+    DonationMailer.with(user: current_user, pickup: @pickup).pickup_confirmation.deliver_now
+    @pickup.donations.each do |donation|
+      DonationMailer.with(donation: donation).charity_notification.deliver_now
+    end
+
     # The donation is finished, so the next one starts fresh:
-    # the Match tab is grey on the Upload page until "Submit items" is clicked.
+    # the Match tab is grey on the Upload page until "Match items" is clicked.
     session.delete(:items_submitted)
 
     redirect_to pickup_path(@pickup),
@@ -111,8 +129,8 @@ class PickupsController < ApplicationController
   rescue ActiveRecord::RecordInvalid => e
     Rails.logger.error "PICKUP ERROR: #{e.message}"
 
-    @pickup.errors.add(:base, e.message)
-
+    # save! has already put the validation errors in @pickup.errors,
+    # so we don't add e.message again (it showed the same error twice).
     render :new, status: :unprocessable_entity
   end
 
@@ -123,6 +141,10 @@ class PickupsController < ApplicationController
   # PATCH/PUT /pickups/1
   def update
     if @pickup.update(pickup_update_params)
+      # Email to the donor only if the date, time or address really changed
+      # (not really sent for now, see DonationMailer)
+      DonationMailer.with(user: current_user, pickup: @pickup).pickup_updated.deliver_now if @pickup.saved_changes?
+
       redirect_to pickups_path, status: :see_other, notice: "Collection updated."
     else
       render :edit, status: :unprocessable_entity
@@ -144,7 +166,7 @@ class PickupsController < ApplicationController
   def recover_items
     @pickup.recover_items
 
-    # The items changed, so the user must click "Submit items" again.
+    # The items changed, so the user must click "Match items" again.
     session.delete(:items_submitted)
 
     redirect_to items_path, status: :see_other, notice: "Items recovered. They are back in your items."

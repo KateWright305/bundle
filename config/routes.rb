@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  resources :items do
+  resources :items, only: [:index, :create, :update, :destroy] do
     # PATCH /items/:id/remove_from_match : takes one item off the Match page.
     # member, because it needs the id of one item.
     member do
@@ -11,8 +11,6 @@ Rails.application.routes.draw do
       patch :remove_all_from_match
     end
   end
-  resources :recipients
-  resources :categories
   devise_for :users
   root to: "pages#home"
   resources :donations, only: [:index, :show, :new, :create]

@@ -1,0 +1,21 @@
+// Charity logo on the drop-off pages (drop_offs/_recipient_logo.html.erb)
+
+.recipient-logo {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;           // the logo keeps its size when the name is long
+  object-fit: contain;      // the whole logo is visible, never cut or stretched
+  background: white;
+  border-radius: $border-radius-lg;
+  padding: 4px;
+}
+
+// No logo: pear circle with a heart icon
+.recipient-logo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $pear;
+  color: $forest;
+  font-size: 1.5rem;
+}

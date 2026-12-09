@@ -16,13 +16,13 @@
         <%= link_to "Change date", edit_pickup_path(pickup), class: "btn btn-outline-dark btn-sm" %>
         <%= button_to "Cancel collection", cancel_pickup_path(pickup),
               method: :patch,
-              class: "btn btn-outline-danger btn-sm",
+              class: "btn btn-outline-danger btn-sm fw-normal",
               form: { data: { turbo_confirm: "Cancel this collection? Your items will stay here, greyed, and you can recover them." } } %>
       </div>
     <% elsif status == "cancelled" %>
       <%= button_to "Recover my items", recover_items_pickup_path(pickup),
             method: :patch,
-            class: "btn btn-dark btn-sm mt-3" %>
+            class: "btn btn-dark btn-sm px-3 fw-normal mt-3" %>
     <% end %>
 
   </div>
