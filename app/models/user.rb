@@ -9,6 +9,9 @@ class User < ApplicationRecord
   validates :first_name, presence: true
   # A user is one of these three kinds. Any other value is refused.
   validates :role, inclusion: { in: ["donor", "charity", "admin"] }
+  # on: :create runs this check only when a new user is saved (sign up).
+  # Nobody can sign up as an admin. An admin is made later, in rails console.
+  validates :role, inclusion: { in: ["donor", "charity"] }, on: :create
   has_many :donations, through: :items
   has_many :drop_offs
   # Only a charity user has a recipient: its charity profile.

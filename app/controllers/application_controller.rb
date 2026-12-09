@@ -11,7 +11,8 @@ class ApplicationController < ActionController::Base
   private
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:first_name])
+    # :role is permitted at sign up only, so a user cannot change their role later.
+    devise_parameter_sanitizer.permit(:sign_up, keys: %i[first_name role])
     devise_parameter_sanitizer.permit(:account_update, keys: [:first_name])
   end
 

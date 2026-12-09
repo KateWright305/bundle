@@ -14,6 +14,12 @@
           <%= f.error_notification %>
 
           <div class="form-inputs">
+            <%# Two radio buttons. Each pair is [text shown, value saved in users.role].
+                "donor" is checked by default, because it is the default of the role column. %>
+            <%= f.input :role,
+                        as: :radio_buttons,
+                        label: "I am signing up as",
+                        collection: [["A donor", "donor"], ["A charity", "charity"]] %>
             <%= f.input :first_name,
                         required: true,
                         autofocus: true,
