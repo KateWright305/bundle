@@ -1,0 +1,89 @@
+// My donations page (app/views/pickups/index.html.erb):
+// the tabs (Upcoming, Past, Cancelled), the filter (All, Collections, Drop-offs)
+// and the small type badge on each card.
+
+// The tabs: one white rounded bar, the 3 tabs share the width
+.donation-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: white;
+  border-radius: 50rem; // pill
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.donation-tabs a {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 50rem;
+  color: $gray-500; // not chosen: grey
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.donation-tabs a:hover {
+  color: $forest;
+}
+
+// The chosen tab: pear background, forest text
+.donation-tabs a.active {
+  color: $forest;
+  background: $pear;
+}
+
+// The number of donations in each tab, a bit smaller
+.donation-tab-count {
+  margin-left: 4px;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+// The filter: small pills under the tabs
+.donation-filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.donation-filters a {
+  padding: 4px 12px;
+  border: 1px solid $forest;
+  border-radius: 50rem;
+  color: $forest;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+// The chosen filter: forest background, white text
+.donation-filters a.active {
+  color: white;
+  background: $forest;
+}
+
+// The type badge at the top of each card
+.donation-type-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 50rem;
+  color: $forest;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.donation-type-pickup {
+  background: $lilac;
+}
+
+.donation-type-drop-off {
+  background: $peach;
+}
+
+// Small screens: smaller tabs so the 3 stay on one line
+@media (max-width: 575.98px) {
+  .donation-tabs a {
+    padding: 6px 8px;
+    font-size: 0.875rem;
+  }
+}
