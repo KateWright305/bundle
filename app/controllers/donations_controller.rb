@@ -58,7 +58,8 @@ class DonationsController < ApplicationController
 
     pairs.each do |item_id, recipient_id|
       item = current_user.items.find_by(id: item_id, donation_id: nil)
-      recipient = Recipient.find_by(id: recipient_id)
+      # The id comes from the browser, so we also check that the charity is approved.
+      recipient = Recipient.find_by(id: recipient_id, approved: true)
 
       if item.nil? || recipient.nil? || (item.category_ids & recipient.category_ids).empty?
         redirect_to donations_path, alert: "Those matches are no longer valid. Please check them again."
@@ -89,7 +90,8 @@ class DonationsController < ApplicationController
   private
 
   def best_recipient_for(item)
-    candidates = Recipient.joins(:categories).where(categories: { id: item.category_ids }).distinct.to_a
+    # approved: true, so a charity waiting for approval is never chosen.
+    candidates = Recipient.joins(:categories).where(approved: true, categories: { id: item.category_ids }).distinct.to_a
 
     fewest_categories = candidates.map { |recipient| recipient.categories.count }.min
     specialists = candidates.select { |recipient| recipient.categories.count == fewest_categories }

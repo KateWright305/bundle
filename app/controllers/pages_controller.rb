@@ -3,7 +3,8 @@ class PagesController < ApplicationController
 
   def home
     # 3 charities picked at random for the partner section, shown to everyone (logged in or not)
-    @partners = Recipient.all.sample(3)
+    # Only approved charities: a charity waiting for approval is not a partner yet.
+    @partners = Recipient.where(approved: true).sample(3)
 
     # Logged-out visitors only see the presentation of the app, so no numbers to compute
     return unless user_signed_in?
