@@ -9,6 +9,9 @@ Rails.application.routes.draw do
     # off the Match page. collection, because it works on several items (no id in the URL).
     collection do
       patch :remove_all_from_match
+      # DELETE /items/remove_unmatched : deletes the items of the "no match" card
+      # (the user takes them to an ecocentre). collection, because it works on several items.
+      delete :remove_unmatched
     end
   end
   resources :recipients
