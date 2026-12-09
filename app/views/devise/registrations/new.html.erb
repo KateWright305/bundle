@@ -64,8 +64,8 @@
             <%= f.error :recipient, class: "text-danger small mb-2" %>
             <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
               <%= charity.input :title, label: "Organisation name" %>
-              <%# Logo field, built in parts (label, file field, hint, error) instead of one charity.input,
-                  so the preview image can sit on the same line as the file field.
+              <%# Logo field, built in parts (label, file field, button, hint, error) instead of one charity.input,
+                  so the button and the preview image can sit on the same line.
                   data-controller connects logo_preview_controller.js to this group.
                   Choosing a file calls show (change->logo-preview#show),
                   which puts the chosen image in the <img> (the "image" target).
@@ -75,14 +75,23 @@
                 <%# required: true adds the * (Simple Form can't tell by itself, because the validation has a condition) %>
                 <%= charity.label :logo_image, label: "Logo", required: true, class: "form-label" %>
 
-                <%# d-flex: the file field and the preview side by side. gap-3: space between them. %>
+                <%# d-flex: the button and the preview side by side. gap-3: space between them. %>
                 <div class="d-flex align-items-center gap-3">
-                  <%# accept: "image/*" lets the user choose images only %>
+                  <%# The real file field. The browser writes its own text on it ("Choose file"),
+                      and that text can't be changed, so we hide it (visually-hidden).
+                      It is still in the form: the chosen file is sent as usual.
+                      accept: "image/*" lets the user choose images only. %>
                   <%= charity.input_field :logo_image,
                                           as: :file,
                                           accept: "image/*",
-                                          class: "form-control",
+                                          class: "visually-hidden",
                                           data: { logo_preview_target: "input", action: "change->logo-preview#show" } %>
+                  <%# Our own button: a <label> linked to the file field (for="..." is the field's id).
+                      Clicking a label opens its file field, so this opens the file picker.
+                      The JS changes its text to "Change logo" once a file is chosen (the "button" target). %>
+                  <%= charity.label :logo_image, "Choose logo",
+                                    class: "btn btn-outline-dark mb-0",
+                                    data: { logo_preview_target: "button" } %>
                   <%# Hidden (d-none) until a file is chosen.
                       recipient-logo: same style as the logos on the other pages.
                       logo-preview: bigger size, set in pages/_sign_up.scss. %>
