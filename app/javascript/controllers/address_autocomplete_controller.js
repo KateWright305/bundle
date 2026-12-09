@@ -11,6 +11,11 @@ export default class extends Controller {
   search() {
     const query = this.searchTarget.value
 
+    // Every search gets a number. A slow answer from an older search must not
+    // fill the list again after the user has typed more or chosen an address.
+    this.searchNumber = (this.searchNumber || 0) + 1
+    const thisSearchNumber = this.searchNumber
+
     // Wait until the user has typed at least 3 characters
     if (query.length < 3) {
       this.resultsTarget.innerHTML = ""
@@ -26,6 +31,9 @@ export default class extends Controller {
     fetch(url, { headers: { "Accept": "application/json" } })
       .then(response => response.json())
       .then((data) => {
+        // A newer search (or a chosen address) came after this one: ignore this answer
+        if (thisSearchNumber !== this.searchNumber) return
+
         this.resultsTarget.innerHTML = ""
 
         // If the API key is wrong, Geoapify sends an error instead of results
@@ -35,6 +43,9 @@ export default class extends Controller {
         }
 
         data.results.forEach((result) => {
+          // A pickup needs a postal code, so we only show addresses that have one
+          if (!result.postcode) return
+
           // type="button" so that clicking it does not submit the form
           const item = document.createElement("button")
           item.type = "button"
@@ -43,7 +54,7 @@ export default class extends Controller {
 
           // Keep the values we need, to use them when the user clicks
           item.dataset.address = result.address_line1
-          item.dataset.postalCode = result.postcode || ""
+          item.dataset.postalCode = result.postcode
           item.dataset.action = "click->address-autocomplete#select"
 
           this.resultsTarget.appendChild(item)
@@ -65,6 +76,9 @@ export default class extends Controller {
       this.selectedTarget.textContent = `${item.dataset.address}, ${item.dataset.postalCode}`
       this.selectedTarget.classList.remove("d-none")
     }
+
+    // Choosing an address ends the search: answers still on their way must be ignored
+    this.searchNumber = (this.searchNumber || 0) + 1
 
     // Empty the search field and hide the suggestions
     this.searchTarget.value = ""

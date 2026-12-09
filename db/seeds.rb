@@ -217,6 +217,7 @@ ActiveRecord::Base.transaction do
     collection_date: next_friday,
     time_slot: "9 a.m. - 12 p.m.",
     address: "400 Example Avenue, Montreal",
+    postal_code: "H3A 1A1",
     donations: [donation1, donation2]
   )
 
@@ -225,6 +226,7 @@ ActiveRecord::Base.transaction do
     collection_date: next_friday,
     time_slot: "9 a.m. - 12 p.m.",
     address: "400 Example Avenue, Montreal",
+    postal_code: "H3A 1A1",
     donations: [donation3]
   )
 
