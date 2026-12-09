@@ -41,11 +41,6 @@ class DonationsController < ApplicationController
     authorize @donation
   end
 
-  def new
-    @donation = Donation.new
-    authorize @donation
-  end
-
   def create
     pairs = params[:matches]
     return redirect_to(donations_path, alert: "No matches to arrange.") if pairs.blank?

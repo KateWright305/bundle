@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "bundle" %></title>
+    <%# A title that already says "bundle" is used as it is. Other titles get " | bundle" added. %>
+    <%# Pages without a title (the home page) get the default text. %>
+    <% if content_for?(:title) && content_for(:title).include?("bundle") %>
+      <title><%= yield(:title) %></title>
+    <% elsif content_for?(:title) %>
+      <title><%= yield(:title) %> | bundle</title>
+    <% else %>
+      <title>bundle - give your items a second life</title>
+    <% end %>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="bundle">

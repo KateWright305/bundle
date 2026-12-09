@@ -5,6 +5,9 @@
   <% if items.any? { |item| item.analysis_status_failed? } %>
     <%# A failed item has no details yet, so it can't be matched: the user must add them first. %>
     <p class="text-center text-muted small mt-5">Add the missing details to your items before you submit them.</p>
+  <% elsif items.any? { |item| item.analysis_status_pending? || item.analysis_status_processing? } %>
+    <%# An item is still being analysed, so it has no details to match yet: no button for now. %>
+    <%# When the analysis finishes, ItemAnalysisJob sends this area again and the button can appear. %>
   <% elsif items.any? { |item| item.analysis_status_completed? } %>
     <%# At least one item has been analysed (or filled in by the user) %>
     <%# Same row and col-6 as the buttons on the Match page, so the buttons have the same width %>
