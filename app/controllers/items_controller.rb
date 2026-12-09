@@ -1,5 +1,5 @@
 class ItemsController < ApplicationController
-  before_action :set_item, only: %i[ show edit update destroy remove_from_match ]
+  before_action :set_item, only: %i[show edit update destroy remove_from_match]
 
   # GET /items : the Donate page (form + "Your items")
   def index
@@ -81,7 +81,7 @@ class ItemsController < ApplicationController
     # The items changed, so the user must click "Submit items" again.
     current_user.clear_pending_donations
     @item.destroy
-        session.delete(:items_submitted)
+    session.delete(:items_submitted)
     # Go back to the page the user clicked from (Donate page or Match page).
     # If the browser doesn't tell us that page, go to the Donate page.
     redirect_back_or_to items_path, status: :see_other, notice: "Item removed. Add an item to scan."
@@ -120,21 +120,41 @@ class ItemsController < ApplicationController
 
     redirect_to donations_path, status: :see_other, notice: message
   end
-  
+
+  # DELETE /items/remove_unmatched
+  # Used by the "I'll take them to an ecocentre" button of the "no match" card (Match page).
+  # The items are deleted: no charity takes them, so they would stay on the Add item page forever.
+  def remove_unmatched
+    # current_user.items: a user can only delete their own items.
+    # donation_id: nil: only items with no donation, so a matched or donated item is never deleted.
+    items = current_user.items.where(id: params[:item_ids], donation_id: nil)
+    count = items.count
+    items.destroy_all
+
+    if count == 1
+      message = "Item removed from your list. Thank you for taking it to an ecocentre!"
+    else
+      message = "Items removed from your list. Thank you for taking them to an ecocentre!"
+    end
+
+    redirect_to donations_path, status: :see_other, notice: message
+  end
+
   private
-    def set_item
-      @item = Item.find(params.expect(:id))
-      # ItemPolicy checks that the logged-in user owns this item
-      authorize @item
-    end
 
-    def item_params
-      params.require(:item).permit(photos: [])
-    end
+  def set_item
+    @item = Item.find(params.expect(:id))
+    # ItemPolicy checks that the logged-in user owns this item
+    authorize @item
+  end
 
-    # Only the fields the user can change in the edit form.
-    # category_ids: [] because several categories can be checked.
-    def item_update_params
-      params.require(:item).permit(:name, :condition, category_ids: [])
-    end
+  def item_params
+    params.require(:item).permit(photos: [])
+  end
+
+  # Only the fields the user can change in the edit form.
+  # category_ids: [] because several categories can be checked.
+  def item_update_params
+    params.require(:item).permit(:name, :condition, category_ids: [])
+  end
 end

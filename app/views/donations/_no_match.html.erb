@@ -28,9 +28,28 @@
 
     <%# Map of the 7 ecocentres on the City of Montreal website (listType=map opens the map view). %>
     <%# target: "_blank" opens it in a new tab, so the user keeps their matches %>
-    <%= link_to "See the ecocentres on a map",
-          "https://montreal.ca/en/places?mtl_content.lieux.type.code=ECOC&orderBy=dc_title&listType=map",
-          target: "_blank", rel: "noopener",
-          class: "btn btn-outline-dark btn-sm" %>
+    <%# The map link and the button side by side, on two lines if the screen is small %>
+    <div class="d-flex flex-wrap gap-2">
+      <%= link_to "See the ecocentres on a map",
+            "https://montreal.ca/en/places?mtl_content.lieux.type.code=ECOC&orderBy=dc_title&listType=map",
+            target: "_blank", rel: "noopener",
+            class: "btn btn-outline-dark btn-sm" %>
+
+      <%# Deletes these items, so they don't stay on the Add item page forever (see ItemsController#remove_unmatched) %>
+      <% if items.size == 1 %>
+        <% button_text = "I'll take it to an ecocentre" %>
+        <% confirm_message = "Remove this item from your list? Do it once you've taken it to an ecocentre." %>
+      <% else %>
+        <% button_text = "I'll take them to an ecocentre" %>
+        <% confirm_message = "Remove these items from your list? Do it once you've taken them to an ecocentre." %>
+      <% end %>
+
+      <%= button_to button_text,
+            remove_unmatched_items_path,
+            method: :delete,
+            params: { item_ids: items.map(&:id) },
+            class: "btn btn-dark btn-sm",
+            form: { data: { turbo_confirm: confirm_message } } %>
+    </div>
   </div>
 </div>
