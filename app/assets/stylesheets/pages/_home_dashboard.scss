@@ -81,6 +81,22 @@
 .home-how-sand  { background: #EFE8D8; } // same beige as "Your next collection"
 
 // Partner organisations: round icon on a pastel background, name underneath
+// Row of logos: 3 fit the width; more than 3 scroll sideways and snap to a logo
+.partner-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.partner-row::-webkit-scrollbar { display: none; }
+
+.partner-item {
+  flex: 0 0 33.333%;
+  padding: 4px 4px 8px; // room for the outline
+  scroll-snap-align: center;
+}
+
 .partner-button {
   width: 100%;
   padding: 0;
@@ -93,6 +109,15 @@
 .partner-button.is-selected .partner-circle {
   outline: 2px solid $forest;
   outline-offset: 3px;
+}
+
+// Keyboard focus: soft ring, different from the selected outline
+.partner-button:focus-visible {
+  outline: none;
+}
+
+.partner-button:focus-visible .partner-circle {
+  box-shadow: 0 0 0 6px rgba($forest, 0.3);
 }
 
 .partner-circle {
@@ -114,12 +139,29 @@
   opacity: 0.8;
 }
 
-// Information card, same colour as the selected logo
+// Information cards: all in the same grid cell, only the selected one is visible
+.partner-cards {
+  display: grid;
+}
+
 .partner-card {
+  grid-area: 1 / 1;
   position: relative;
   padding: 16px;
   border-radius: $border-radius-xl;
   color: $forest;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.partner-card.is-selected {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-card { transition: none; }
 }
 
 .partner-card-pear  { background: $pear; }
@@ -130,18 +172,15 @@
   color: $forest;
 }
 
-// Small triangle on top of the card: a square turned by 45 degrees, in the card's colour
+// Small triangle on top of the card: a square turned by 45 degrees, in the card's colour.
+// --triangle-left is set by the partners Stimulus controller (centre of the logo).
 .partner-card::before {
   content: "";
   position: absolute;
   top: -8px;
+  left: var(--triangle-left, 50%);
   width: 16px;
   height: 16px;
   background: inherit;
   transform: translateX(-50%) rotate(45deg);
 }
-
-// The three logo columns are each a third of the width: their centres are at 1/6, 1/2 and 5/6
-.partner-card-position-0::before { left: 16.67%; }
-.partner-card-position-1::before { left: 50%; }
-.partner-card-position-2::before { left: 83.33%; }

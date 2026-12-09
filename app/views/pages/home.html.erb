@@ -160,17 +160,19 @@
         <% colours = ["pear", "peach", "lilac"] %>
         <% partners = random_partners %>
 
-        <%# The logos: tapping one runs partners#select. The first one starts selected. %>
-        <div class="row g-2">
+        <%# The logos: tapping one runs partners#select. The first one starts selected.
+            With more than 3 partners, the row scrolls sideways (swipe on a phone). %>
+        <div class="partner-row" role="group" aria-label="Partner organisations"
+             data-action="scroll->partners#pointTriangles resize@window->partners#pointTriangles">
           <% partners.each_with_index do |partner, index| %>
-            <div class="col-4">
+            <div class="partner-item">
               <button type="button"
                       class="partner-button <%= "is-selected" if index == 0 %>"
                       aria-pressed="<%= index == 0 %>"
                       data-partners-target="button"
                       data-action="click->partners#select">
-                <span class="partner-circle partner-circle-<%= colours[index] %> mx-auto">
-                  <i class="fa-solid <%= partner[:icon] %> fa-2x"></i>
+                <span class="partner-circle partner-circle-<%= colours[index % 3] %> mx-auto">
+                  <i class="fa-solid <%= partner[:icon] %> fa-2x" aria-hidden="true"></i>
                 </span>
                 <span class="d-block small fw-bold mt-2"><%= partner[:name] %></span>
               </button>
@@ -178,17 +180,19 @@
           <% end %>
         </div>
 
-        <%# The information cards: only the selected one is visible. The triangle points at its logo. %>
-        <% partners.each_with_index do |partner, index| %>
-          <div class="partner-card partner-card-<%= colours[index] %> partner-card-position-<%= index %> mt-4"
-               data-partners-target="card"
-               <%= "hidden" if index != 0 %>>
-            <h6 class="fw-bold mb-1"><%= partner[:name] %></h6>
-            <p class="small mb-2"><%= partner[:description] %></p>
-            <%= link_to "Visit website", partner[:website], class: "partner-card-link small fw-bold",
-                        target: "_blank", rel: "noopener" %>
-          </div>
-        <% end %>
+        <%# The information cards sit on top of each other, so the space is always as tall as the
+            tallest card and nothing jumps. Only the selected card is visible; the triangle points at its logo. %>
+        <div class="partner-cards mt-4" aria-live="polite">
+          <% partners.each_with_index do |partner, index| %>
+            <div class="partner-card partner-card-<%= colours[index % 3] %> <%= "is-selected" if index == 0 %>"
+                 data-partners-target="card">
+              <h6 class="fw-bold mb-1"><%= partner[:name] %></h6>
+              <p class="small mb-2"><%= partner[:description] %></p>
+              <%= link_to "Visit website", partner[:website], class: "partner-card-link small fw-bold",
+                          target: "_blank", rel: "noopener" %>
+            </div>
+          <% end %>
+        </div>
 
         <p class="small mt-4 mb-0">
           <%= link_to "Want to partner with Bundle? Get in touch.", "#", class: "partner-contact-link" %>
