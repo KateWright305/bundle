@@ -7,6 +7,8 @@ class User < ApplicationRecord
   # :items must come first, because :donations goes through :items
   has_many :items
   validates :first_name, presence: true
+  # A user is one of these three kinds. Any other value is refused.
+  validates :role, inclusion: { in: ["donor", "charity", "admin"] }
   has_many :donations, through: :items
   has_many :drop_offs
 
