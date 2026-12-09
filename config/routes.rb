@@ -11,7 +11,6 @@ Rails.application.routes.draw do
       patch :remove_all_from_match
     end
   end
-  resources :recipients
   devise_for :users
   root to: "pages#home"
   resources :donations, only: [:index, :show, :new, :create]
