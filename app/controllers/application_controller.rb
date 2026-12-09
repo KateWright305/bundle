@@ -16,6 +16,17 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:account_update, keys: [:first_name])
   end
 
+  # Devise calls this method to choose the page shown after log in and after sign up.
+  # A charity user without a charity profile goes to the profile form first.
+  # Everyone else goes where Devise normally sends them (super).
+  def after_sign_in_path_for(user)
+    if user.role == "charity" && user.recipient.nil?
+      new_recipient_path
+    else
+      super
+    end
+  end
+
   def user_not_authorized
     flash[:alert] = "You are not allowed to do this."
     redirect_back_or_to root_path

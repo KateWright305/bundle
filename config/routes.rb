@@ -25,6 +25,9 @@ Rails.application.routes.draw do
       patch :recover_items
     end
   end
+  # GET /recipients/new : the charity profile form.
+  # POST /recipients : saves the charity profile.
+  resources :recipients, only: [:new, :create]
   resources :drivers, only: [ :index, :show, :new, :create ]
   resources :pickups, only: [ :index, :show, :new, :create, :edit, :update ] do
     # PATCH /pickups/:id/cancel and /pickups/:id/recover_items.
