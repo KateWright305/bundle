@@ -36,6 +36,26 @@
                         input_html: { autocomplete: "new-password" } %>
           </div>
 
+          <%# Charity fields. simple_fields_for puts them inside the user form,
+              named user[recipient_attributes][...], so one submit saves both.
+              It needs a recipient object to fill: the one from the last submit
+              (if there were errors), or a new empty one (build_recipient). %>
+          <div class="form-inputs">
+            <h2 class="h5 fw-bold mt-4">Your charity</h2>
+            <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
+              <%= charity.input :title, label: "Charity name" %>
+              <%= charity.input :address %>
+              <%= charity.input :overview, label: "About your charity", input_html: { rows: 4 } %>
+              <%= charity.input :website_url, label: "Website", placeholder: "https://..." %>
+              <%# include_hidden: false: when no box is checked, nothing is sent.
+                  So a donor sends only empty fields, and reject_if: :all_blank skips the recipient. %>
+              <%= charity.association :categories,
+                                      as: :check_boxes,
+                                      include_hidden: false,
+                                      label: "Which items do you accept?" %>
+            <% end %>
+          </div>
+
           <div class="form-actions">
             <%# btn-dark: same black button as the other pages. w-100: full width of the card %>
             <%= f.button :submit, "Create an account", class: "btn btn-dark w-100" %>

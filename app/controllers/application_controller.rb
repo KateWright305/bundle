@@ -13,7 +13,10 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     # :role is permitted at sign up only, so a user cannot change their role later.
-    devise_parameter_sanitizer.permit(:sign_up, keys: %i[first_name role])
+    # recipient_attributes: the charity fields of the sign up form (same list as in RecipientsController).
+    # approved is not in the list, so a new charity is always pending.
+    charity_fields = [:title, :address, :overview, :website_url, { category_ids: [] }]
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:first_name, :role, { recipient_attributes: charity_fields }])
     devise_parameter_sanitizer.permit(:account_update, keys: [:first_name])
   end
 

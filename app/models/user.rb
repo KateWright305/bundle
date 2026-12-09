@@ -16,6 +16,10 @@ class User < ApplicationRecord
   has_many :drop_offs
   # Only a charity user has a recipient: its charity profile.
   has_one :recipient, dependent: :destroy
+  # Lets the sign up form save the user AND its recipient in one submit.
+  # The form sends the charity fields as user[recipient_attributes][...].
+  # reject_if: :all_blank: if every charity field is empty (a donor), no recipient is created.
+  accepts_nested_attributes_for :recipient, reject_if: :all_blank
 
   # Ids of this user's pending donations (no pickup and not a drop-off yet).
   # These are the donations from their last "Arrange a collection".
