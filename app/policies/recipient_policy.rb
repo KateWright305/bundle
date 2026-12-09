@@ -13,13 +13,6 @@ class RecipientPolicy < ApplicationPolicy
     record.user == user || user.role == "admin"
   end
 
-  # Only a charity user can create a charity profile,
-  # and only if they don't have one yet.
-  # new? uses this method too (see ApplicationPolicy).
-  def create?
-    user.role == "charity" && user.recipient.nil?
-  end
-
   # Only an admin can approve a charity.
   def update?
     user.role == "admin"
