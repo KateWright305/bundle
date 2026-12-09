@@ -3,6 +3,8 @@
 <%# status is "upcoming", "history" or "cancelled", like the collection cards (pickups/_pickup). %>
 <div class="card mb-3">
   <div class="card-body">
+    <%# Shows the type, because collections and drop-offs are in the same list %>
+    <span class="donation-type-badge donation-type-drop-off">Drop-off</span>
 
     <%# A cancelled drop-off is greyed out (opacity-50), like a cancelled collection %>
     <div class="<%= "opacity-50" if status == "cancelled" %>">
