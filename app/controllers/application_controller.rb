@@ -15,7 +15,7 @@ class ApplicationController < ActionController::Base
     # :role is permitted at sign up only, so a user cannot change their role later.
     # recipient_attributes: the organization fields of the sign up form.
     # approved is not in the list, so a new charity is always pending.
-    charity_fields = [:title, :address, :overview, :website_url, { category_ids: [] }]
+    charity_fields = [:title, :address, :overview, :website_url, :logo_image, { category_ids: [] }]
     devise_parameter_sanitizer.permit(:sign_up, keys: [:first_name, :role, { recipient_attributes: charity_fields }])
     devise_parameter_sanitizer.permit(:account_update, keys: [:first_name])
   end

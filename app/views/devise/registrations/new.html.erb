@@ -64,6 +64,14 @@
             <%= f.error :recipient, class: "text-danger small mb-2" %>
             <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
               <%= charity.input :title, label: "Organisation name" %>
+              <%# as: :file: a file picker. accept: "image/*" lets the user choose images only.
+                  A file field makes Rails send the form as multipart (needed to upload files).
+                  Browsers never refill a file field, so after an error the logo must be chosen again. %>
+              <%= charity.input :logo_image,
+                                as: :file,
+                                label: "Logo",
+                                hint: "An image (PNG or JPG). If the form shows an error, choose your logo again.",
+                                input_html: { accept: "image/*" } %>
               <%# Address with suggestions from Geoapify, limited to Montreal
                   (address_autocomplete_controller.js, also used on the pickup pages).
                   full-address-value: true saves the whole address in one field. %>

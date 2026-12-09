@@ -4,6 +4,10 @@
     <div class="col-12 col-md-8">
 
       <div class="text-center my-4">
+        <%# The uploaded logo (Active Storage). Same style as the logos on the drop-off pages. %>
+        <% if @recipient.logo_image.attached? %>
+          <%= image_tag @recipient.logo_image, alt: "#{@recipient.title} logo", class: "recipient-logo mb-2" %>
+        <% end %>
         <h1 class="fw-bold"><%= @recipient.title %></h1>
       </div>
 

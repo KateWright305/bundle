@@ -13,7 +13,13 @@
 
       <% @recipients.each do |recipient| %>
         <div class="card shadow-sm border-0 p-4 mb-3">
-          <h2 class="h5 fw-bold"><%= recipient.title %></h2>
+          <%# Logo and name on one line (d-flex). The logo only shows if one was uploaded. %>
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <% if recipient.logo_image.attached? %>
+              <%= image_tag recipient.logo_image, alt: "#{recipient.title} logo", class: "recipient-logo" %>
+            <% end %>
+            <h2 class="h5 fw-bold mb-0"><%= recipient.title %></h2>
+          </div>
           <%# The charities from the seeds have no user, so we check first %>
           <% if recipient.user %>
             <p class="mb-1"><strong>Signed up by:</strong> <%= recipient.user.email %></p>
