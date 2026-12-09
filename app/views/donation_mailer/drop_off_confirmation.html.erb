@@ -1,19 +1,21 @@
-<h1 style="color: #244D3B;">Thank you, <%= @user.first_name %>!</h1>
+<h1 style="margin: 0 0 8px; font-family: Georgia, serif; font-size: 26px; color: #244D3B;">Thank you, <%= @user.first_name %>!</h1>
+<p style="margin: 0 0 24px;">Your drop-off is confirmed. Here is where to bring your items:</p>
 
-<p>Your drop-off is confirmed. Here is where to bring your items:</p>
-
-<%# One block per charity, with its address and the items that go to it %>
+<%# One pear green box per charity, with its address and the items that go to it %>
 <% @drop_off.donations.each do |donation| %>
-  <p>
-    <strong><%= donation.recipient.title %></strong><br>
-    <%= donation.recipient.address %>
-  </p>
-  <ul>
-    <% donation.items.each do |item| %>
-      <li><%= item.name %></li>
-    <% end %>
-  </ul>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #DCE9B9; border-radius: 12px; margin-bottom: 16px;">
+    <tr>
+      <td style="padding: 16px 20px;">
+        <strong><%= donation.recipient.title %></strong><br>
+        <%= donation.recipient.address %>
+        <ul style="margin: 8px 0 0; padding-left: 20px;">
+          <% donation.items.each do |item| %>
+            <li><%= item.name %></li>
+          <% end %>
+        </ul>
+      </td>
+    </tr>
+  </table>
 <% end %>
 
-<p>Thank you for making room for good!</p>
-<p style="color: #244D3B;"><strong>bundle.</strong></p>
+<p style="margin: 24px 0 0;">Thank you for making room for good!</p>
