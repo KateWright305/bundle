@@ -1,7 +1,7 @@
 <%# One drop-off card on My donations (pickups/index). %>
 <%# drop_off is passed as a local, because this partial is rendered from the pickups page. %>
 <%# status is "upcoming", "history" or "cancelled", like the collection cards (pickups/_pickup). %>
-<div class="card mb-3">
+<div class="card bg-white mb-3 border-0 shadow-sm">
   <div class="card-body">
     <%# Shows the type, because collections and drop-offs are in the same list %>
     <span class="donation-type-badge donation-type-drop-off">Drop-off</span>
@@ -16,7 +16,7 @@
       </div>
 
       <% drop_off.donations.each do |donation| %>
-        <p class="fw-bold mb-1"><%= donation.recipient.title %></p>
+        <p class="fw-bold mb-1"><%= donation.recipient.short_title %></p>
         <p class="small mb-2"><i class="fa-solid fa-location-dot me-2"></i><%= donation.recipient.address %></p>
         <ul class="list-unstyled">
           <% donation.items.each do |item| %>

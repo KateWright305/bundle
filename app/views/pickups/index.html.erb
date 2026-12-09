@@ -20,13 +20,13 @@
         <%# The tabs: each one is a link to this page with ?tab=..., the filter is kept %>
         <nav class="donation-tabs mb-3">
           <%= link_to pickups_path(tab: "upcoming", type: @type), class: ("active" if @tab == "upcoming") do %>
-            Upcoming<span class="donation-tab-count"><%= @upcoming.size + @upcoming_drop_offs.size %></span>
+            Upcoming<span class="donation-tab-count">(<%= @upcoming.size + @upcoming_drop_offs.size %>)</span>
           <% end %>
           <%= link_to pickups_path(tab: "past", type: @type), class: ("active" if @tab == "past") do %>
-            Past<span class="donation-tab-count"><%= @history.size %></span>
+            Past<span class="donation-tab-count">(<%= @history.size %>)</span>
           <% end %>
           <%= link_to pickups_path(tab: "cancelled", type: @type), class: ("active" if @tab == "cancelled") do %>
-            Cancelled<span class="donation-tab-count"><%= @cancelled.size %></span>
+            Cancelled<span class="donation-tab-count">(<%= @cancelled.size %>)</span>
           <% end %>
         </nav>
 

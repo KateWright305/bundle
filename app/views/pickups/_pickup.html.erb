@@ -1,4 +1,4 @@
-<div class="card mb-3 border-0 shadow-sm">
+<div class="card bg-white mb-3 border-0 shadow-sm">
   <div class="card-body">
     <%# Shows the type, because collections and drop-offs are in the same list %>
     <span class="donation-type-badge donation-type-pickup">Collection</span>
@@ -11,13 +11,19 @@
       <%= render "pickups/pickup_details", pickup: pickup, status: status %>
     <% end %>
 
+    <%# A cancelled collection has no "See details": its Confirm page no longer applies %>
     <% if status == "upcoming" %>
       <div class="d-flex gap-2 mt-3">
+        <%= link_to "See details", pickup_path(pickup), class: "btn btn-outline-dark btn-sm" %>
         <%= link_to "Change date", edit_pickup_path(pickup), class: "btn btn-outline-dark btn-sm" %>
         <%= button_to "Cancel collection", cancel_pickup_path(pickup),
               method: :patch,
               class: "btn btn-outline-danger btn-sm fw-normal",
               form: { data: { turbo_confirm: "Cancel this collection? Your items will stay here, greyed, and you can recover them." } } %>
+      </div>
+    <% elsif status == "history" %>
+      <div class="d-flex gap-2 mt-3">
+        <%= link_to "See details", pickup_path(pickup), class: "btn btn-outline-dark btn-sm" %>
       </div>
     <% elsif status == "cancelled" %>
       <%= button_to "Recover my items", recover_items_pickup_path(pickup),

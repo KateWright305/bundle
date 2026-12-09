@@ -9,7 +9,7 @@
 <p class="mb-3"><i class="fa-solid fa-location-dot me-2"></i><%= pickup.address %>, <%= pickup.postal_code %></p>
 
 <% pickup.donations.each do |donation| %>
-  <p class="fw-bold mb-1"><%= donation.recipient.title %></p>
+  <p class="fw-bold mb-1"><%= donation.recipient.short_title %></p>
   <ul class="list-unstyled">
     <% donation.items.each do |item| %>
       <li class="d-flex align-items-center mb-2">

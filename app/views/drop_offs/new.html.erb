@@ -22,7 +22,7 @@
 
         <%# One light box around all the drop-offs, with a title (style in pages/_light_box.scss) %>
         <div class="light-box mb-3">
-          <h2 class="fw-bold mb-3">Your drop-offs</h2>
+          <h5 class="mb-3">Your drop-offs:</h5>
 
           <% @donations.each do |donation| %>
             <%= render "drop_offs/donation_card", donation: donation %>

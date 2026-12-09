@@ -14,7 +14,7 @@
 
       <%# Same light box and cards as the drop-off page (drop_offs/new, style in pages/_light_box.scss) %>
       <div class="light-box mb-3">
-        <h2 class="fw-bold mb-3">Your drop-offs</h2>
+        <h5 class="mb-3">Your drop-offs:</h5>
 
         <% @drop_off.donations.each do |donation| %>
           <%= render "drop_offs/donation_card", donation: donation %>
