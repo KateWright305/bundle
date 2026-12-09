@@ -3,7 +3,8 @@
 <%# col-6: 2 items per line on phones, col-md-4: 3 per line on bigger screens %>
 <div id="<%= dom_id(item) %>" class="col-6 col-md-4">
   <%# item-tile: white box with the photo on top and the details below (style in pages/_items.scss) %>
-  <div class="item-tile position-relative">
+  <%# toggle controller: the pencil button and "Add details" hide the details and show the form, "Cancel" does the opposite. %>
+  <div class="item-tile position-relative" data-controller="toggle">
     <% if item.photos.attached? %>
       <%# rails_blob_path gives a path without a host ("/rails/active_storage/..."). %>
       <%# When the job renders this card, Rails doesn't know the host, so a full URL would be wrong. %>
@@ -16,9 +17,11 @@
     <%# When the job finishes, it sends a new version of this card to the page. %>
     <div class="item-tile-body">
       <% if item.analysis_status_completed? %>
-        <%# toggle controller: "Edit" hides the details and shows the form, "Cancel" does the opposite %>
-        <div data-controller="toggle">
+        <div>
           <div class="item-details" data-toggle-target="details">
+            <%# item-edit: small white round button at the top right of the details, next to the name. %>
+            <%# It is inside the details, so it hides together with them when the form shows. %>
+            <button type="button" class="item-edit" aria-label="Edit item" title="Edit item" data-action="toggle#show"><i class="fa-solid fa-pencil"></i></button>
             <%# title: the full name shows when the mouse is over it, if it is cut after 2 lines %>
             <p class="item-name" title="<%= item.name %>"><%= item.name %></p>
             <span class="item-condition">Condition: <%= item.condition %></span>
@@ -28,17 +31,16 @@
                 <span class="item-category item-category-<%= category.id % 4 %>"><%= category.name %></span>
               <% end %>
             </div>
-            <button type="button" class="btn btn-outline-dark btn-sm w-100 mt-auto" data-action="toggle#show">Edit</button>
           </div>
 
-          <%# hidden: the form only shows after a click on "Edit". It starts with the LLM's values. %>
+          <%# hidden: the form only shows after a click on the pencil button. It starts with the LLM's values. %>
           <div data-toggle-target="form" hidden>
             <%= render "items/details_form", item: item %>
           </div>
         </div>
       <% elsif item.analysis_status_failed? %>
         <%# The LLM could not fill in the details, so the user adds them with the same form. %>
-        <div data-controller="toggle">
+        <div>
           <div class="item-details" data-toggle-target="details">
             <p class="small text-muted mb-2">Analysis unavailable. Please add the details.</p>
             <button type="button" class="btn btn-outline-dark btn-sm w-100 mt-auto" data-action="toggle#show">Add details</button>

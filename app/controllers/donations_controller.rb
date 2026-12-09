@@ -12,6 +12,8 @@ class DonationsController < ApplicationController
     @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids).where.not(id: removed_ids)
     # true if the user has clicked "Arrange a collection" and has not changed their items since
     @has_pending_donations = current_user.pending_donation_ids.any?
+    # true if the user chose "Drop-off myself": the third tab says "Drop-off" instead of "Collect"
+    @drop_off_journey = @has_pending_donations && session[:journey] == "drop_off"
 
     @matches = {}
     @pairs = {}
@@ -76,8 +78,10 @@ class DonationsController < ApplicationController
     # The next page finds these new pending donations itself (current_user.pending_donation_ids).
     # Params always arrive as strings, so the "Drop-off myself" button sends "true".
     if params[:drop_off] == "true"
+      session[:journey] = "drop_off"
       redirect_to new_drop_off_path
     else
+      session[:journey] = "collect"
       redirect_to new_pickup_path
     end
   end

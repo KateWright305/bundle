@@ -100,7 +100,7 @@
   border: 1px solid #244D3B; /* forest */
   border-radius: 50rem;      /* pill, like the buttons */
   background: white;
-  font-size: 13px;
+  font-size: 0.9rem; /* a little smaller than the Bootstrap buttons (1rem) */
 }
 
 /* Selected time slot: forest green, like the "Like new" pill in the design */

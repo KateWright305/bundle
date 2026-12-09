@@ -1,0 +1,52 @@
+<%# One charity card of a drop-off: the drop-off page (drop_offs/new) and the Confirm page (drop_offs/show). %>
+<%# donation is passed as a local, because the partial is rendered from two different views. %>
+<div class="card flat-card mb-3 border-0">
+  <div class="card-body">
+
+    <%# Logo on the left, the name on the right %>
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <%= render "drop_offs/recipient_logo", recipient: donation.recipient %>
+      <h4 class="card-title fw-bold mb-0"><%= donation.recipient.short_title %></h4>
+    </div>
+
+    <div class="d-flex mb-3">
+      <i class="fa-solid fa-location-dot me-3 mt-1"></i>
+      <span><%= donation.recipient.address %></span>
+    </div>
+
+    <%# Two buttons side by side. flex-fill: each one takes half of the width. %>
+    <div class="d-flex gap-2 mb-3">
+      <%# url_encode turns the address into a text that can go in a link (spaces, accents) %>
+      <%= link_to "https://www.google.com/maps/search/?api=1&query=#{ERB::Util.url_encode(donation.recipient.address)}",
+            target: "_blank", rel: "noopener", class: "btn btn-dark flex-fill" do %>
+        <i class="fa-solid fa-location-arrow me-2"></i>Get directions
+      <% end %>
+
+      <% if donation.recipient.website_url.present? %>
+        <%= link_to donation.recipient.website_url,
+              target: "_blank", rel: "noopener", class: "btn btn-outline-dark flex-fill" do %>
+          Visit website<i class="fa-solid fa-arrow-up-right-from-square ms-2 small"></i>
+        <% end %>
+      <% end %>
+    </div>
+
+    <hr class="my-3">
+
+    <%# "What to bring" on the left, the number of items on the right %>
+    <div class="d-flex justify-content-between mb-2">
+      <span>What to bring</span>
+      <span class="text-muted"><%= pluralize(donation.items.size, "item") %></span>
+    </div>
+
+    <%# Each item in a light box, with its photo %>
+    <% donation.items.each do |item| %>
+      <div class="drop-off-item d-flex align-items-center mb-2">
+        <% if item.photos.attached? %>
+          <%= image_tag item.photos.first, alt: item.name, width: 44, height: 44, class: "rounded object-fit-cover me-3" %>
+        <% end %>
+        <span><%= item.name %></span>
+      </div>
+    <% end %>
+
+  </div>
+</div>

@@ -3,7 +3,7 @@
     <div class="col-12 col-md-6">
 
       <%# This page replaces Collect when the user drops off the items themselves %>
-      <%= render "shared/flow_tabs", active: "collect" %>
+      <%= render "shared/flow_tabs", active: "drop_off" %>
 
       <% if @donations.empty? %>
         <p class="text-center">You have no matched items to drop off.</p>
@@ -19,54 +19,18 @@
           <p class="mb-0">Bring them to these organisations, whenever suits you.</p>
         </div>
 
-        <% @donations.each do |donation| %>
-          <%# Built like a match card (donations/_donation.html.erb) %>
-          <div class="card mb-3 border-0 shadow-sm">
-            <div class="card-body">
-              <%# Logo and name side by side %>
-              <div class="d-flex align-items-center gap-3 mb-2">
-                <%= render "drop_offs/recipient_logo", recipient: donation.recipient %>
-                <h5 class="card-title fw-bold mb-0"><%= donation.recipient.title %></h5>
-              </div>
+        <%# One light box around all the drop-offs, with a title (style in pages/_light_box.scss) %>
+        <div class="light-box mb-3">
+          <h2 class="fw-bold mb-3">Your drop-offs</h2>
 
-              <p class="small text-muted mb-2">
-                <i class="fa-solid fa-location-dot me-1"></i><%= donation.recipient.address %>
-              </p>
-
-              <%# Short buttons instead of the long address and website texts %>
-              <div class="d-flex flex-wrap gap-2 mb-3">
-                <%# url_encode turns the address into a text that can go in a link (spaces, accents) %>
-                <%= link_to "https://www.google.com/maps/search/?api=1&query=#{ERB::Util.url_encode(donation.recipient.address)}",
-                      target: "_blank", rel: "noopener", class: "btn btn-outline-dark btn-sm" do %>
-                  <i class="fa-solid fa-diamond-turn-right me-1"></i>Directions
-                <% end %>
-
-                <% if donation.recipient.website_url.present? %>
-                  <%= link_to donation.recipient.website_url,
-                        target: "_blank", rel: "noopener", class: "btn btn-outline-dark btn-sm" do %>
-                    <i class="fa-solid fa-globe me-1"></i>Website
-                  <% end %>
-                <% end %>
-              </div>
-
-              <%# Items to bring, with their photo, like on the Match page %>
-              <ul class="list-unstyled mb-0">
-                <% donation.items.each do |item| %>
-                  <li class="d-flex align-items-center mb-2">
-                    <% if item.photos.attached? %>
-                      <%= image_tag item.photos.first, alt: item.name, width: 48, height: 48, class: "rounded object-fit-cover me-3" %>
-                    <% end %>
-                    <span><%= item.name %></span>
-                  </li>
-                <% end %>
-              </ul>
-            </div>
-          </div>
-        <% end %>
+          <% @donations.each do |donation| %>
+            <%= render "drop_offs/donation_card", donation: donation %>
+          <% end %>
+        </div>
 
         <%# Sends a POST to DropOffsController#create, which marks these donations as drop-offs %>
         <div class="mt-4">
-          <%= button_to "Confirm drop-off", drop_offs_path, class: "btn btn-dark btn-lg w-100" %>
+          <%= button_to "Confirm drop-off", drop_offs_path, class: "btn btn-dark w-100" %>
         </div>
 
         <%# Changed your mind? Both links keep the pending donations as they are. %>

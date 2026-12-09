@@ -1,6 +1,7 @@
-<div class="card mb-3 border-0 shadow-sm">
+<div class="card bg-white mb-3 border-0 shadow-sm">
   <div class="card-body">
-    <h5 class="card-title fw-bold"><%= recipient.title %></h5>
+    <%# short_title: the name without the part in brackets (see Recipient#short_title) %>
+    <h5 class="card-title fw-bold"><%= recipient.short_title %></h5>
     <ul class="list-unstyled mb-0">
       <% items.each do |item| %>
         <li class="d-flex align-items-center mb-2">
@@ -20,17 +21,18 @@
 
     <%# The message in the pop-up when the user clicks "Remove all" %>
     <% if items.size == 1 %>
-      <% confirm_message = "Remove the item for #{recipient.title} from your matches? It will stay in your items." %>
+      <% confirm_message = "Remove the item for #{recipient.short_title} from your matches? It will stay in your items." %>
     <% else %>
-      <% confirm_message = "Remove all the items for #{recipient.title} from your matches? They will stay in your items." %>
+      <% confirm_message = "Remove all the items for #{recipient.short_title} from your matches? They will stay in your items." %>
     <% end %>
 
     <%# Sends the ids of all the items in this card, as params[:item_ids] %>
+    <%# A small grey text link (btn-link, text-muted), so it is quieter than the buttons of the page %>
     <%= button_to "Remove all",
           remove_all_from_match_items_path,
           method: :patch,
           params: { item_ids: items.map(&:id) },
-          class: "btn btn-outline-danger btn-sm mt-2",
+          class: "btn btn-link btn-sm text-muted p-0",
           form: { data: { turbo_confirm: confirm_message } } %>
   </div>
 </div>

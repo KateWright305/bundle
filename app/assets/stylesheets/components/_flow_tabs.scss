@@ -8,7 +8,14 @@
   gap: 8px;
 }
 
+// All 4 tabs have the same width, so the pills do not move when the third tab
+// changes between "Collect" and "Drop-off"
+.flow-tabs .nav-item {
+  flex: 1 1 0;
+}
+
 .flow-tabs .nav-link {
+  text-align: center;
   border: none;
   border-radius: 50rem; // pill
   padding: 6px 16px;

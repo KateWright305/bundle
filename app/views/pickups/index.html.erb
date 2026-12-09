@@ -2,7 +2,11 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-6">
 
-      <h1 class="h3 fw-bold text-center mb-4">My donations</h1>
+      <%# No top margin: the title starts at the same height as the tabs on the donation pages %>
+      <div class="text-center mb-4">
+        <h1 class="fw-bold mb-1">My donations</h1>
+        <p class="mb-0">See your past, canceled and upcoming donations.</p>
+      </div>
 
       <% if @upcoming.empty? && @upcoming_drop_offs.empty? && @history.empty? && @cancelled.empty? %>
         <p class="text-center">You haven't made a donation yet. Add some items and we'll match them with
@@ -68,9 +72,7 @@
           <% end %>
         <% end %>
 
-        <div class="text-center mt-4">
-          <%= link_to "Start a new donation", items_path, class: "btn btn-outline-dark" %>
-        </div>
+        <%= render "shared/start_bundle_button" %>
       <% end %>
 
     </div>

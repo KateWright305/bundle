@@ -15,6 +15,8 @@ class ItemsController < ApplicationController
     @items_submitted = session[:items_submitted]
     # true if the user has clicked "Arrange a collection" and has not changed their items since
     @has_pending_donations = current_user.pending_donation_ids.any?
+    # true if the user chose "Drop-off myself": the third tab says "Drop-off" instead of "Collect"
+    @drop_off_journey = @has_pending_donations && session[:journey] == "drop_off"
   end
 
   # GET /items/1
@@ -38,7 +40,7 @@ class ItemsController < ApplicationController
     authorize @item
 
     if @item.save
-      # The items changed, so the user must click "Submit items" again,
+      # The items changed, so the user must click "Match items" again,
       # and the old pending donations no longer match the items.
       session.delete(:items_submitted)
       current_user.clear_pending_donations
@@ -63,7 +65,7 @@ class ItemsController < ApplicationController
     @item.analysis_status = "completed" if @item.analysis_status_failed?
 
     if @item.update(item_update_params)
-      # The item changed, so the user must click "Submit items" again,
+      # The item changed, so the user must click "Match items" again,
       # and a pending donation must not link this item to an old charity.
       session.delete(:items_submitted)
       current_user.clear_pending_donations
@@ -78,7 +80,7 @@ class ItemsController < ApplicationController
   # DELETE /items/1
   def destroy
     # Clear pending donations first, while this item still links to its donation.
-    # The items changed, so the user must click "Submit items" again.
+    # The items changed, so the user must click "Match items" again.
     current_user.clear_pending_donations
     @item.destroy
         session.delete(:items_submitted)
