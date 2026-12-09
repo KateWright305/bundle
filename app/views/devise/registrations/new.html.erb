@@ -59,6 +59,9 @@
               The JS hides and disables it while "A donor" is checked. %>
           <fieldset class="form-inputs" data-charity-fields-target="fields">
             <h2 class="h5 fw-bold mt-4">Your organization</h2>
+            <%# Shows "Please fill in your organization details" when every field was left empty
+                (the error is on :recipient, which has no field of its own). %>
+            <%= f.error :recipient, class: "text-danger small mb-2" %>
             <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
               <%= charity.input :title, label: "Organization name" %>
               <%# Address with suggestions from Geoapify, limited to Montreal
