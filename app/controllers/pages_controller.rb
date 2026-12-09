@@ -2,6 +2,9 @@ class PagesController < ApplicationController
   skip_before_action :authenticate_user!, only: [:home]
 
   def home
+    # 3 charities picked at random for the partner section, shown to everyone (logged in or not)
+    @partners = Recipient.all.sample(3)
+
     # Logged-out visitors only see the presentation of the app, so no numbers to compute
     return unless user_signed_in?
 

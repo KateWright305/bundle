@@ -6,6 +6,15 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Bundle">
     <meta name="mobile-web-app-capable" content="yes">
+    <%# Open Graph: the title, text and image shown when the link is shared (WhatsApp, LinkedIn, Facebook...). %>
+    <%# og:url and og:image must be full addresses (https://...), so we build them from the current request. %>
+    <meta name="description" content="Snap your items, we match them with local charities in Montreal and collect them from your door.">
+    <meta property="og:title" content="bundle. Make room for good.">
+    <meta property="og:description" content="Snap your items, we match them with local charities in Montreal and collect them from your door.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= request.base_url + request.path %>">
+    <meta property="og:image" content="<%= image_url("og-image.png") %>">
+    <meta name="twitter:card" content="summary_large_image">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -14,7 +23,8 @@
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
+    <%# Favicon: the bundle heart (favicon.ico in app/assets/images), as asked by the Le Wagon checklist %>
+    <%= favicon_link_tag "favicon.ico" %>
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 

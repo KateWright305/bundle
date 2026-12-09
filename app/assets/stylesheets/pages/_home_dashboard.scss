@@ -79,3 +79,140 @@
 .home-how-peach { background: $peach; }
 .home-how-lilac { background: $lilac; }
 .home-how-sand  { background: #EFE8D8; } // same beige as "Your next collection"
+
+// Partner organisations: round icon on a pastel background, name underneath
+// Row of logos: 3 fit the width; more than 3 scroll sideways and snap to a logo
+.partner-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.partner-row::-webkit-scrollbar { display: none; }
+
+.partner-item {
+  flex: 0 0 33.333%;
+  padding: 8px; // room for the outline (the scrolling row cuts off anything outside its box)
+  scroll-snap-align: center;
+}
+
+.partner-button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $forest;
+}
+
+// Selected logo: thin forest-green outline around the circle
+.partner-button.is-selected .partner-circle {
+  outline: 2px solid $forest;
+  outline-offset: 3px;
+}
+
+// Keyboard focus: soft ring, different from the selected outline
+.partner-button:focus-visible {
+  outline: none;
+}
+
+.partner-button:focus-visible .partner-circle {
+  box-shadow: 0 0 0 6px rgba($forest, 0.3);
+}
+
+.partner-circle {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $forest;
+}
+
+// Names: normal weight, bold for the selected partner
+.partner-name {
+  font-weight: 400;
+}
+
+.partner-button.is-selected .partner-name {
+  font-weight: 700;
+}
+
+.partner-circle-pear  { background: $pear; }
+.partner-circle-peach { background: $peach; }
+.partner-circle-lilac { background: $lilac; }
+
+.partner-contact-link {
+  color: $forest;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+// Information cards: all in the same grid cell, only the selected one is visible
+.partner-cards {
+  display: grid;
+}
+
+.partner-card {
+  grid-area: 1 / 1;
+  position: relative;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: left;
+  color: $forest;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.partner-card.is-selected {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-card { transition: none; }
+}
+
+.partner-card-pear  { background: $pear; }
+.partner-card-peach { background: $peach; }
+.partner-card-lilac { background: $lilac; }
+
+// Description: exactly 4 lines tall. Longer texts end with "..."
+.partner-card-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  height: 6em; // 4 lines x 1.5
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.partner-card-link {
+  color: $forest;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.partner-divider {
+  color: $forest;
+  opacity: 0.2;
+}
+
+// Small triangle on top of the card: a square turned by 45 degrees, in the card's colour.
+// --triangle-left is set by the partners Stimulus controller (centre of the logo).
+.partner-card::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: var(--triangle-left, 50%);
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}

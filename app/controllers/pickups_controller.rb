@@ -61,8 +61,18 @@ class PickupsController < ApplicationController
       return
     end
 
-    if @pickup.collection_date.blank? || @pickup.address.blank? || @pickup.postal_code.blank?
+    # Check each field on its own, so the message names what is really missing.
+    if @pickup.collection_date.blank?
       @pickup.errors.add(:collection_date, "is required.")
+    end
+
+    # The address and the postal code are both filled in when the user picks an address,
+    # so one message about the address is enough.
+    if @pickup.address.blank? || @pickup.postal_code.blank?
+      @pickup.errors.add(:address, "is required.")
+    end
+
+    if @pickup.errors.any?
       render :new, status: :unprocessable_entity
       return
     end
@@ -85,8 +95,8 @@ class PickupsController < ApplicationController
   rescue ActiveRecord::RecordInvalid => e
     Rails.logger.error "PICKUP ERROR: #{e.message}"
 
-    @pickup.errors.add(:base, e.message)
-
+    # save! has already put the validation errors in @pickup.errors,
+    # so we don't add e.message again (it showed the same error twice).
     render :new, status: :unprocessable_entity
   end
 
