@@ -85,8 +85,8 @@ class PickupsController < ApplicationController
   rescue ActiveRecord::RecordInvalid => e
     Rails.logger.error "PICKUP ERROR: #{e.message}"
 
-    @pickup.errors.add(:base, e.message)
-
+    # save! has already put the validation errors in @pickup.errors,
+    # so we don't add e.message again (it showed the same error twice).
     render :new, status: :unprocessable_entity
   end
 
