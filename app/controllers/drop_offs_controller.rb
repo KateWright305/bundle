@@ -12,6 +12,8 @@ class DropOffsController < ApplicationController
   end
 
   def new
+    # The user is on the Drop-off page, so the tabs say "Drop-off" from now on
+    session[:journey] = "drop_off"
     # Only the logged-in user's pending donations (no pickup and not a drop-off yet).
     # We never take donation ids from the URL.
     # includes loads the recipients and items in a few queries, instead of one query per donation.
@@ -43,7 +45,7 @@ class DropOffsController < ApplicationController
     end
 
     # The donation is finished, so the next one starts fresh:
-    # the Match tab is grey on the Upload page until "Submit items" is clicked.
+    # the Match tab is grey on the Upload page until "Match items" is clicked.
     session.delete(:items_submitted)
 
     redirect_to drop_off_path(@drop_off), notice: "Drop-off confirmed."
@@ -72,7 +74,7 @@ class DropOffsController < ApplicationController
 
     @drop_off.recover_items
 
-    # The items changed, so the user must click "Submit items" again.
+    # The items changed, so the user must click "Match items" again.
     session.delete(:items_submitted)
 
     redirect_to items_path, status: :see_other, notice: "Items recovered. They are back in your items."

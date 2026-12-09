@@ -4,4 +4,19 @@
   max-height: 150px;
   overflow-y: auto;
   font-size: 0.875rem;
+  color: $gray-900; // dark grey, not the forest green of the rest of the text
+}
+
+// Simple Form adds the class is-valid to the checkboxes of a valid item, and Bootstrap then
+// colours their labels with the success colour ($success, the neon green). This rule is more
+// specific, so the labels keep the dark grey above.
+.item-categories .form-check-input.is-valid ~ .form-check-label {
+  color: $gray-900;
+}
+
+// The edit form: all its text has the same size as the item name (0.875rem, see .item-name)
+// The fields are already small (form-control-sm, form-select-sm). This sets the labels,
+// the "Categories" title and the buttons.
+.item-tile-body form {
+  font-size: 0.875rem;
 }

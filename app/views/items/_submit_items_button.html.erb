@@ -7,8 +7,11 @@
     <p class="text-center text-muted small mt-5">Add the missing details to your items before you submit them.</p>
   <% elsif items.any? { |item| item.analysis_status_completed? } %>
     <%# At least one item has been analysed (or filled in by the user) %>
-    <div class="text-center mt-5">
-      <%= link_to "Submit items", donations_path, class: "btn btn-dark" %>
+    <%# Same row and col-6 as the buttons on the Match page, so the buttons have the same width %>
+    <div class="row g-2 justify-content-center mt-5">
+      <div class="col-6">
+        <%= link_to "Match items", donations_path, class: "btn btn-dark w-100" %>
+      </div>
     </div>
   <% end %>
 </div>

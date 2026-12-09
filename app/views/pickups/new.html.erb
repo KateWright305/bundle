@@ -17,7 +17,7 @@
         <%= f.hidden_field :driver_id %>
 
         <!-- Collection Date -->
-        <div class="card border-0 shadow-sm p-3 mb-3">
+        <div class="card flat-card border-0 p-3 mb-3">
           <h5><i class="fa-regular fa-calendar me-2"></i>Choose a collection date:</h5>
 
           <%= f.text_field :collection_date,
@@ -33,7 +33,7 @@
         </div>
 
         <!-- Time Slot -->
-        <div class="card border-0 shadow-sm p-3 mb-3">
+        <div class="card flat-card border-0 p-3 mb-3">
           <h5><i class="fa-regular fa-clock me-2"></i>Choose a timeslot:</h5>
 
           <div class="time-options">
@@ -54,10 +54,10 @@
         </div>
 
         <!-- Collection Address -->
-        <div class="card border-0 shadow-sm p-3 mb-3"
+        <div class="card flat-card border-0 p-3 mb-3"
              data-controller="address-autocomplete"
              data-address-autocomplete-api-key-value="<%= ENV['GEOAPIFY_API_KEY'] %>">
-          <h5><i class="fa-solid fa-location-dot me-2"></i>Review or update the collection address:</h5>
+          <h5><i class="fa-solid fa-location-dot me-2"></i>Review / edit collection address:</h5>
 
           <%# The search field is not saved. It is only used to find an address. %>
           <div class="mb-2">
@@ -88,9 +88,16 @@
         </div>
 
         <div class="text-center mt-4">
-          <%= f.submit "Confirm", class: "btn btn-dark btn-lg w-100" %>
+          <%= f.submit "Confirm collection", class: "btn btn-dark w-100" %>
         </div>
       <% end %>
+
+      <%# Changed your mind? Both links keep the pending donations as they are. %>
+      <%# The drop-off page uses the same pending donations, so nothing needs to be created again. %>
+      <div class="d-flex justify-content-center flex-wrap gap-3 mt-3">
+        <%= link_to "Back to your matches", donations_path, class: "small" %>
+        <%= link_to "Arrange a drop-off instead", new_drop_off_path, class: "small" %>
+      </div>
 
     </div>
   </div>

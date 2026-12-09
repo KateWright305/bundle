@@ -38,6 +38,8 @@ class PickupsController < ApplicationController
   end
 
   def new
+    # The user is on the Collect page, so the tabs say "Collect" from now on
+    session[:journey] = "collect"
     @pickup = Pickup.new
     authorize @pickup
     @pickup.driver = Driver.order("RANDOM()").first
@@ -93,7 +95,7 @@ class PickupsController < ApplicationController
     end
 
     # The donation is finished, so the next one starts fresh:
-    # the Match tab is grey on the Upload page until "Submit items" is clicked.
+    # the Match tab is grey on the Upload page until "Match items" is clicked.
     session.delete(:items_submitted)
 
     redirect_to pickup_path(@pickup),
@@ -138,7 +140,7 @@ class PickupsController < ApplicationController
   def recover_items
     @pickup.recover_items
 
-    # The items changed, so the user must click "Submit items" again.
+    # The items changed, so the user must click "Match items" again.
     session.delete(:items_submitted)
 
     redirect_to items_path, status: :see_other, notice: "Items recovered. They are back in your items."

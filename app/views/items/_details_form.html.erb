@@ -10,6 +10,9 @@
   <div class="item-categories">
     <%= f.association :categories, as: :check_boxes %>
   </div>
-  <%= f.button :submit, "Save", class: "btn btn-dark btn-sm" %>
-  <button type="button" class="btn btn-link btn-sm" data-action="toggle#hide">Cancel</button>
+  <%# mt-3: a little space between the categories and the buttons. px-4: a wider Save button. %>
+  <div class="mt-3">
+    <%= f.button :submit, "Save", class: "btn btn-dark btn-sm px-4" %>
+    <button type="button" class="btn btn-link btn-sm" data-action="toggle#hide">Cancel</button>
+  </div>
 <% end %>

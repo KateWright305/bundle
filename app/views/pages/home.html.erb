@@ -4,11 +4,12 @@
 
       <% if user_signed_in? %>
         <%# Logged-in user: greeting, like the home screen of the design %>
-        <div class="my-4">
+        <%# No top margin: the title starts at the same height as the tabs on the donation pages %>
+        <div class="mb-4">
           <% if current_user.first_name.present? %>
-            <h1 class="h2 fw-bold mb-1">Hello, <%= current_user.first_name %>!</h1>
+            <h1 class="fw-bold mb-1">Hello, <%= current_user.first_name %>!</h1>
           <% else %>
-            <h1 class="h2 fw-bold mb-1">Hello, <%= current_user.email.split("@").first %>!</h1>
+            <h1 class="fw-bold mb-1">Hello, <%= current_user.email.split("@").first %>!</h1>
           <% end %>
           <p class="mb-0">Good things come in bundles.</p>
         </div>

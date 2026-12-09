@@ -3,7 +3,7 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-6">
 
-      <%= render "shared/flow_tabs", active: "confirm" %>
+      <%= render "shared/flow_tabs", active: "confirm", drop_off_journey: true %>
 
       <!-- Pear block: the drop-off is confirmed -->
       <div class="confirm-banner text-center mb-4">
@@ -11,65 +11,18 @@
         <p class="h5 fw-bold mb-0">Thank you for giving your items a second life!</p>
       </div>
 
-      <!-- Drop-off details -->
-      <h5>Your drop-off:</h5>
+      <%# Same light box and cards as the drop-off page (drop_offs/new, style in pages/_light_box.scss) %>
+      <div class="light-box mb-3">
+        <h2 class="fw-bold mb-3">Your drop-offs</h2>
 
-      <% @drop_off.donations.each do |donation| %>
-        <div class="card mb-3 border-0 shadow-sm">
-          <div class="card-body">
-
-            <%# Logo and name side by side %>
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <%= render "drop_offs/recipient_logo", recipient: donation.recipient %>
-              <h5 class="card-title fw-bold mb-0"><%= donation.recipient.title %></h5>
-            </div>
-
-            <div class="d-flex">
-              <i class="fa-solid fa-location-dot me-3 mt-1"></i>
-              <div>
-                <p class="text-muted fw-bold mb-1">Drop-off address</p>
-                <p class="mb-0"><%= donation.recipient.address %></p>
-              </div>
-            </div>
-
-            <% if donation.recipient.website_url.present? %>
-              <hr>
-
-              <div class="d-flex">
-                <i class="fa-solid fa-globe me-3 mt-1"></i>
-                <div>
-                  <p class="text-muted fw-bold mb-1">Website</p>
-                  <p class="mb-0"><%= link_to donation.recipient.website_url, donation.recipient.website_url, target: "_blank", rel: "noopener" %></p>
-                </div>
-              </div>
-            <% end %>
-
-            <hr>
-
-            <div class="d-flex">
-              <i class="fa-solid fa-box-open me-3 mt-1"></i>
-              <div>
-                <p class="text-muted fw-bold mb-1">Items to bring</p>
-                <ul class="list-unstyled mb-0">
-                  <% donation.items.each do |item| %>
-                    <li class="d-flex align-items-center mb-2">
-                      <% if item.photos.attached? %>
-                        <%= image_tag item.photos.first, alt: item.name, width: 48, height: 48, class: "rounded object-fit-cover me-3" %>
-                      <% end %>
-                      <span><%= item.name %></span>
-                    </li>
-                  <% end %>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      <% end %>
+        <% @drop_off.donations.each do |donation| %>
+          <%= render "drop_offs/donation_card", donation: donation %>
+        <% end %>
+      </div>
 
       <!-- Tips, in a lilac block -->
       <div class="confirm-tips mt-4">
-        <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready for drop-off:</h5>
+        <h5><i class="fa-regular fa-lightbulb me-2"></i>Get your items ready:</h5>
 
         <%= render "shared/confirmation_tips" %>
 
@@ -79,10 +32,10 @@
         <p class="mb-0"><i class="fa-regular fa-circle-check me-2"></i>Plan your route if you are visiting more than one organisation.</p>
       </div>
 
-      <%= render "shared/confirmation_buttons" %>
-
       <!-- Optional contribution -->
       <%= render "shared/contribution", contribution: @contribution, matches_count: @matches_count %>
+
+      <%= render "shared/start_bundle_button" %>
 
     </div>
   </div>

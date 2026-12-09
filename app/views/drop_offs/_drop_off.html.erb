@@ -33,7 +33,7 @@
     <% if status == "cancelled" %>
       <%= button_to "Recover my items", recover_items_drop_off_path(drop_off),
             method: :patch,
-            class: "btn btn-dark btn-sm" %>
+            class: "btn btn-dark btn-sm px-3 fw-normal" %>
     <% else %>
       <div class="d-flex gap-2">
         <%= link_to "See details", drop_off_path(drop_off), class: "btn btn-outline-dark btn-sm" %>
@@ -41,7 +41,7 @@
         <% if status == "upcoming" %>
           <%= button_to "Cancel drop-off", cancel_drop_off_path(drop_off),
                 method: :patch,
-                class: "btn btn-outline-danger btn-sm",
+                class: "btn btn-outline-danger btn-sm fw-normal",
                 form: { data: { turbo_confirm: "Cancel this drop-off? Your items will stay here, greyed, and you can recover them." } } %>
         <% end %>
       </div>

@@ -1,4 +1,4 @@
-<%# Progress tabs for the donation flow: Upload > Match > Collect > Confirm. %>
+<%# Progress tabs for the donation flow: Upload > Match > Collect (or Drop-off) > Confirm. %>
 <%# Pass the current step as a local, e.g. render "shared/flow_tabs", active: "match" %>
 <%# Steps already done are links. The current step is highlighted. Later steps are disabled. %>
 <%# On the Confirm page every other step is disabled: the donation is finished, so the user %>
@@ -15,7 +15,7 @@
   </li>
 
   <li class="nav-item">
-    <%# On the Upload page, Match is only a link after "Submit items" was clicked %>
+    <%# On the Upload page, Match is only a link after "Match items" was clicked %>
     <%# and the items have not changed since (@items_submitted, set in ItemsController#index). %>
     <% if active == "match" %>
       <span class="nav-link active">Match</span>
@@ -29,14 +29,20 @@
   </li>
 
   <li class="nav-item">
-    <%# Collect is a link once the user has pending donations (@has_pending_donations, %>
+    <%# The third tab is "Drop-off" when the user chose "Drop-off myself", "Collect" otherwise. %>
+    <%# On the drop-off page, active is "drop_off". On the Confirm page of a drop-off, the view %>
+    <%# passes drop_off_journey: true. On the other pages, @drop_off_journey is set by the controller. %>
+    <% drop_off_journey = active == "drop_off" || local_assigns[:drop_off_journey] || @drop_off_journey %>
+    <% third_label = drop_off_journey ? "Drop-off" : "Collect" %>
+    <% third_path = drop_off_journey ? new_drop_off_path : new_pickup_path %>
+    <%# The tab is a link once the user has pending donations (@has_pending_donations, %>
     <%# set in ItemsController#index and DonationsController#index). Grey on the Confirm page. %>
-    <% if active == "collect" %>
-      <span class="nav-link active">Collect</span>
+    <% if active == "collect" || active == "drop_off" %>
+      <span class="nav-link active"><%= third_label %></span>
     <% elsif @has_pending_donations && active != "confirm" %>
-      <%= link_to "Collect", new_pickup_path, class: "nav-link" %>
+      <%= link_to third_label, third_path, class: "nav-link" %>
     <% else %>
-      <span class="nav-link disabled">Collect</span>
+      <span class="nav-link disabled"><%= third_label %></span>
     <% end %>
   </li>
 
