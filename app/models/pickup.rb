@@ -12,6 +12,8 @@ class Pickup < ApplicationRecord
                         }
 
   validates :address, presence: true
+  # The postal code comes with the address the user picks (see address_autocomplete_controller.js).
+  validates :postal_code, presence: true
 
   # Only when the date is new or changed, so a pickup of today can still be cancelled
   validate :validate_sunday_or_friday, if: :will_save_change_to_collection_date?

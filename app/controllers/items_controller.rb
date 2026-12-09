@@ -10,7 +10,8 @@ class ItemsController < ApplicationController
     @item = Item.new
     # Items not given away yet: no donation, or a pending donation
     # (no pickup and not a drop-off yet).
-    @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)
+    # order(:created_at): without an order, PostgreSQL can put an updated item at the end of the list.
+    @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids).order(:created_at)
     # true if the user has opened the Match page and has not changed their items since
     @items_submitted = session[:items_submitted]
     # true if the user has clicked "Arrange a collection" and has not changed their items since
@@ -37,8 +38,8 @@ class ItemsController < ApplicationController
       ItemAnalysisJob.perform_later(@item.id)
       redirect_to items_path, notice: "Item added. We are analysing the photo."
     else
-      # Same list as in index: no donation, or a pending donation
-      @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids)
+      # Same list as in index: no donation, or a pending donation, oldest first
+      @items = current_user.items.where(donation_id: [nil] + current_user.pending_donation_ids).order(:created_at)
       render :index, status: :unprocessable_entity
     end
   end
