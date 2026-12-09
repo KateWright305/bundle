@@ -86,6 +86,12 @@ class PickupsController < ApplicationController
       )
     end
 
+    # Emails to the donor and to each charity (not really sent for now, see DonationMailer)
+    DonationMailer.with(user: current_user, pickup: @pickup).pickup_confirmation.deliver_now
+    @pickup.donations.each do |donation|
+      DonationMailer.with(donation: donation).charity_notification.deliver_now
+    end
+
     # The donation is finished, so the next one starts fresh:
     # the Match tab is grey on the Upload page until "Submit items" is clicked.
     session.delete(:items_submitted)
@@ -107,6 +113,10 @@ class PickupsController < ApplicationController
   # PATCH/PUT /pickups/1
   def update
     if @pickup.update(pickup_update_params)
+      # Email to the donor only if the date, time or address really changed
+      # (not really sent for now, see DonationMailer)
+      DonationMailer.with(user: current_user, pickup: @pickup).pickup_updated.deliver_now if @pickup.saved_changes?
+
       redirect_to pickups_path, status: :see_other, notice: "Collection updated."
     else
       render :edit, status: :unprocessable_entity
