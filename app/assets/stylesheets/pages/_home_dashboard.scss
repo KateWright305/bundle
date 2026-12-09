@@ -81,6 +81,20 @@
 .home-how-sand  { background: #EFE8D8; } // same beige as "Your next collection"
 
 // Partner organisations: round icon on a pastel background, name underneath
+.partner-button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $forest;
+}
+
+// Selected logo: thin forest-green outline around the circle
+.partner-button.is-selected .partner-circle {
+  outline: 2px solid $forest;
+  outline-offset: 3px;
+}
+
 .partner-circle {
   width: 72px;
   height: 72px;
@@ -99,3 +113,35 @@
   color: $forest;
   opacity: 0.8;
 }
+
+// Information card, same colour as the selected logo
+.partner-card {
+  position: relative;
+  padding: 16px;
+  border-radius: $border-radius-xl;
+  color: $forest;
+}
+
+.partner-card-pear  { background: $pear; }
+.partner-card-peach { background: $peach; }
+.partner-card-lilac { background: $lilac; }
+
+.partner-card-link {
+  color: $forest;
+}
+
+// Small triangle on top of the card: a square turned by 45 degrees, in the card's colour
+.partner-card::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+// The three logo columns are each a third of the width: their centres are at 1/6, 1/2 and 5/6
+.partner-card-position-0::before { left: 16.67%; }
+.partner-card-position-1::before { left: 50%; }
+.partner-card-position-2::before { left: 83.33%; }
