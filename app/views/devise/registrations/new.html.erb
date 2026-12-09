@@ -68,12 +68,22 @@
                   required: true adds the * (Simple Form can't tell by itself, because the validation has a condition).
                   A file field makes Rails send the form as multipart (needed to upload files).
                   Browsers never refill a file field, so after an error the logo must be chosen again. %>
-              <%= charity.input :logo_image,
-                                as: :file,
-                                label: "Logo",
-                                required: true,
-                                hint: "An image (PNG or JPG). If the form shows an error, choose your logo again.",
-                                input_html: { accept: "image/*" } %>
+              <%# data-controller connects logo_preview_controller.js to this group.
+                  Choosing a file calls show (change->logo-preview#show),
+                  which puts the chosen image in the <img> below (the "image" target). %>
+              <div data-controller="logo-preview">
+                <%= charity.input :logo_image,
+                                  as: :file,
+                                  label: "Logo",
+                                  required: true,
+                                  hint: "An image (PNG or JPG). If the form shows an error, choose your logo again.",
+                                  input_html: {
+                                    accept: "image/*",
+                                    data: { logo_preview_target: "input", action: "change->logo-preview#show" }
+                                  } %>
+                <%# Hidden (d-none) until a file is chosen. Same size and style as the logos on the other pages. %>
+                <img class="recipient-logo d-none mb-3" alt="Your logo" data-logo-preview-target="image">
+              </div>
               <%# Address with suggestions from Geoapify, limited to Montreal
                   (address_autocomplete_controller.js, also used on the pickup pages).
                   full-address-value: true saves the whole address in one field. %>

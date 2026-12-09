@@ -1,7 +1,11 @@
 <%# Logo of the charity, on the drop-off pages (drop_offs/new and drop_offs/show). %>
-<%# recipient.logo is a file name in app/assets/images/logos/ (set in db/seeds/recipients.rb). %>
-<%# 3 charities have no logo: we show a pear circle with a heart instead, so all cards look the same. %>
-<% if recipient.logo.present? %>
+<%# Three cases, checked in this order:
+    1. recipient.logo_image: the logo an organisation uploaded at sign up (Active Storage).
+    2. recipient.logo: a file name in app/assets/images/logos/ (charities from db/seeds/recipients.rb).
+    3. No logo (3 seeded charities): a pear circle with a heart, so all cards look the same. %>
+<% if recipient.logo_image.attached? %>
+  <%= image_tag recipient.logo_image, alt: "#{recipient.title} logo", class: "recipient-logo" %>
+<% elsif recipient.logo.present? %>
   <%= image_tag recipient.logo, alt: "#{recipient.title} logo", class: "recipient-logo" %>
 <% else %>
   <div class="recipient-logo recipient-logo-empty" aria-hidden="true">
