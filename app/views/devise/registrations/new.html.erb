@@ -18,19 +18,21 @@
                             html: { data: {
                               controller: "charity-fields",
                               charity_fields_donor_text_value: "Create an account",
-                              charity_fields_charity_text_value: "Create account and send for approval"
+                              charity_fields_charity_text_value: "Submit for approval"
                             } }) do |f| %>
           <%= f.error_notification %>
 
           <div class="form-inputs">
             <%# Two radio buttons. Each pair is [text shown, value saved in users.role].
+                The page says "organization", but the value saved stays "charity",
+                because the rest of the code checks role == "charity".
                 "donor" is checked by default, because it is the default of the role column.
                 input_html goes on each radio button: it is a "role" target,
                 and changing it calls update in charity_fields_controller.js. %>
             <%= f.input :role,
                         as: :radio_buttons,
                         label: "I am signing up as",
-                        collection: [["A donor", "donor"], ["A charity", "charity"]],
+                        collection: [["A donor", "donor"], ["An organization", "charity"]],
                         input_html: { data: { charity_fields_target: "role", action: "change->charity-fields#update" } } %>
             <%= f.input :first_name,
                         required: true,
@@ -56,18 +58,50 @@
               every field inside is disabled too, and none of them is sent.
               The JS hides and disables it while "A donor" is checked. %>
           <fieldset class="form-inputs" data-charity-fields-target="fields">
-            <h2 class="h5 fw-bold mt-4">Your charity</h2>
+            <h2 class="h5 fw-bold mt-4">Your organization</h2>
             <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
-              <%= charity.input :title, label: "Charity name" %>
-              <%= charity.input :address %>
-              <%= charity.input :overview, label: "About your charity", input_html: { rows: 4 } %>
+              <%= charity.input :title, label: "Organization name" %>
+              <%# Address with suggestions from Geoapify, limited to Montreal
+                  (address_autocomplete_controller.js, also used on the pickup pages).
+                  full-address-value: true saves the whole address in one field. %>
+              <div data-controller="address-autocomplete"
+                   data-address-autocomplete-api-key-value="<%= ENV['GEOAPIFY_API_KEY'] %>"
+                   data-address-autocomplete-full-address-value="true">
+                <%# The search field is not saved. It is only used to find an address. %>
+                <div class="mb-2">
+                  <%= label_tag :address_search, "Address" %>
+                  <%= text_field_tag :address_search, nil,
+                        placeholder: "Search for an address in Montreal",
+                        autocomplete: "off",
+                        class: "form-control",
+                        data: {
+                          address_autocomplete_target: "search",
+                          action: "input->address-autocomplete#search"
+                        } %>
+                  <div class="list-group" data-address-autocomplete-target="results"></div>
+                </div>
+
+                <%# readonly: the user can't type here, it is filled by choosing a suggestion.
+                    The value is still sent with the form, and "can't be blank" shows here. %>
+                <%# as: :string: a one-line field (the column is "text", which would give a big textarea) %>
+                <%= charity.input :address,
+                                  as: :string,
+                                  label: false,
+                                  placeholder: "Choose an address from the suggestions",
+                                  input_html: { readonly: true, data: { address_autocomplete_target: "address" } } %>
+              </div>
+              <%= charity.input :overview, label: "About your organization", input_html: { rows: 4 } %>
               <%= charity.input :website_url, label: "Website", placeholder: "https://..." %>
-              <%# include_hidden: false: when no box is checked, nothing is sent.
+              <%# A <select multiple>: you can choose several categories.
+                  data-controller="tom-select" turns it into a searchable dropdown
+                  (tom_select_controller.js). The chosen ids are still sent as category_ids.
+                  include_hidden: false: when nothing is chosen, nothing is sent.
                   So a donor sends only empty fields, and reject_if: :all_blank skips the recipient. %>
               <%= charity.association :categories,
-                                      as: :check_boxes,
+                                      as: :select,
                                       include_hidden: false,
-                                      label: "Which items do you accept?" %>
+                                      label: "Which items do you accept?",
+                                      input_html: { multiple: true, data: { controller: "tom-select" } } %>
             <% end %>
           </fieldset>
 

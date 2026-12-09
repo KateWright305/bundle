@@ -6,7 +6,9 @@ export default class extends Controller {
   // address and postalCode: readonly fields, filled only by choosing a suggestion
   // selected: the chosen address shown as one line of text, hidden until a suggestion is chosen
   static targets = ["search", "address", "postalCode", "results", "selected"]
-  static values = { apiKey: String }
+  // fullAddress: true on the sign up page, where the whole address is saved in one field.
+  // It is false by default, so the pickup pages keep street and postal code in two fields.
+  static values = { apiKey: String, fullAddress: Boolean }
 
   search() {
     const query = this.searchTarget.value
@@ -43,6 +45,7 @@ export default class extends Controller {
 
           // Keep the values we need, to use them when the user clicks
           item.dataset.address = result.address_line1
+          item.dataset.formatted = result.formatted
           item.dataset.postalCode = result.postcode || ""
           item.dataset.action = "click->address-autocomplete#select"
 
@@ -54,9 +57,19 @@ export default class extends Controller {
   select(event) {
     const item = event.currentTarget
 
-    // Copy the chosen address into the readonly fields
-    this.addressTarget.value = item.dataset.address
-    this.postalCodeTarget.value = item.dataset.postalCode
+    // Copy the chosen address into the readonly fields.
+    // Full address (sign up page): "2440 Rue Fleury Est, Montreal, QC H2B 1L3, Canada"
+    // Otherwise (pickup pages): only the street, "2440 Rue Fleury Est"
+    if (this.fullAddressValue) {
+      this.addressTarget.value = item.dataset.formatted
+    } else {
+      this.addressTarget.value = item.dataset.address
+    }
+
+    // Only the pickup pages have a postal code field
+    if (this.hasPostalCodeTarget) {
+      this.postalCodeTarget.value = item.dataset.postalCode
+    }
 
     // Show the chosen address under the search field, as one line: "street, postal code".
     // hasSelectedTarget is false on pages without a "selected" target (the edit page for now),
