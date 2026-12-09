@@ -8,6 +8,12 @@ class DonationMailerPreview < ActionMailer::Preview
     DonationMailer.with(user: user, pickup: pickup).pickup_confirmation
   end
 
+  def pickup_updated
+    pickup = Pickup.last
+    user = pickup.items.first.user
+    DonationMailer.with(user: user, pickup: pickup).pickup_updated
+  end
+
   def drop_off_confirmation
     drop_off = DropOff.last
     DonationMailer.with(user: drop_off.user, drop_off: drop_off).drop_off_confirmation

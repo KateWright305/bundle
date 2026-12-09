@@ -13,6 +13,13 @@ class DonationMailer < ApplicationMailer
     mail(to: @user.email, subject: "Your bundle. collection is confirmed")
   end
 
+  # To the donor, after the date, time or address of a collection is changed
+  def pickup_updated
+    @user = params[:user]
+    @pickup = params[:pickup]
+    mail(to: @user.email, subject: "Your bundle. collection has been updated")
+  end
+
   # To the donor, after "Drop-off myself" is confirmed
   def drop_off_confirmation
     @user = params[:user]
