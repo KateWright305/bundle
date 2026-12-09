@@ -24,6 +24,31 @@ class PickupsController < ApplicationController
     # Cancelled: collections and drop-offs in one list, shown greyed, the items are kept
     cancelled_drop_offs = current_user.drop_offs.where(cancelled: true).includes(donations: %i[recipient items])
     @cancelled = newest_first(pickups.where(cancelled: true), cancelled_drop_offs)
+
+    # The tab and the filter chosen with the links at the top of the page.
+    # Anything else in the URL falls back to the default: upcoming, all types.
+    @tab = params[:tab]
+    @tab = "upcoming" unless %w[upcoming past cancelled].include?(@tab)
+    @type = params[:type]
+    @type = "all" unless %w[all pickups drop_offs].include?(@type)
+
+    # The list of the chosen tab, collections and drop-offs together
+    if @tab == "past"
+      @donations = @history
+    elsif @tab == "cancelled"
+      @donations = @cancelled
+    else
+      # Upcoming: the soonest first
+      @donations = newest_first(@upcoming, @upcoming_drop_offs).reverse
+    end
+
+    # The filter keeps only the collections or only the drop-offs.
+    # grep(Pickup) keeps the elements of the list that are a Pickup (same as select with is_a?).
+    if @type == "pickups"
+      @donations = @donations.grep(Pickup)
+    elsif @type == "drop_offs"
+      @donations = @donations.grep(DropOff)
+    end
   end
 
   def show
@@ -64,15 +89,11 @@ class PickupsController < ApplicationController
     end
 
     # Check each field on its own, so the message names what is really missing.
-    if @pickup.collection_date.blank?
-      @pickup.errors.add(:collection_date, "is required.")
-    end
+    @pickup.errors.add(:collection_date, "is required.") if @pickup.collection_date.blank?
 
     # The address and the postal code are both filled in when the user picks an address,
     # so one message about the address is enough.
-    if @pickup.address.blank? || @pickup.postal_code.blank?
-      @pickup.errors.add(:address, "is required.")
-    end
+    @pickup.errors.add(:address, "is required.") if @pickup.address.blank? || @pickup.postal_code.blank?
 
     if @pickup.errors.any?
       render :new, status: :unprocessable_entity

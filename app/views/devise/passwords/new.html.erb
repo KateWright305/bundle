@@ -1,19 +1,39 @@
 <% content_for :title, "Forgot password" %>
 <h2>Forgot your password?</h2>
+<%# Same layout as the Log in page: one centred column %>
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
 
-<%= simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-  <%= f.error_notification %>
+      <div class="text-center my-4">
+        <h1 class="fw-bold">Forgot your password?</h1>
+        <p class="text-muted mb-0">Enter your email and we'll send you a link to choose a new one.</p>
+      </div>
 
-  <div class="form-inputs">
-    <%= f.input :email,
-                required: true,
-                autofocus: true,
-                input_html: { autocomplete: "email" } %>
+      <%# Same card style as the Log in page %>
+      <div class="card shadow-sm border-0 p-4">
+        <%= simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+          <%= f.error_notification %>
+
+          <div class="form-inputs">
+            <%= f.input :email,
+                        required: true,
+                        autofocus: true,
+                        input_html: { autocomplete: "email" } %>
+          </div>
+
+          <div class="form-actions">
+            <%# btn-dark: same black button as the other pages. w-100: full width of the card %>
+            <%= f.button :submit, "Send me a reset link", class: "btn btn-dark w-100" %>
+          </div>
+        <% end %>
+      </div>
+
+      <%# "Log in" and "Sign up" links, centred under the card %>
+      <div class="text-center mt-3">
+        <%= render "devise/shared/links" %>
+      </div>
+
+    </div>
   </div>
-
-  <div class="form-actions">
-    <%= f.button :submit, "Send me password reset instructions" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>
