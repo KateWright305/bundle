@@ -18,6 +18,12 @@ class Recipient < ApplicationRecord
   validates :user_id, uniqueness: true, allow_nil: true
   # "About your organisation": 150 characters at most. It can still be left empty.
   validates :overview, length: { maximum: 150 }
+  # An organisation must upload a logo when it signs up.
+  # if: :user: only recipients that belong to a user (the charities from the seeds have no user and no upload).
+  # on: :create: only checked when the recipient is created, so the admin can still
+  # approve organisations that signed up before the logo was required.
+  # The form shows the attribute name first, so the error reads "Logo image is required".
+  validates :logo_image, presence: { message: "is required" }, if: :user, on: :create
 
   # The title without the part in brackets:
   # "Sun Youth (Jeunesse au Soleil)" gives "Sun Youth". A title without brackets stays the same.

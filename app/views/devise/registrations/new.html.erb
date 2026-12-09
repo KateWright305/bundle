@@ -65,11 +65,13 @@
             <%= f.simple_fields_for :recipient, (resource.recipient || resource.build_recipient) do |charity| %>
               <%= charity.input :title, label: "Organisation name" %>
               <%# as: :file: a file picker. accept: "image/*" lets the user choose images only.
+                  required: true adds the * (Simple Form can't tell by itself, because the validation has a condition).
                   A file field makes Rails send the form as multipart (needed to upload files).
                   Browsers never refill a file field, so after an error the logo must be chosen again. %>
               <%= charity.input :logo_image,
                                 as: :file,
                                 label: "Logo",
+                                required: true,
                                 hint: "An image (PNG or JPG). If the form shows an error, choose your logo again.",
                                 input_html: { accept: "image/*" } %>
               <%# Address with suggestions from Geoapify, limited to Montreal
