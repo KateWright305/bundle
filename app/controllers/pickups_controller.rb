@@ -61,14 +61,8 @@ class PickupsController < ApplicationController
       return
     end
 
-    # Each missing field gets its own message, so the user knows what to fix.
-    @pickup.errors.add(:collection_date, "is required") if @pickup.collection_date.blank?
-
-    if @pickup.address.blank? || @pickup.postal_code.blank?
-      @pickup.errors.add(:address, "is required: search for your address and pick it in the list")
-    end
-
-    if @pickup.errors.any?
+    if @pickup.collection_date.blank? || @pickup.address.blank? || @pickup.postal_code.blank?
+      @pickup.errors.add(:collection_date, "is required.")
       render :new, status: :unprocessable_entity
       return
     end
