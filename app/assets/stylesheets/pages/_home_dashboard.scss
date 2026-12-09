@@ -79,3 +79,23 @@
 .home-how-peach { background: $peach; }
 .home-how-lilac { background: $lilac; }
 .home-how-sand  { background: #EFE8D8; } // same beige as "Your next collection"
+
+// Partner organisations: round icon on a pastel background, name underneath
+.partner-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $forest;
+}
+
+.partner-circle-pear  { background: $pear; }
+.partner-circle-peach { background: $peach; }
+.partner-circle-lilac { background: $lilac; }
+
+.partner-contact-link {
+  color: $forest;
+  opacity: 0.8;
+}
