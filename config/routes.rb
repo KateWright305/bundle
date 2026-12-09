@@ -12,7 +12,6 @@ Rails.application.routes.draw do
     end
   end
   resources :recipients
-  resources :categories
   devise_for :users
   root to: "pages#home"
   resources :donations, only: [:index, :show, :new, :create]
