@@ -5,6 +5,16 @@ export default class extends Controller {
   static targets = ["choice", "input", "video", "captureButton", "cancelButton", "previewBox", "preview", "submitButton"]
 
   async start() {
+    // On a phone or tablet (touch screen): open the phone's own camera app.
+    // capture="environment" asks for the back camera.
+    // We remove it just after, so the file field can still open the photo gallery.
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      this.inputTarget.setAttribute("capture", "environment")
+      this.inputTarget.click()
+      this.inputTarget.removeAttribute("capture")
+      return
+    }
+
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment" }
@@ -14,6 +24,8 @@ export default class extends Controller {
         title: "Camera not available",
         text: "Please allow camera access or upload an image instead.",
         icon: "error",
+        iconColor: "#244D3B",
+        background: "#F8F4E9",
         confirmButtonColor: "#244D3B"
       })
       return
@@ -76,6 +88,8 @@ export default class extends Controller {
         title: "Photo too large",
         text: "Please choose a photo smaller than 10 MB.",
         icon: "warning",
+        iconColor: "#244D3B",
+        background: "#F8F4E9",
         confirmButtonColor: "#244D3B"
       })
       this.inputTarget.value = ""
