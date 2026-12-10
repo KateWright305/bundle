@@ -33,8 +33,9 @@
 
     <%# Favicon: the bundle heart (favicon.ico in app/assets/images), as asked by the Le Wagon checklist %>
     <%= favicon_link_tag "favicon.ico" %>
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <%# ?v=2 gives a new address, so Cloudflare and browsers drop the old red icon %>
+    <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png?v=2">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
