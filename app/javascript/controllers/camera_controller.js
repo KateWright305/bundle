@@ -5,6 +5,16 @@ export default class extends Controller {
   static targets = ["choice", "input", "video", "captureButton", "cancelButton", "previewBox", "preview", "submitButton"]
 
   async start() {
+    // On a phone or tablet (touch screen): open the phone's own camera app.
+    // capture="environment" asks for the back camera.
+    // We remove it just after, so the file field can still open the photo gallery.
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      this.inputTarget.setAttribute("capture", "environment")
+      this.inputTarget.click()
+      this.inputTarget.removeAttribute("capture")
+      return
+    }
+
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment" }
