@@ -6,6 +6,15 @@ def placeholder_photo
   }
 end
 
+# A real photo from db/seeds/photos
+def seed_photo(filename)
+  {
+    io: File.open(Rails.root.join("db/seeds/photos", filename)),
+    filename: filename,
+    content_type: "image/jpeg"
+  }
+end
+
 puts "Cleaning the database..."
 
 # Delete in this order so that no record points to a deleted one.
@@ -255,8 +264,8 @@ ActiveRecord::Base.transaction do
     first_name: "Kate",
     email: "kate@example.com",
     password: "password123",
-    address: "88 Example Street, Montreal",
-    postal_code: "H2T 1A1"
+    address: "330 Avenue Laurier Est, Montreal",
+    postal_code: "H2T 1G7"
   )
 
   # Last week's Friday. Pickup validations only allow future dates,
@@ -287,7 +296,7 @@ ActiveRecord::Base.transaction do
     condition: "Good",
     suggested_value: 15.00,
     categories: [books],
-    photos: [placeholder_photo],
+    photos: [seed_photo("paperback_novels.jpg")],
     analysis_status: "completed"
   )
 
@@ -298,7 +307,7 @@ ActiveRecord::Base.transaction do
     condition: "Good",
     suggested_value: 12.00,
     categories: [toys],
-    photos: [placeholder_photo],
+    photos: [seed_photo("scrabble.jpg")],
     analysis_status: "completed"
   )
 
@@ -309,7 +318,7 @@ ActiveRecord::Base.transaction do
     condition: "Like new",
     suggested_value: 16.00,
     categories: [kitchenware],
-    photos: [placeholder_photo],
+    photos: [seed_photo("ceramic_mugs.jpg")],
     analysis_status: "completed"
   )
 
@@ -320,7 +329,7 @@ ActiveRecord::Base.transaction do
     condition: "Good",
     suggested_value: 14.00,
     categories: [accessories],
-    photos: [placeholder_photo],
+    photos: [seed_photo("wool_scarf.jpg")],
     analysis_status: "completed"
   )
 
@@ -331,7 +340,7 @@ ActiveRecord::Base.transaction do
     condition: "Like new",
     suggested_value: 18.00,
     categories: [home_decor],
-    photos: [placeholder_photo],
+    photos: [seed_photo("glass_vase.jpg")],
     analysis_status: "completed"
   )
 
@@ -342,7 +351,7 @@ ActiveRecord::Base.transaction do
     condition: "Good",
     suggested_value: 10.00,
     categories: [books],
-    photos: [placeholder_photo],
+    photos: [seed_photo("cookbook.jpg")],
     analysis_status: "completed"
   )
 
@@ -363,7 +372,7 @@ ActiveRecord::Base.transaction do
     condition: "Good",
     suggested_value: 50.00,
     categories: [clothing],
-    photos: [placeholder_photo],
+    photos: [seed_photo("winter_coat.jpg")],
     analysis_status: "completed"
   )
 
@@ -374,7 +383,7 @@ ActiveRecord::Base.transaction do
     condition: "Good",
     suggested_value: 35.00,
     categories: [footwear],
-    photos: [placeholder_photo],
+    photos: [seed_photo("snow_boots.jpg")],
     analysis_status: "completed"
   )
 
@@ -385,7 +394,7 @@ ActiveRecord::Base.transaction do
     condition: "New",
     suggested_value: 12.00,
     categories: [office],
-    photos: [placeholder_photo],
+    photos: [seed_photo("notebook_set.jpg")],
     analysis_status: "completed"
   )
 
